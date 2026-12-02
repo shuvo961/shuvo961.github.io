@@ -60,8 +60,9 @@ try:
             (ROOT / 'images' / 'news').mkdir(parents=True, exist_ok=True)
             (ROOT / 'images' / 'news' / name).write_bytes(data)
             local = 'images/news/' + name
-    first = re.split(r'(?<=[.!?])\s', text, 1)[0] if text else ''
-    out.update({'ok': True, 'title': (first if len(first) < 110 else title)[:140], 'text': text[:600],
+    if len(title) > 110:
+        title = title[:110].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    out.update({'ok': True, 'title': title, 'text': text[:600],
                 'image': local, 'date': date})
 except Exception as e:
     out['error'] = str(e)
