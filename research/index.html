@@ -441,11 +441,12 @@ a.card{display:block;color:inherit;text-decoration:none;transition:transform .25
 .wk-tx strong{font-weight:600}
 .wk-tags{display:flex;flex-wrap:wrap;gap:8px}.wk-tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 @media(max-width:860px){.wk{grid-template-columns:1fr}.wk-facts{grid-template-columns:1fr}}
+nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-items:center}nav a.brand b{margin-right:0}nav a.brand:hover .logo{transform:rotate(-6deg) scale(1.06)}.logo{transition:transform .25s}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
-  <b><img class="logo" src="/images/site/0bde59edfe.jpg" alt="">Shuvo<i>.</i></b>
+  <a class="brand" href="/" aria-label="Sabbir Alom Shuvo, home"><b><img class="logo" src="/images/site/0bde59edfe.jpg" alt="">Shuvo<i>.</i></b></a>
   <a href="#about">About</a><a href="#research">Research</a><a href="#education">Experience</a><a href="#projects">Projects</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#news">News</a><a href="mailto:shovon961@gmail.com">Contact</a><button class="thm" id="thm" type="button" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="navsoc" aria-label="Profiles and contact"><a class="soc" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" style="--b:#4285F4" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg></a><a class="soc" href="https://orcid.org/0000-0002-7124-2459" style="--b:#A6CE39" aria-label="ORCID" data-tip="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">iD</text></svg></a><a class="soc" href="https://www.linkedin.com/in/s-shuvo/" style="--b:#0A66C2" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a><a class="soc" href="https://github.com/shuvo961" style="--b:#8b949e" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="mailto:shovon961@gmail.com" style="--b:#ff5a1f" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6.5 9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
 </nav>
 
@@ -948,6 +949,10 @@ function page(){
   else if (h) { const t = document.getElementById(h); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 addEventListener('hashchange', page); page();
+document.querySelector('nav a.brand').addEventListener('click', e => {
+  if (location.pathname !== '/') return;            /* from /about/ or /research/: load the home page */
+  e.preventDefault(); history.pushState('', '', '/'); page(); scrollTo({top: 0, behavior: 'smooth'});
+});
 if (!location.hash && location.pathname.replace(/\/+$/, '') === '/research') addEventListener('load', () => document.getElementById('publications')?.scrollIntoView());
 
 /* ---------- timelines, skills search, CV dialog ---------- */
