@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/images/site/0bde59edfe.jpg">
+<title>Research &amp; Publications · Sabbir Alom Shuvo</title>
+<meta name="description" content="Research and publications by Sabbir Alom Shuvo at Louisiana Tech University&#x27;s Institute for Micromanufacturing: digital twins for additive manufacturing, scientific machine learning, citations and peer review.">
+<link rel="canonical" href="https://sashuvo.com/research/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://sashuvo.com/research/">
+<meta property="og:title" content="Research &amp; Publications · Sabbir Alom Shuvo">
+<meta property="og:description" content="Graduate Research Assistant & Ph.D. Candidate, Louisiana Tech. Digital twins, machine learning and process analytics. Six Sigma Black Belt.">
+<meta property="og:image" content="https://sashuvo.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff5a1f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sabbir Alom Shuvo","url":"https://sashuvo.com/","image":"https://sashuvo.com/og.png","jobTitle":"Graduate Research Assistant & Ph.D. Candidate","description":"Ph.D. candidate in Computational Analysis and Modeling at Louisiana Tech University specializing in machine learning, statistical data analysis, digital twins and additive manufacturing.","workLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Ruston","addressRegion":"LA","addressCountry":"US"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Louisiana Tech University","url":"https://www.latech.edu/"},"worksFor":{"@type":"ResearchOrganization","name":"Institute for Micromanufacturing (IfM)","url":"https://www.latech.edu/engineering-science/research-and-innovation/institute-of-micromanufacturing.php","department":{"@type":"Organization","name":"Additive Manufacturing, Mechanics, and Materials (AM³) Laboratory"},"parentOrganization":{"@type":"CollegeOrUniversity","name":"Louisiana Tech University"}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Louisiana Tech University"},{"@type":"CollegeOrUniversity","name":"Daffodil International University"}],"knowsAbout":["Machine learning","Scientific machine learning","Laser powder bed fusion","Micromanufacturing","Statistics","Digital twins","Additive manufacturing","Computer vision","Six Sigma","Process control"],"sameAs":["https://scholar.google.com/citations?user=EXq6ingAAAAJ","https://orcid.org/0000-0002-7124-2459","https://www.linkedin.com/in/s-shuvo/","https://github.com/shuvo961"]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise research engineer; motion with purpose
+   IDEA: the page is a laser powder-bed fusion build in progress
+   PICTURE: a live build plate where a laser traces hatch lines and leaves glowing melt tracks; powder reacts to the pointer
+   COLOUR and TYPE: deep graphite-teal ground, molten orange accent, cool steel support; Manrope display + Inter
+   LAYOUT: full-bleed hero with the build plate behind the name, then stats, research, publications explorer, news, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f6,#0c1517);--bg2:light-dark(#ffffff,#122023);--ink:light-dark(#0f1a1c,#e9efee);
+--mute:light-dark(#4d5b5e,#9fb0b2);--line:light-dark(#dfe5e4,#21363a);--hot:#ff5a1f;--hot2:#ffb347;--steel:light-dark(#2f6670,#7fb7c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:14px max(5vw,16px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{font-family:Manrope;font-weight:800;margin-right:auto;font-size:17px}
+nav b i{color:var(--hot);font-style:normal}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;padding-top:120px;overflow:hidden;
+  background:radial-gradient(120% 80% at 75% 30%,light-dark(#e4eceb,#15272b),var(--bg))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:18px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--hot);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(44px,8vw,96px);font-weight:800;letter-spacing:-.02em;max-width:11ch}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:56ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;
+  border:1px solid var(--line);background:var(--bg2);transition:transform .2s,box-shadow .2s}
+.btn.hot{background:var(--hot);color:#fff;border-color:var(--hot);box-shadow:0 8px 30px -8px var(--hot)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--hot2);outline-offset:3px}
+.hint{font-size:13px;color:var(--mute);margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.stat strong{display:block;font:800 clamp(38px,5vw,52px)/1 Manrope;color:var(--ink)}
+.stat span{color:var(--mute);font-size:15px}
+.stat.live{background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 14%,var(--bg2)),var(--bg2))}
+.stat.live strong{font-size:22px;line-height:1.3;margin-bottom:6px}
+.prv{margin-top:40px;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+.prv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+.prv-h h3{font-size:24px;font-weight:800}.prv-h span{color:var(--mute);font-size:14px}
+.prv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prv li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.prv li:hover{border-color:var(--hot);transform:translateX(4px)}
+.prv .n{font:800 26px Manrope;color:var(--hot);min-width:32px;text-align:center}
+.prv b{display:block}.prv small{color:var(--mute)}
+.prv .yr{color:var(--mute);font-size:14px;white-space:nowrap}
+.sec-h{display:grid;gap:12px;margin-bottom:32px;max-width:760px}
+.sec-h h2{font-size:clamp(32px,4.5vw,48px);font-weight:800}
+.sec-h p{color:var(--mute);max-width:62ch;margin:0;font-size:17px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.areas{grid-template-columns:1fr}}
+.area{position:relative;padding:28px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d}
+.area:hover{box-shadow:0 24px 50px -24px color-mix(in srgb,var(--hot) 55%,transparent)}
+.area svg{width:44px;height:44px;margin-bottom:18px;color:var(--hot)}
+.area h3{font-size:21px;margin-bottom:8px}
+.area p{margin:0;color:var(--mute);font-size:15px}
+.area::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(var(--hot),transparent 65%);opacity:0;transition:opacity .4s}
+.area:hover::after{opacity:.16}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);
+  font:500 15px Inter;cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;max-width:420px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--ink);font:16px Inter;margin-bottom:22px}
+.pubs{display:grid;gap:12px}.pubsub{margin:22px 0 2px;font-size:15px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:20px 22px;border-radius:16px;background:var(--bg2);
+  border:1px solid var(--line);transition:transform .3s,opacity .3s,border-color .2s}
+.pub:hover{border-color:var(--hot)}
+.pub .yr{font:800 22px Manrope;color:var(--steel)}
+.pub h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.pub .meta{color:var(--mute);font-size:14px}
+.pub .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--steel) 14%,transparent);color:var(--steel)}
+.chip.acc{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+.pub a{color:var(--hot);font-size:14px;font-weight:600;text-decoration:none}
+.empty{color:var(--mute);padding:20px}
+.news{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.card{flex:0 0 min(340px,85%);scroll-snap-align:start;border-radius:18px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.card .pic{height:150px;background:linear-gradient(135deg,var(--hot),var(--hot2));position:relative}
+.card .pic.b{background:linear-gradient(135deg,var(--steel),#183a40)}
+.card .pic.c{background:linear-gradient(135deg,#3a2a6b,var(--steel))}
+.card .pic em{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:13px;color:#fff;background:#0006;padding:3px 10px;border-radius:999px}
+.card div.t{padding:18px 20px 22px}
+.card time{font-size:13px;color:var(--mute)}
+.card h3{font-size:18px;line-height:1.3;margin-top:4px}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:18px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer .links{display:flex;flex-wrap:wrap;gap:10px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.logo{width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#fff}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--hot)}
+.tag.av::before{display:none}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.portrait{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2);box-shadow:0 30px 60px -30px #000a}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s,transform 6s ease-out}
+.portrait img.off{opacity:0}
+.portrait img[alt*="navy suit"]{object-position:50% 90%}
+.portrait:hover img{transform:scale(1.05)}
+.portrait .lab{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);font-size:14px}
+.portrait .lab b{display:block;font:700 16px Manrope}
+.bio p{margin:0 0 14px;font-size:17px}
+.bio .lead{font-size:clamp(19px,2.2vw,22px);line-height:1.5}
+.more{max-height:0;overflow:hidden;transition:max-height .8s ease}
+.more.open{max-height:4000px}
+.toggle{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px Inter;cursor:pointer;margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tl{position:relative;display:grid;gap:14px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--hot),var(--line))}
+.tl .it{position:relative;padding:18px 20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);animation:rise .5s both}
+.tl .it::before{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--hot)}
+.tl .it.now::before{background:var(--hot);box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 25%,transparent)}
+.tl h3{font-size:18px;line-height:1.3}
+.tl .org{color:var(--steel);font-weight:600;font-size:15px;margin-top:2px}
+.tl p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tl .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--hot);color:#fff;margin-left:8px;vertical-align:middle}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.labcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);margin-top:48px}
+.labcard .ph{position:relative;min-height:300px}
+.labcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.labcard .tx{padding:clamp(24px,4vw,44px)}
+.labcard h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.labcard ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.labcard li{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
+.gallery button{position:relative;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gallery button:hover img{transform:scale(1.07)}
+.gallery span{position:absolute;left:10px;bottom:10px;font-size:13px;color:#fff;background:#0008;padding:3px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
+.gallery button:hover span,.gallery button:focus-visible span{opacity:1;transform:none}
+.g1{grid-column:span 4;grid-row:span 2}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2;grid-row:span 2}.g4{grid-column:span 2;grid-row:span 2}.g5{grid-column:span 2;grid-row:span 2}
+.lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#000d;padding:20px}
+.lb.open{display:grid;animation:fade .3s}
+.lb img{max-width:min(1100px,100%);max-height:82vh;border-radius:14px}
+.lb p{color:#fff;text-align:center;margin:10px 0 0}
+.lb button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+@keyframes fade{from{opacity:0}}
+@media(max-width:820px){.about,.labcard{grid-template-columns:1fr}.portrait{max-width:420px;aspect-ratio:1/1}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.g1{grid-column:span 2}.g2,.g3,.g4,.g5{grid-column:span 1}}
+
+.cchart{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.cc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:18px}
+.cc-h h3{font-size:20px}.cc-h span{font-size:13px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;height:180px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bar i{display:block;width:min(56px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(var(--hot2),var(--hot));height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar i.z{background:var(--line)}
+.bar b{font:700 15px Manrope}.bar small{font-size:13px;color:var(--mute)}
+.pub{cursor:pointer}.pub h3 a{color:inherit;text-decoration:none}.pub h3 a:hover{color:var(--hot)}
+.pub .cb{font-size:13px;color:var(--mute);margin-left:4px}
+.me{font-weight:700;color:var(--ink)}
+.paper{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;animation:fade .3s}
+.paper[hidden]{display:none}
+.pp-in{max-width:860px;margin:0 auto;padding:clamp(20px,5vw,56px) max(5vw,16px) 64px}
+.pp-in .back{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px Inter;cursor:pointer;margin-bottom:28px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.pp-in h1{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:16px}
+.pp-in .au{color:var(--mute);margin-bottom:8px}
+.pp-in .vn{color:var(--steel);font-weight:600}
+.pp-in h2{font-size:20px;margin:32px 0 10px}
+.pp-in .abs{font-size:17px}
+.cite{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;overflow-wrap:anywhere}
+.cite pre{margin:0;white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace}
+.copy{margin-top:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.more-p{display:grid;gap:8px}.more-p a{color:var(--ink);text-decoration:none;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.more-p a:hover{border-color:var(--hot)}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:16px}
+.cred{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:22px 24px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.cred h3{font-size:19px}.cred p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.btn.dis{opacity:.6;cursor:default;font-size:14px}
+
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.soc{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);color:var(--b);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.soc svg{width:24px;height:24px}
+.soc:hover,.soc:focus-visible{transform:translateY(-4px) scale(1.06);border-color:var(--b);box-shadow:0 12px 26px -10px var(--b);outline:none}
+.soc::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:8px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:.2s}
+.soc:hover::after,.soc:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.mail{margin-top:12px;font-size:15px;color:var(--mute);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.navsoc{display:none;gap:6px;margin-left:6px}
+.navsoc .soc{width:34px;height:34px;border-radius:10px}.navsoc .soc svg{width:18px;height:18px}
+.navsoc .soc::after{bottom:auto;top:calc(100% + 8px)}
+@media(min-width:1180px){.navsoc{display:flex}}
+@media(max-width:420px){.socials{gap:7px}.socials .soc{width:42px;height:42px;border-radius:12px}}
+
+.aff{display:grid;gap:4px;margin:22px 0 28px;padding-left:16px;border-left:2px solid var(--hot);font-size:clamp(16px,1.7vw,18px);line-height:1.45;color:var(--mute)}
+.aff span{display:block}
+
+.aff b{color:var(--ink);font-weight:600;font-family:Manrope}
+.obj{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--hot) 7%,var(--bg)),var(--bg))}
+.obj-in{display:grid;gap:12px}
+.lbl{font-size:clamp(32px,4.5vw,48px);font-weight:800}
+.objtext{margin:0;max-width:30em;font:500 clamp(21px,2.6vw,30px)/1.45 Manrope;letter-spacing:-.005em}
+.objtext span{opacity:.15;transition:opacity .6s var(--d)}
+.obj-in.in .objtext span{opacity:1}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+.an{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);transition:border-color .25s,transform .25s}
+.an:hover{border-color:var(--hot);transform:translateX(4px)}
+.an svg{flex:none;width:34px;height:34px;color:var(--steel);transition:color .25s}
+.an:hover svg{color:var(--hot)}
+.an h3{font-size:17px;line-height:1.3}.an p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.5vw,48px);align-items:stretch;padding:clamp(20px,3vw,36px);border-radius:28px;background:var(--bg2);border:1px solid var(--line)}
+.who-ph{position:relative;min-height:100%;border-radius:22px;overflow:hidden}
+.who-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%;transition:transform .8s}
+.who:hover .who-ph img{transform:scale(1.05)}
+
+.who-tx{display:flex;flex-direction:column;justify-content:center}.who-tx p{color:var(--mute);font:400 16px/1.75 Inter,sans-serif;margin:0 0 14px;text-align:justify;text-justify:inter-word;hyphens:none}
+.who-tx p.lead2{color:var(--ink);opacity:.92}
+.page{padding-top:64px}@media(max-width:700px){.page{padding-top:104px}}
+.back2{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-bottom:22px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);font-weight:600}
+@media(max-width:820px){.obj-in,.who{grid-template-columns:1fr}.who-ph{max-width:420px;width:100%;justify-self:center;min-height:0;aspect-ratio:4/5}}
+
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{margin-top:4px}
+.hphoto{margin:0;justify-self:center;position:relative;width:min(380px,100%)}
+.ring{position:relative;aspect-ratio:4/5;border-radius:32px;padding:3px;background:conic-gradient(from var(--a,0deg),var(--hot),var(--hot2),transparent 40%,transparent 60%,var(--hot));animation:spin 6s linear infinite;box-shadow:0 40px 80px -30px #000c,0 0 60px -20px var(--hot)}
+.ring img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 75%;border-radius:29px;background:var(--bg2)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.hphoto figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:12px 16px;border-radius:16px;text-align:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--mute)}
+.hphoto figcaption b{display:block;color:var(--ink);font:700 15px Manrope}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.hphoto{order:-1;width:min(260px,72%);margin-bottom:8px}}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.ed{position:relative;padding:22px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.ed:hover{border-color:var(--hot);transform:translateY(-3px)}
+.ed h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.ed .org{color:var(--steel);font-weight:600;font-size:15px}
+.ed p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.ed .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--hot);color:#fff;margin-bottom:10px}
+
+.tl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(28px,5vw,72px)}
+.tcap{font-size:14px;font-weight:700;color:var(--hot);margin-bottom:18px;font-family:Inter}
+.tlist{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.tlist::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line);transform-origin:top;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tlist.in::before{transform:scaleY(1)}
+.ti{position:relative;padding:0 0 28px;opacity:0;transform:translateX(-14px);transition:opacity .6s calc(var(--i)*160ms + 200ms),transform .6s calc(var(--i)*160ms + 200ms)}
+.tlist.in .ti{opacity:1;transform:none}
+.ti::before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--steel)}
+.ti.now::before{border-color:var(--hot);background:var(--hot);box-shadow:0 0 0 5px color-mix(in srgb,var(--hot) 22%,transparent);animation:pulse 2s infinite}
+.ti .when{font-size:14px;color:var(--mute)}.ti .when b{color:var(--hot);font-weight:600}
+.ti h3{font-size:19px;line-height:1.3;margin:4px 0 2px}
+.ti .org{color:var(--steel);font-weight:600;font-size:15px}
+.ti ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:15px}.ti ul li{margin:3px 0}
+.pjs{display:grid;gap:14px}
+.pj{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s}
+.pj:hover{border-color:var(--hot)}
+.pj-m{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--hot) 20%,var(--bg2)),var(--bg2))}
+.pj-m b{font:800 clamp(24px,2.6vw,30px)/1.1 Manrope;color:var(--ink)}.pj-m span{font-size:14px;color:var(--mute)}
+.pj-b{padding:22px 24px}.pj-b .when{font-size:14px;color:var(--mute)}.pj-b h3{font-size:19px;line-height:1.3;margin:4px 0 8px}
+.pj-b ul{margin:0 0 12px;padding-left:18px;color:var(--mute);font-size:15px}.pj-b li{margin:3px 0}
+.skc{margin-left:12px;font-size:14px;color:var(--mute)}
+.skgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:22px 40px}
+.skg h3{font-size:16px;margin-bottom:10px}
+.sk{display:inline-block;font-size:14px;padding:5px 12px;margin:0 6px 8px 0;border-radius:999px;border:1px solid var(--line);background:var(--bg2);transition:background .2s,color .2s,opacity .2s,border-color .2s}
+.sk:hover{border-color:var(--hot)}
+.sk.hit{background:var(--hot);border-color:var(--hot);color:#fff}
+.skgs.filtering .sk:not(.hit){opacity:.3}
+.cgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 40px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.cg h3{font-size:16px;margin-bottom:10px}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clist li{display:grid;gap:2px;padding-left:14px;border-left:2px solid var(--line)}
+.clist b{font-weight:600;font-size:15px}.clist span{font-size:14px;color:var(--mute)}
+.glance{list-style:none;margin:10px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glance li{padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.glance b{display:block;font:800 17px/1.25 Manrope;color:var(--ink);white-space:nowrap}
+.cvd{width:min(480px,100%);background:var(--bg);color:var(--ink);border-radius:20px;padding:26px;display:grid;gap:12px}
+.cvd h3{font-size:22px}.cvd p{margin:0;color:var(--mute)}
+.cvo{display:grid;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}.cvo span{font-size:14px;color:var(--mute)}
+#cvbox>div>.btn{position:static;width:auto;height:auto;border-radius:999px;background:var(--bg2);font-size:15px;justify-self:start}
+@media(max-width:700px){.pj{grid-template-columns:1fr}}
+
+p.open{margin:-8px 0 26px;font-size:15px;color:var(--mute);line-height:1.6}p.open b{color:var(--ink);font-weight:600}
+.hero p.open{font-size:15px;margin:-8px 0 26px;max-width:560px;color:var(--mute)}
+.pj[hidden]{display:none}
+
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.role{display:flex;flex-direction:column;padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.role:hover{border-color:var(--hot);transform:translateY(-4px)}
+.role h3{font-size:19px;line-height:1.3;margin-bottom:6px}.role p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.role ul{margin:0 0 16px;padding-left:18px;font-size:15px;flex:1}.role li{margin:4px 0}
+.rbtn{align-self:flex-start}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav b,nav a{flex:none}.hero{padding-top:84px!important}.page{padding-top:64px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){nav a{font-size:14px}.pub{grid-template-columns:1fr;gap:4px}.hero{min-height:auto;padding-top:128px;padding-bottom:20px}}
+
+.value{font:600 clamp(17px,1.9vw,20px)/1.5 Manrope,Inter,sans-serif;color:var(--ink);max-width:560px;margin:14px 0 22px}
+.snap{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 20px 60px -40px #0006}
+.snap h2{font-size:clamp(24px,3vw,30px);font-weight:800;margin-bottom:4px}
+.snap .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.snap dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:15px}
+.snap dt{color:var(--mute);font-weight:600;white-space:nowrap}.snap dd{margin:0;color:var(--ink)}
+.snap .top8{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.snap .top8 span{padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--hot) 12%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--hot) 35%,transparent)}
+.snap h3{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 6px}
+@media(max-width:820px){.snap{grid-template-columns:1fr;padding:22px}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.res div{padding:22px 20px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);transition:border-color .25s,transform .25s}
+.res div:hover{border-color:var(--hot);transform:translateY(-4px)}
+.res b{display:block;font:800 clamp(22px,2.3vw,27px)/1.15 Manrope;white-space:nowrap;color:var(--hot);margin-bottom:8px}
+.res span{display:block;font-weight:600;font-size:15px}.res small{color:var(--mute);font-size:13px}
+.csbtn{margin-top:12px}
+.cs{position:fixed;inset:0;z-index:80;background:#0009;backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.cs[hidden]{display:none}
+.cs-in{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:22px;border:1px solid var(--line);padding:30px}
+.cs-in h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:4px 0 6px}
+.cs-in .when{color:var(--mute);font-size:14px}
+.cs-in .big{display:inline-block;margin:14px 0 6px;font:800 28px Manrope;color:var(--hot)}
+.cs-in h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--hot);margin:20px 0 6px}
+.cs-in p{margin:0;color:var(--ink)}
+.cs-x{float:right}
+.pres{margin-top:18px;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+.pres ol{margin:0;padding-left:20px;display:grid;gap:8px}.pres li{font-weight:600}.pres li small{display:block;color:var(--mute);font-weight:400}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 26px}
+.tools div{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);font-weight:600;font-size:14px;transition:border-color .25s,transform .25s}
+.tools div:hover{border-color:var(--hot);transform:translateY(-3px)}
+.tools i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:800 13px Manrope;font-style:normal;color:#fff;background:var(--c)}
+.thm{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;margin-left:6px;flex:none;font-size:16px}
+.thm:hover{border-color:var(--hot)}
+@media print{
+  .back2,.cred .btn,nav,canvas,.socials,.mail,.btns,.thm,#gallery,#news,#roles .rbtn,.filters,.search,.csbtn,.toggle,.navbtns,.cs,.paper,.hint,footer .links{display:none!important}
+  :root{color-scheme:light!important}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  .band{padding:14px 0!important}.hero{min-height:auto!important;padding:0!important}
+  .reveal,.ti{opacity:1!important;transform:none!important}
+  .more{max-height:none!important}
+  *{box-shadow:none!important;animation:none!important;transition:none!important}
+  a{color:#000!important}
+  .pj,.pub,.role,.res div,.snap,.prv li,.tools div{break-inside:avoid}
+}
+.vwho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:14px}
+.vwho span{color:var(--mute);margin-right:4px}
+.vwho button{font:600 14px Inter,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.vwho button:hover{border-color:var(--hot)}
+.vwho button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.whonote{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 10px 30px #0004}
+.whonote[hidden]{display:none}.whonote button{background:none;border:0;color:var(--hot);font:700 14px Inter;cursor:pointer}
+@media print{.vwho,.whonote{display:none!important}}
+
+.campus{position:relative;margin:0 0 36px;border-radius:24px;overflow:hidden;height:clamp(200px,28vw,340px)}
+.campus img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.campus:hover img{transform:scale(1.08)}
+.campus figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 26px 20px;background:linear-gradient(transparent,#000b);color:#fff}
+.campus b{display:block;font:800 clamp(20px,2.4vw,28px) Manrope}.campus span{font-size:15px;opacity:.9}
+.slider{position:relative}
+.gallery{display:flex!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 8px;grid-template-columns:none;grid-auto-rows:auto}
+.gallery::-webkit-scrollbar{display:none}
+.gallery button{flex:0 0 min(72%,760px);height:clamp(300px,42vw,500px);scroll-snap-align:center;grid-column:auto!important;grid-row:auto!important}
+.gallery span{opacity:1!important;transform:none!important;font-size:14px;left:14px;bottom:14px}
+.gallery img{object-position:50% 55%}
+.sl-b{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 8px 24px #0003;z-index:2}
+.sl-b:hover{border-color:var(--hot);color:var(--hot)}.sl-p{left:-10px}.sl-n{right:-10px}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.sl-dots button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.sl-dots button[aria-current=true]{width:26px;background:var(--hot)}
+@media(max-width:700px){.gallery button{flex-basis:88%;height:340px}.sl-b{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.who-tx strong{font-weight:600;color:var(--ink)}
+.who-k{display:block;font:700 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
+.who-tx h2{font:800 clamp(26px,3vw,34px)/1.15 Manrope;margin:0 0 16px}.who-tx p a{color:inherit;text-decoration:none}.who-tx p a:hover{color:var(--hot)}
+.pub .chips a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px}
+@media(max-width:560px){.snap dl{grid-template-columns:1fr;gap:0}.snap dt{margin-top:10px}.res div{padding:16px 14px}}
+
+.ft .wrap{display:block}
+.ft{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) max(5vw,16px) 28px!important;margin-top:clamp(24px,4vw,48px)}
+.ft-cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;padding:clamp(24px,3.5vw,40px);border:1px solid var(--line);border-radius:28px;background:var(--bg2)}
+.ft-cta h2{font:800 clamp(28px,3.6vw,40px)/1.12 Manrope;margin:0 0 12px}
+.ft-cta p{color:var(--mute);font-size:16px;line-height:1.7;margin:0 0 22px;max-width:46ch}
+.ft-cta .who-k{display:block}
+.ft-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ft-list li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.ft-list li:last-child{border-bottom:0}
+.ft-list li>span:first-child{color:var(--mute);font-size:13px;padding-top:2px}
+.ft-list li>a{justify-self:start}
+.ft-list a{color:var(--ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--hot) 50%,transparent)}
+.ft-list a:hover{color:var(--hot)}
+.ft-pro{display:flex;flex-wrap:wrap;gap:8px 16px}
+.ft-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;color:var(--mute);font-size:13px}
+.ft-bar a{color:var(--mute);text-decoration:none}.ft-bar a:hover{color:var(--hot)}
+@media(max-width:800px){.ft-cta{grid-template-columns:1fr}.ft-list li{grid-template-columns:84px 1fr}}
+@media print{.ft-bar a,.ft-cta .btn{display:none}}
+@media(max-width:600px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.who-tx p{font-size:15px}}
+.card .pic.img{background-size:cover;background-position:center}
+a.card{display:block;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s}a.card:hover{transform:translateY(-3px);border-color:var(--hot)}
+.card div.t p{color:var(--mute);font-size:14px;line-height:1.6;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
+.wk article{border:1px solid var(--line);border-radius:24px;background:var(--bg2);overflow:hidden}
+.wk-ifm{padding:clamp(22px,3vw,34px);position:relative;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--hot) 16%,transparent),transparent 60%),var(--bg2)!important;border-color:color-mix(in srgb,var(--hot) 45%,var(--line))!important;display:flex;flex-direction:column}
+.wk h3{font:800 clamp(22px,2.4vw,28px)/1.2 Manrope;margin:0 0 6px}
+.wk-sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.wk p{font-size:15.5px;line-height:1.7;margin:0 0 14px;color:var(--ink)}
+.wk-ifm p[itemprop]{color:var(--mute)}
+.wk-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}
+.wk-facts div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.wk-facts b{display:block;font:800 18px/1.2 Manrope;color:var(--hot);margin-bottom:4px}
+.wk-facts span{font-size:13px;color:var(--mute);line-height:1.5}
+.wk-ifm .btn{margin-top:auto;align-self:flex-start}
+.wk-lab{display:grid;grid-template-rows:200px 1fr}
+.wk-ph{overflow:hidden}.wk-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.wk-lab:hover .wk-ph img{transform:scale(1.05)}
+.wk-tx{padding:clamp(20px,2.6vw,30px)}
+.wk-tx strong{font-weight:600}
+.wk-tags{display:flex;flex-wrap:wrap;gap:8px}.wk-tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+@media(max-width:860px){.wk{grid-template-columns:1fr}.wk-facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <b><img class="logo" src="/images/site/0bde59edfe.jpg" alt="">Shuvo<i>.</i></b>
+  <a href="#about">About</a><a href="#research">Research</a><a href="#education">Experience</a><a href="#projects">Projects</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#news">News</a><a href="mailto:shovon961@gmail.com">Contact</a><button class="thm" id="thm" type="button" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="navsoc" aria-label="Profiles and contact"><a class="soc" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" style="--b:#4285F4" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg></a><a class="soc" href="https://orcid.org/0000-0002-7124-2459" style="--b:#A6CE39" aria-label="ORCID" data-tip="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">iD</text></svg></a><a class="soc" href="https://www.linkedin.com/in/s-shuvo/" style="--b:#0A66C2" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a><a class="soc" href="https://github.com/shuvo961" style="--b:#8b949e" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="mailto:shovon961@gmail.com" style="--b:#ff5a1f" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6.5 9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
+</nav>
+
+<div id="home">
+<header class="hero" id="top">
+  <canvas id="plate" aria-hidden="true"></canvas>
+  <div class="wrap band hgrid">
+    <div class="htext">
+    <div class="tag">Computer Science · Statistics · Computational Engineering</div>
+    <h1>Sabbir Alom <span>Shuvo</span></h1>
+    <p class="value">I build machine-learning and statistical models that turn engineering and manufacturing data into reliable predictions and better process decisions.</p>
+    <div class="aff">
+      <span><b>Graduate Research Assistant &amp; Ph.D. Candidate</b></span>
+      <span>Computational Analysis &amp; Modeling</span>
+      <span>Institute for Micromanufacturing (IfM)</span>
+      <span>Louisiana Tech University, Ruston, Louisiana</span>
+    </div>
+    <p class="open"><b>Seeking full-time roles</b> in machine learning, data science, process control and process engineering · Ph.D. expected May 2027</p>
+    <div class="btns">
+      <a class="btn hot" href="#education">See my experience</a>
+      <a class="btn" href="#about">About me</a>
+    </div>
+    <div class="socials" aria-label="Profiles and contact"><a class="soc" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" style="--b:#4285F4" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg></a><a class="soc" href="https://orcid.org/0000-0002-7124-2459" style="--b:#A6CE39" aria-label="ORCID" data-tip="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">iD</text></svg></a><a class="soc" href="https://www.linkedin.com/in/s-shuvo/" style="--b:#0A66C2" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a><a class="soc" href="https://github.com/shuvo961" style="--b:#8b949e" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="mailto:shovon961@gmail.com" style="--b:#ff5a1f" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6.5 9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div><div class="mail">shovon961@gmail.com <button type="button" id="copyMail" class="copy" style="margin:0 0 0 8px">Copy email</button></div>
+    <div class="vwho" role="group" aria-label="Tailor this page"><span>I'm visiting as</span><button type="button" data-who="recruiter" aria-pressed="false">Recruiter</button><button type="button" data-who="researcher" aria-pressed="false">Researcher</button><button type="button" data-who="student" aria-pressed="false">Student</button><button type="button" data-who="all" aria-pressed="true">Everyone</button></div>
+    </div>
+    <figure class="hphoto">
+      <div class="ring"><img src="/images/site/32326871f0.jpg" alt="Sabbir Alom Shuvo"></div>
+      <figcaption><b>Sabbir Alom Shuvo</b><span>AM³ Lab · Louisiana Tech</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="snapshot" style="padding-bottom:0"><div class="wrap">
+  <div class="snap reveal">
+    <div>
+      <h2>At a glance</h2>
+      <p class="sub">Computer science, statistics and computational engineering in one profile.</p>
+      <dl>
+        <dt>Target roles</dt><dd>Machine learning engineer · Data scientist · Process control analyst · Process / manufacturing engineer · Computational engineer</dd>
+        <dt>Availability</dt><dd>Full-time roles · Ph.D. expected May 2027</dd>
+        <dt>Work setup</dt><dd>Open to relocation, on-site, hybrid and remote</dd>
+        <dt>Based in</dt><dd>Ruston, Louisiana, USA</dd>
+        <dt>Experience</dt><dd>3+ years research · 3 years university teaching</dd>
+        <dt>Education</dt><dd>Ph.D. (in progress) · M.S. Computer Science · B.Sc. Computer Science &amp; Engineering</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Top skills</h3>
+      <div class="top8"><span>Python</span><span>PyTorch</span><span>SQL</span><span>Machine learning</span><span>Computer vision</span><span>Design of Experiments</span><span>Statistical Process Control</span><span>Six Sigma Black Belt</span></div>
+      <h3>Highlights</h3>
+      <dl><dt>Impact</dt><dd><!--b:impact-->51 citations · 5 verified peer reviews<!--/b:impact--></dd><dt>Leadership</dt><dd>General Secretary, Graduate Student Council</dd></dl>
+      <div class="btns" style="margin-top:18px"><a class="btn hot" href="mailto:shovon961@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/s-shuvo/">LinkedIn</a></div>
+    </div>
+  </div>
+</div></section>
+<section class="band" id="metrics"><div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><strong data-n="51">0</strong><span>Citations</span></div>
+    <div class="stat reveal"><strong data-n="3">0</strong><span>h-index</span></div>
+    <div class="stat reveal"><strong data-n="2">0</strong><span>i10-index</span></div>
+    <div class="stat reveal"><strong data-n="9">0</strong><span>Papers and preprints</span></div>
+  </div>
+  <div class="cchart reveal">
+    <div class="cc-h"><h3>Citations per year</h3><span>Source: Google Scholar · updated <!--b:schdate-->Dec 1, 2026<!--/b:schdate--></span></div>
+    <div class="bars" id="bars" role="img" aria-label="Citations per year: 2022 1, 2023 0, 2024 1, 2025 17, 2026 30"></div>
+    <div class="note">Citation data from Google Scholar, updated automatically.</div>
+  </div>
+</div></section>
+
+
+
+
+<section class="band obj" id="objective"><div class="wrap">
+  <div class="obj-in reveal"><h2 class="lbl">Objective</h2><p class="objtext"><span style="--d:0ms">To </span><span style="--d:25ms">advance </span><span style="--d:50ms">interdisciplinary </span><span style="--d:75ms">research </span><span style="--d:100ms">in </span><span style="--d:125ms">artificial </span><span style="--d:150ms">intelligence, </span><span style="--d:175ms">scientific </span><span style="--d:200ms">machine </span><span style="--d:225ms">learning, </span><span style="--d:250ms">and </span><span style="--d:275ms">computational </span><span style="--d:300ms">modeling, </span><span style="--d:325ms">with </span><span style="--d:350ms">emphasis </span><span style="--d:375ms">on </span><span style="--d:400ms">advanced </span><span style="--d:425ms">manufacturing, </span><span style="--d:450ms">digital </span><span style="--d:475ms">twins, </span><span style="--d:500ms">environmental </span><span style="--d:525ms">monitoring, </span><span style="--d:550ms">and </span><span style="--d:575ms">data-driven </span><span style="--d:600ms">engineering </span><span style="--d:625ms">for </span><span style="--d:650ms">reliable, </span><span style="--d:675ms">sustainable, </span><span style="--d:700ms">and </span><span style="--d:725ms">intelligent </span><span style="--d:750ms">systems. </span></p></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+  <div class="sec-h reveal"><h2>Research interests</h2><p>Computational Analysis &amp; Modeling in the AM³ Laboratory at the Institute for Micromanufacturing.</p></div>
+  <div class="areas" id="areas"></div>
+</div></section>
+
+<section class="band" id="analysis"><div class="wrap">
+  <div class="sec-h reveal"><h2>Analysis</h2><p>Advanced computational analysis of complex engineering systems through statistical learning, scientific machine learning, probabilistic modeling, and high-dimensional data interpretation.</p></div>
+  <div class="ana" id="ana"></div>
+</div></section>
+
+<section class="band" id="whoami" aria-labelledby="whoamiH"><div class="wrap">
+    <article class="who reveal" itemscope itemtype="https://schema.org/Person">
+    <div class="who-ph"><img itemprop="image" width="800" height="800" loading="lazy" src="/images/site/132cc6fd0f.jpg" alt="Sabbir Alom Shuvo, Ph.D. candidate in Computational Analysis and Modeling at Louisiana Tech University"></div>
+    <div class="who-tx">
+      <span class="who-k" aria-hidden="true">About me</span>
+      <h2 class="sr-only" id="whoamiH">About Sabbir Alom Shuvo: machine learning and computational engineering researcher</h2>
+      <p class="lead2"><strong itemprop="name">Sabbir Alom Shuvo</strong> is a <span itemprop="jobTitle">Ph.D. candidate in Computational Analysis and Modeling</span> at <a itemprop="affiliation" href="https://www.latech.edu/">Louisiana Tech University</a> in Ruston, Louisiana, and a Graduate Research Assistant in the Additive Manufacturing, Mechanics, and Materials (AM³) Laboratory at the Institute for Micromanufacturing. His expertise spans <strong>machine learning</strong>, <strong>statistical data analysis</strong>, <strong>digital twins</strong> and <strong>additive manufacturing</strong> (LPBF, WAAM and AFSD), built on a computer science foundation (M.S. and B.Sc.) that includes computer networks and robotics. He has also served as a graduate teaching assistant for three years.</p>
+      <p itemprop="description">His research applies machine learning, <strong>scientific machine learning</strong> and <strong>computational modeling</strong> to optimize manufacturing processes, predict process–property relationships, develop intelligent network systems and design data-driven solutions for complex engineering challenges. A certified <strong>Six Sigma Black Belt</strong>, he is open to roles as a machine learning engineer, data scientist, process control analyst or process engineer.</p>
+      <ul class="glance"><li><b>3+ years</b>research experience</li><li><b>3 years</b>teaching</li><li><b>May 2027</b>Ph.D. expected</li><li><b>M.S. · B.Sc.</b>Computer Science</li><li><b>Six Sigma</b>Black Belt</li><li><b><!--b:npapers-->9<!--/b:npapers--></b>papers &amp; preprints</li></ul>
+      <div class="btns"><a class="btn hot" href="#about">Learn more about me →</a><a class="btn" href="mailto:shovon961@gmail.com">Get in touch</a></div>
+    </div>
+  </article>
+</div></section>
+<section class="band" id="lab" aria-labelledby="labH"><div class="wrap">
+  <div class="sec-h reveal"><h2 id="labH">Where I work</h2><p>The AM³ Laboratory at Louisiana Tech University's Institute for Micromanufacturing.</p></div>
+  <div class="wk">
+    <article class="wk-ifm reveal" itemscope itemtype="https://schema.org/ResearchOrganization">
+      <span class="who-k">Research institute</span>
+      <h3 itemprop="name">Institute for Micromanufacturing (IfM)</h3>
+      <p class="wk-sub">Louisiana Tech University · College of Engineering and Science · Ruston, Louisiana</p>
+      <p itemprop="description">IfM is Louisiana Tech's interdisciplinary research institute for multiscale structures, devices and systems. It brings together faculty and students working on micro- and nanoscale fabrication, materials characterization and computational modeling, and serves both academic and industry partners.</p>
+      <div class="wk-facts">
+        <div><b>41,000 sq ft</b><span>research complex built for micro- and nanoscale R&amp;D</span></div>
+        <div><b>3 research thrusts</b><span>Energy &amp; environment · Advanced materials &amp; manufacturing · Bionanotechnology</span></div>
+      </div>
+      <a class="btn" href="https://www.latech.edu/engineering-science/research-and-innovation/institute-of-micromanufacturing.php" target="_blank" rel="noopener" itemprop="url">Visit IfM ↗</a>
+    </article>
+    <article class="wk-lab reveal">
+      <div class="wk-ph"><img src="/images/site/68518a8b42.jpg" alt="Computational modeling workstation in the AM³ Laboratory" loading="lazy" width="800" height="500"></div>
+      <div class="wk-tx">
+        <span class="who-k">My lab</span>
+        <h3>AM³ Laboratory</h3>
+        <p class="wk-sub">Additive Manufacturing, Mechanics, and Materials Laboratory</p>
+        <p>The lab studies metal additive and solid-state manufacturing: <strong>laser powder bed fusion (LPBF)</strong>, <strong>wire arc additive manufacturing (WAAM)</strong> and <strong>additive friction stir deposition (AFSD)</strong>, including manufacturing for space and civil infrastructure.</p>
+        <p><b>My role:</b> I develop the computational and machine-learning side of the lab's research, from physics-inspired digital twins and process–property models to inverse parameter design and uncertainty analysis.</p>
+        <div class="wk-tags"><span>LPBF</span><span>WAAM</span><span>AFSD</span><span>Digital twins</span><span>Space manufacturing</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+<section class="band" id="education"><div class="wrap">
+  <div class="sec-h reveal"><h2>Education &amp; experience</h2><p>More than three years of research experience in manufacturing process analysis, statistical modeling and data-driven optimization, plus three years of university teaching.</p></div>
+  <figure class="campus reveal"><img src="/images/site/84c7ee8d37.jpg" alt="Aerial view of the Louisiana Tech University campus quad in Ruston, Louisiana" loading="lazy"><figcaption><b>Louisiana Tech University</b><span>Ruston, Louisiana · where I earned my M.S. and am completing my Ph.D.</span></figcaption></figure>
+  <div class="tl2">
+    <div class="tcol"><h3 class="tcap">Education</h3><ol class="tlist"><li class="ti now" style="--i:0"><div class="when">Mar 2023 – expected May 2027 · <b>Current</b></div><h3>Ph.D., Computational Analysis and Modeling</h3><div class="org">Louisiana Tech University · Ruston, LA</div><ul><li>Research on generative digital twins and scientific machine learning for additive manufacturing.</li></ul></li><li class="ti" style="--i:1"><div class="when">Mar 2023 – May 2025</div><h3>M.S., Computer Science</h3><div class="org">Louisiana Tech University · Ruston, LA</div><ul><li>GPA 3.53 / 4.00</li></ul></li><li class="ti" style="--i:2"><div class="when">Mar 2016 – Dec 2020</div><h3>B.Sc., Computer Science and Engineering</h3><div class="org">Daffodil International University · Dhaka, Bangladesh</div><ul><li>GPA 3.82 / 4.00</li></ul></li></ol></div>
+    <div class="tcol"><h3 class="tcap">Experience</h3><ol class="tlist"><li class="ti now" style="--i:0"><div class="when">May 2025 – Present · <b>Current</b></div><h3>Graduate Research Assistant</h3><div class="org">AM³ Laboratory, Institute for Micromanufacturing</div><ul><li>Analyze experimental and simulation data from LPBF, WAAM and AFSD to characterize parameter–response relationships, variability and defects.</li><li>Build physics-inspired digital twins and ML models for process prediction, inverse parameter estimation and optimization.</li></ul></li><li class="ti" style="--i:1"><div class="when">Mar 2023 – Apr 2025</div><h3>Graduate Research Assistant</h3><div class="org">Statistics and Machine Learning Laboratory, Louisiana Tech</div><ul><li>Developed and validated ML and computer-vision models for smoke detection, density estimation, forecasting and network recovery.</li><li>CNNs, LSTMs, reinforcement learning, object detection, segmentation and probabilistic density estimation.</li></ul></li><li class="ti" style="--i:2"><div class="when">3 years</div><h3>Graduate Teaching Assistant</h3><div class="org">General Chemistry Laboratories, Louisiana Tech University</div><ul><li>Supported undergraduate General Chemistry laboratory instruction: experimental activities, student supervision and assessment.</li></ul></li><li class="ti" style="--i:3"><div class="when">Nov 2022</div><h3>Salesforce Development Trainee</h3><div class="org">Inovi Solutions · Dhaka, Bangladesh</div><ul><li>Built and configured Salesforce applications with Apex; testing, debugging and data-integrity validation.</li></ul></li></ol></div>
+  </div>
+  <a class="btn" href="#about" style="margin-top:26px">Full background on the About page →</a>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+  <div class="sec-h reveal"><h2>Results in numbers</h2><p>Outcomes from my research and industry projects.</p></div>
+  <div class="res reveal">
+    <div><b>R² ≈ 0.948</b><span>Digital twin accuracy</span><small>Melt-pool prediction, three train–test splits</small></div>
+    <div><b>+39%</b><span>Smoke-detection precision</span><small>0.378 → 0.527; false discovery rate 0.589 → 0.407</small></div>
+    <div><b>~12×</b><span>Fewer tokens per solved task</span><small>LLM coding agents, 5,835 runs</small></div>
+    <div><b>60-case</b><span>Design of experiments</span><small>WAAM small-data process modeling</small></div>
+    <div><b><!--b:cites-->51<!--/b:cites--></b><span>Citations</span><small>Google Scholar, h-index <!--b:h-->3<!--/b:h--></small></div>
+    <div><b>Black Belt</b><span>Six Sigma</span><small>Preventive-maintenance analytics project</small></div>
+  </div>
+</div></section>
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-h reveal"><h2>Selected projects</h2><p>What I built, the methods behind it and the measurable result.</p></div>
+<div class="filters" id="pjf" role="group" aria-label="Filter projects"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="cv" aria-pressed="false">Computer vision</button><button type="button" data-v="ml" aria-pressed="false">Machine learning & AI</button><button type="button" data-v="da" aria-pressed="false">Data analytics</button></div>
+  <div class="pjs"><article class="pj reveal" data-cat="cv"><div class="pj-m"><b>0.378 → 0.527</b><span>precision on the final evaluation set</span></div><div class="pj-b"><div class="when">2024–2025 · Computer vision</div><h3>Hybrid Wildfire Smoke Detection Framework</h3><ul><li>Multistage pipeline: smoke localization, forest-region masking and probabilistic pixel analysis for aerial imagery.</li><li>False discovery rate reduced from 0.589 to 0.407. A follow-up paper integrating YOLO and KDE is under review at IEEE Transactions on Image Processing.</li></ul><div class="chips"><span class="chip">YOLOv7</span><span class="chip">Mask R-CNN</span><span class="chip">Segment Anything</span><span class="chip">GMM</span><span class="chip">KDE</span><span class="chip">OpenCV</span></div><button type="button" class="btn csbtn" data-cs="0">Read case study →</button></div></article><article class="pj reveal" data-cat="ml"><div class="pj-m"><b>R² ≈ 0.948</b><span>across three train–test splits</span></div><div class="pj-b"><div class="when">2025–2026 · Machine learning & AI</div><h3>Bidirectional Physics-Inspired Digital Twin</h3><ul><li>Generative model (CVAE and CNN–CVAE) that predicts melt-pool geometry, reconstructs cross-sectional images and solves the inverse problem: parameters for a target geometry.</li><li>Multimodal training on 810 numerical samples and 23 calibrated images.</li><li>Published in the Journal of Intelligent Manufacturing; Louisiana Board of Regents RCS project.</li></ul><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">CVAE</span><span class="chip">CNN–CVAE</span><span class="chip">Multimodal learning</span></div><button type="button" class="btn csbtn" data-cs="1">Read case study →</button></div></article><article class="pj reveal" data-cat="ml"><div class="pj-m"><b>5,835 runs</b><span>placebo-controlled experiment</span></div><div class="pj-b"><div class="when">2026 · Machine learning & AI</div><h3>Token Budgets for LLM Coding Agents</h3><ul><li>Factorial experiment crossing budget enforcement with budget disclosure on two executable program-repair benchmarks, two open models and three cap levels.</li><li>Enforcing a calibrated cap cut tokens per resolved task about twelvefold while lowering resolution by 20.0 percentage points; disclosing the budget never helped. Preprint on arXiv.</li></ul><div class="chips"><span class="chip">LLM agents</span><span class="chip">Experimental design</span><span class="chip">Statistics</span><span class="chip">Python</span></div><button type="button" class="btn csbtn" data-cs="2">Read case study →</button></div></article><article class="pj reveal" data-cat="ml"><div class="pj-m"><b>60-case DOE</b><span>50 training + 10 independent validation runs</span></div><div class="pj-b"><div class="when">2026–Present · Machine learning & AI</div><h3>Small-Data Process Modeling</h3><ul><li>Benchmarks ANN, CVAE and SVR for prediction from a limited experimental dataset (wire arc additive manufacturing).</li><li>Repeated-split validation and feature importance to quantify how each input drives the prediction.</li></ul><div class="chips"><span class="chip">Python</span><span class="chip">ANN</span><span class="chip">CVAE</span><span class="chip">SVR</span><span class="chip">Feature importance</span></div><button type="button" class="btn csbtn" data-cs="3">Read case study →</button></div></article><article class="pj reveal" data-cat="ml"><div class="pj-m"><b>Published</b><span>Molecular Catalysis</span></div><div class="pj-b"><div class="when">2025 · Machine learning & AI</div><h3>ML Optimization of Ammonia Decomposition Catalysts</h3><ul><li>Compared linear, kernel and ensemble regression models from material and operating descriptors.</li><li>Feature engineering, synthetic data augmentation, cross-validation and hyperparameter tuning.</li></ul><div class="chips"><span class="chip">Regression</span><span class="chip">XGBoost</span><span class="chip">Data augmentation</span><span class="chip">Cross-validation</span></div><button type="button" class="btn csbtn" data-cs="4">Read case study →</button></div></article><article class="pj reveal" data-cat="da"><div class="pj-m"><b>Black Belt</b><span>Six Sigma project</span></div><div class="pj-b"><div class="when">2026–Present · Data analytics</div><h3>Reactive Failure Analysis &amp; Preventive Maintenance</h3><ul><li>Builds asset-level maintenance histories from JD Edwards work-order data.</li><li>Finds recurring failure clusters (recurrence intervals, MTBF) and recommends preventive work orders with estimated downtime avoided.</li></ul><div class="chips"><span class="chip">SQL</span><span class="chip">Data analysis</span><span class="chip">Reliability</span><span class="chip">DMAIC</span></div><button type="button" class="btn csbtn" data-cs="5">Read case study →</button></div></article></div>
+</div></section>
+
+
+<section class="band" id="roles"><div class="wrap">
+  <div class="sec-h reveal"><h2>Roles I fit</h2><p>Hiring for one of these? Here is the evidence, and a button that lights up the matching skills below.</p></div>
+  <div class="roles"><article class="role reveal" data-r="ml"><h3>Machine learning engineer / Data scientist</h3><p>Deep learning, computer vision and generative models taken from data to validated results.</p><ul><li>M.S. Computer Science; Python, PyTorch, TensorFlow, scikit-learn, SQL</li><li>Smoke detection precision 0.378 → 0.527; digital twin R² ≈ 0.948</li><li>LLM coding-agent experiment (5,835 runs)</li></ul><button type="button" class="copy rbtn" data-r="ml">Highlight matching skills ↓</button></article><article class="role reveal" data-r="pc"><h3>Process control analyst</h3><p>Statistical control of real processes: find the variation, the root cause and the fix.</p><ul><li>Six Sigma Black Belt and Green Belt, DMAIC</li><li>SPC, process capability, ANOVA, DOE, regression, root cause analysis</li><li>Black Belt project: failure recurrence, MTBF and preventive maintenance from JD Edwards data</li></ul><button type="button" class="copy rbtn" data-r="pc">Highlight matching skills ↓</button></article><article class="role reveal" data-r="pe"><h3>Process / manufacturing engineer</h3><p>Process characterization and optimization for advanced manufacturing.</p><ul><li>LPBF, WAAM and AFSD research in the AM³ Laboratory</li><li>Parameter–response analysis, variability, defects and yield</li><li>Designed a 60-case DOE; inverse parameter estimation for target geometry</li></ul><button type="button" class="copy rbtn" data-r="pe">Highlight matching skills ↓</button></article><article class="role reveal" data-r="ce"><h3>Computational engineer / Research scientist</h3><p>Physics-inspired models that fuse simulation, experiment and images.</p><ul><li>Ph.D. in Computational Analysis and Modeling (May 2027)</li><li>Generative digital twins, inverse problems, uncertainty quantification</li><li><!--b:papcites-->9 papers and preprints, 51 citations<!--/b:papcites--></li></ul><button type="button" class="copy rbtn" data-r="ce">Highlight matching skills ↓</button></article></div>
+</div></section>
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h reveal"><h2>Skills &amp; certifications</h2><p>65 skills across software, machine learning, computer vision, statistics and manufacturing. Type a skill to check for it.</p></div>
+  <h3 style="font-size:18px;margin:0 0 12px">Core tools</h3>
+  <div class="tools reveal" aria-label="Core tools"><div><i style="--c:#3776AB">Py</i>Python</div><div><i style="--c:#EE4C2C">PT</i>PyTorch</div><div><i style="--c:#FF8F00">TF</i>TensorFlow</div><div><i style="--c:#F7931E">sk</i>scikit-learn</div><div><i style="--c:#336791">SQL</i>SQL</div><div><i style="--c:#276DC3">R</i>R</div><div><i style="--c:#E16737">M</i>MATLAB / Simulink</div><div><i style="--c:#7AB800">Mt</i>Minitab</div><div><i style="--c:#5C3EE8">CV</i>OpenCV</div><div><i style="--c:#150458">Pd</i>Pandas / NumPy</div><div><i style="--c:#F37626">Jp</i>Jupyter</div><div><i style="--c:#24292F">Git</i>Git / GitHub</div></div>
+
+  <div class="filters" id="rolef" role="group" aria-label="Highlight skills for a role"><button type="button" data-r="" aria-pressed="true">All skills</button><button type="button" data-r="ml" aria-pressed="false">ML / data science</button><button type="button" data-r="pc" aria-pressed="false">Process control</button><button type="button" data-r="pe" aria-pressed="false">Process engineering</button><button type="button" data-r="ce" aria-pressed="false">Computational engineering</button></div>
+  <input class="search" id="skq" type="search" placeholder="Search skills, e.g. Python, DOE, SPC" aria-label="Search skills"><span class="skc" id="skc" aria-live="polite"></span>
+  <div class="skgs"><div class="skg reveal"><h3>Programming &amp; tools</h3><div class="chips"><span class="sk">Python</span><span class="sk">R</span><span class="sk">MATLAB</span><span class="sk">MATLAB Simulink</span><span class="sk">SQL</span><span class="sk">PyTorch</span><span class="sk">TensorFlow</span><span class="sk">scikit-learn</span><span class="sk">TorchRL</span><span class="sk">Pandas</span><span class="sk">NumPy</span><span class="sk">Minitab</span><span class="sk">Jupyter</span><span class="sk">Google Colab</span><span class="sk">Git</span><span class="sk">GitHub</span></div></div><div class="skg reveal"><h3>Machine learning &amp; modeling</h3><div class="chips"><span class="sk">Deep learning</span><span class="sk">Generative models</span><span class="sk">Generative digital twins</span><span class="sk">CVAE</span><span class="sk">CNN–CVAE</span><span class="sk">Forward &amp; inverse modeling</span><span class="sk">Small-data regression</span><span class="sk">SVR</span><span class="sk">Random forest</span><span class="sk">XGBoost</span><span class="sk">CNN</span><span class="sk">LSTM</span><span class="sk">Prophet</span><span class="sk">TD3 reinforcement learning</span><span class="sk">Gaussian mixture models</span><span class="sk">Kernel density estimation</span><span class="sk">Feature importance</span><span class="sk">Cross-validation</span></div></div><div class="skg reveal"><h3>Computer vision</h3><div class="chips"><span class="sk">YOLOv7</span><span class="sk">Mask R-CNN</span><span class="sk">Segment Anything</span><span class="sk">OpenCV</span><span class="sk">Fiji / ImageJ</span><span class="sk">Object detection</span><span class="sk">Image segmentation</span><span class="sk">Image reconstruction</span></div></div><div class="skg reveal"><h3>Statistics &amp; quality</h3><div class="chips"><span class="sk">Six Sigma</span><span class="sk">DMAIC</span><span class="sk">Design of Experiments (DOE)</span><span class="sk">ANOVA</span><span class="sk">Statistical Process Control (SPC)</span><span class="sk">Regression</span><span class="sk">Multivariate regression</span><span class="sk">Correlation analysis</span><span class="sk">Process capability</span><span class="sk">Root cause analysis</span><span class="sk">Sensitivity analysis</span><span class="sk">Uncertainty quantification</span><span class="sk">Model validation</span></div></div><div class="skg reveal"><h3>Manufacturing &amp; process</h3><div class="chips"><span class="sk">LPBF</span><span class="sk">WAAM</span><span class="sk">AFSD</span><span class="sk">Process characterization</span><span class="sk">Process variability</span><span class="sk">Defect data analysis</span><span class="sk">Parameter–response analysis</span><span class="sk">Process optimization</span><span class="sk">Yield improvement</span><span class="sk">FinFET fundamentals &amp; fabrication</span></div></div></div>
+  <div class="cgs"><div class="cg reveal"><h3>Certifications</h3><ul class="clist"><li><b>Six Sigma Green Belt</b><span>Certified</span></li><li><b>Six Sigma Black Belt</b><span>Certified</span></li><li><b>ISACA Data Science Fundamentals</b><span>Certificate</span></li><li><b>ISACA Cybersecurity Fundamentals</b><span>Certificate</span></li></ul></div><div class="cg reveal"><h3>Honors &amp; awards</h3><ul class="clist"><li><b>Entergy Corporation LP&amp;L Endowed College of Engineering and Science Scholarship</b><span>June 2025</span></li><li><b>Doctoral Tuition Scholarship, College of Engineering and Science</b><span>2024–2025</span></li></ul></div><div class="cg reveal"><h3>Professional memberships</h3><ul class="clist"><li><b>American Society of Mechanical Engineers (ASME)</b><span>Member, 2025–present</span></li><li><b>Institute of Electrical and Electronics Engineers (IEEE)</b><span>Member, 2025–present</span></li></ul></div></div>
+</div></section>
+
+
+<section class="band" id="publications"><div class="wrap">
+  <div class="sec-h reveal"><h2>Publications</h2><p>Filter by topic or type, search a keyword, and open any paper for its abstract and citation.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
+  <div class="filters" id="types" role="group" aria-label="Filter by type"></div>
+  <input class="search" id="q" type="search" placeholder="Search titles, authors and venues" aria-label="Search publications">
+  <div class="pubs" id="pubs" aria-live="polite"></div>
+  <div class="note">Sources: Google Scholar, ORCID and OpenAlex, updated automatically. Citation counts are from Google Scholar.</div>
+
+  <div class="prv reveal" id="review">
+    <!--b:reviews--><div class="prv-h"><h3>Peer review · 5 verified reviews</h3><span>Source: ORCID · updated Dec 2, 2026</span></div>
+    <ul>
+      <li><span class="n">2</span><div><b>Journal of Intelligent Manufacturing</b><small>Springer Nature</small></div><span class="yr">2026</span></li>
+      <li><span class="n">1</span><div><b>ASME Journal of Engineering Materials and Technology</b><small>ASME</small></div><span class="yr">2026</span></li>
+      <li><span class="n">2</span><div><b>IEEE Internet of Things Journal</b><small>IEEE</small></div><span class="yr">2025</span></li>
+    </ul><!--/b:reviews-->
+    <div class="note" style="margin-top:12px">Also a technical paper reviewer for ASME IMECE.</div>
+  </div>
+
+  <div class="pres reveal" id="talks">
+    <div class="prv-h" style="margin-bottom:12px"><h3 style="font-size:24px;font-weight:800">Conference presentations</h3><span>ASME IMECE 2026 · Vancouver, Canada</span></div>
+    <ol>
+      <li>Machine Learning Assisted Process Parameter Analysis of Wire-Arc Additively Manufactured 316 Stainless Steel Using Small Dataset<small>First author · accepted paper</small></li>
+      <li>Atomistic Investigation of Acoustic Softening and Dislocation Behavior in the Fe–Ni–Cr Ternary System for Solid-State Manufacturing in Space<small>Co-author · accepted paper</small></li>
+      <li>Additive Friction Stir Deposition of Lunar Regolith Integrated Aluminum Alloy for Space Manufacturing and Repair<small>Co-author · accepted paper</small></li>
+    </ol>
+  </div>
+</div></section>
+<div class="paper" id="paper" role="dialog" aria-modal="true" aria-labelledby="ppT" hidden><div class="pp-in" id="ppIn"></div></div>
+
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="sec-h reveal"><h2>Gallery</h2><p>Moments from campus, the lab and beyond. Swipe or use the arrows; tap a photo to enlarge it.</p></div>
+  <div class="slider reveal"><div class="gallery" id="gal" tabindex="0" aria-label="Photo slider">
+    <button class="g1" data-c="Louisiana Tech University campus"><img src="/images/site/84c7ee8d37.jpg" alt="Aerial view of a large group gathered on the Louisiana Tech campus quad"><span>Louisiana Tech University</span></button>
+    <button class="g2" data-c="Portrait"><img src="/images/site/132cc6fd0f.jpg" alt="Sabbir Alom Shuvo in a navy suit"><span>Portrait</span></button>
+    <button class="g3" data-c="My research workstation"><img src="/images/site/68518a8b42.jpg" alt="Research workstation"><span>My workstation</span></button>
+    <button class="g4" data-c="The first researchers: a science collage"><img src="/images/site/6a3c698361.jpg" alt="Collage of science and research imagery"><span>Science collage</span></button>
+    <button class="g5" data-c="Portrait"><img src="/images/site/ce261f87e0.jpg" alt="Sabbir Alom Shuvo seated in an armchair"><span>Portrait</span></button>
+  </div><button type="button" class="sl-b sl-p" id="slP" aria-label="Previous photo">←</button><button type="button" class="sl-b sl-n" id="slN" aria-label="Next photo">→</button><div class="sl-dots" id="slD"></div></div>
+</div></section>
+<div class="lb" id="cvbox" role="dialog" aria-modal="true" aria-labelledby="cvT"><div class="cvd"><h3 id="cvT">Download CV</h3><p>Choose a version.</p>
+  <div class="cvo"><b>Academic CV</b><span>Research, publications, projects, honors and leadership.</span></div>
+  <div class="cvo"><b>Industry résumé</b><span>Two pages focused on process engineering, statistics, Six Sigma and data analysis.</span></div>
+  <p class="note">In this preview the files can't be downloaded. On the live site both PDFs will download from these buttons.</p>
+  <button class="btn" type="button" id="cvX">Close</button></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><div><img id="lbImg" alt=""><p id="lbCap"></p></div><button id="lbX" type="button" aria-label="Close">✕</button></div>
+
+<section class="band" id="news"><div class="wrap">
+  <div class="sec-h reveal"><h2>News</h2><div class="navbtns"><button id="prev" aria-label="Previous news">←</button><button id="next" aria-label="Next news">→</button></div></div>
+  <div class="news" id="newsrow" tabindex="0" aria-label="News items"></div>
+</div></section>
+
+</div>
+<div id="aboutPage" class="page" hidden>
+<section class="band" id="about"><div class="wrap">
+  <a class="back2" href="#top">← Back to home</a>
+  <div class="sec-h reveal"><h2>About Sabbir Alom Shuvo</h2><p>Computational scientist and Graduate Research Assistant at Louisiana Tech University.</p></div>
+  <div class="about">
+    <div class="portrait reveal" id="portrait">
+      <img src="/images/site/ce261f87e0.jpg" alt="Sabbir Alom Shuvo seated in a blue armchair">
+      <img class="off" src="/images/site/132cc6fd0f.jpg" alt="Sabbir Alom Shuvo in a navy suit">
+      <img class="off" src="/images/site/948f7e7d9d.jpg" alt="Sabbir Alom Shuvo smiling">
+      <div class="lab"><b>Sabbir Alom Shuvo</b>Ph.D. Candidate, Computational Analysis &amp; Modeling</div>
+    </div>
+    <div class="bio reveal">
+      <p class="lead">I work at the intersection of artificial intelligence, scientific machine learning, computational modeling and advanced manufacturing, combining physical understanding with data-driven learning to improve prediction, interpretation, optimization and engineering decision-making.</p>
+      <p>In the AM³ Laboratory I study Laser Powder Bed Fusion (LPBF), Wire Arc Additive Manufacturing (WAAM) and Additive Friction Stir Deposition (AFSD): process–parameter relationships, material behavior, variability and defects. A major direction of my work is physics-inspired and generative digital twins. For LPBF I developed a bidirectional digital-twin framework that predicts melt-pool geometry, reconstructs cross-sectional melt-pool images and identifies feasible parameters for a desired geometry, published in the Journal of Intelligent Manufacturing.</p>
+      <div class="more" id="more">
+        <p>My broader interests include scientific machine learning, generative and probabilistic modeling, inverse problems, small-data learning, uncertainty quantification, sensitivity analysis, computer vision and multimodal data integration. I work with methods ranging from conditional variational autoencoders and convolutional neural networks to support-vector models, ensemble learning, reinforcement learning, Gaussian mixture models and kernel density estimation, and I use multivariate analysis, experimental design, feature importance and sensitivity analysis to understand the mechanisms behind complex datasets rather than treating models as black boxes.</p>
+        <p>My research extends beyond additive manufacturing: computer-vision and probabilistic methods for wildfire smoke detection and density estimation, machine learning for ammonia decomposition catalyst optimization, intelligent recovery strategies for software-defined networks, and contributions in semiconductor technology, renewable energy and applied data science.</p>
+        <p>Before joining the AM³ Laboratory, I was a Graduate Research Assistant in the Statistics and Machine Learning Laboratory at Louisiana Tech, applying machine learning, computer vision, statistical analysis, sequential modeling and reinforcement learning to interdisciplinary problems, with careful data preprocessing, feature engineering, hyperparameter optimization, cross-validation and evaluation of model reliability. I have also served as a Graduate Teaching Assistant in General Chemistry laboratories, supporting undergraduate instruction, experimental activities, student supervision and assessment.</p>
+        <p>I earned my M.S. in Computer Science from Louisiana Tech University and my B.Sc. in Computer Science and Engineering from Daffodil International University, Bangladesh. Computer science gave me an early foundation in programming, algorithms, software development, automation, robotics and data systems, which I have expanded toward scientific computing and engineering analysis. Before graduate school I trained as a Salesforce Development Trainee at Inovi Solutions, working on enterprise applications, structured data workflows, automation, testing and debugging.</p>
+        <p>Beyond research, I contribute through peer review, interdisciplinary collaboration, student leadership and mentoring. I have served as General Secretary of the Graduate Student Council and Treasurer of the Students’ Association of Bangladesh at Louisiana Tech, and I received the Entergy Corporation LP&amp;L Endowed College of Engineering and Science Scholarship and Louisiana Tech doctoral tuition support.</p>
+        <p>My long-term goal is to build reliable, reusable and generalizable computational intelligence frameworks that connect experimental data, physical knowledge, simulation and AI, advancing digital twins, inverse design and multiscale methods that reduce trial-and-error and turn complex data into practical decisions. I see AI not simply as a prediction tool, but as a way of understanding, designing and controlling complex physical systems.</p>
+      </div>
+      <button class="toggle" id="moreBtn" type="button" aria-expanded="false" aria-controls="more">Read full bio</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Background" id="tabs"></div>
+  <div class="tl" id="tl" role="tabpanel"></div>
+
+  <div class="labcard reveal">
+    <div class="ph"><img src="/images/site/68518a8b42.jpg" alt="Research workstation running simulation code"></div>
+    <div class="tx">
+      <h3>AM³ Laboratory</h3>
+      <p style="color:var(--mute);margin:0">Additive Manufacturing, Mechanics, and Materials Laboratory at the Institute for Micromanufacturing (IfM), Louisiana Tech University. I develop the computational and machine-learning side of the lab's manufacturing research: forward process models, inverse parameter estimation, multimodal learning and uncertainty assessment.</p>
+      <ul><li>LPBF</li><li>WAAM</li><li>AFSD</li><li>Digital twins</li><li>Generative models</li><li>Uncertainty quantification</li></ul>
+    </div>
+  </div>
+
+  <div class="creds reveal">
+    <div class="cred"><div><h3>Résumé</h3><p>Print this page or save it as a PDF for a one-file résumé with education, experience and service.</p></div><button type="button" class="btn" onclick="window.print()">Print / save as PDF</button></div>
+  </div>
+</div></section>
+
+</div>
+<footer id="contact" class="band ft"><div class="wrap">
+  <div class="ft-cta">
+    <div>
+      <span class="who-k">Contact</span>
+      <h2>Hiring or collaborating? Let's talk.</h2>
+      <p>Open to full-time roles in machine learning, data science, process control and process engineering. I usually reply within a day.</p>
+      <a class="btn hot" href="mailto:shovon961@gmail.com">Email me</a>
+    </div>
+    <ul class="ft-list">
+      <li><span>Email</span><a href="mailto:shovon961@gmail.com">shovon961@gmail.com</a></li>
+      <li><span>University</span><a href="mailto:sas115@latech.edu">sas115@latech.edu</a></li>
+      <li><span>Location</span>Ruston, Louisiana · open to relocation</li>
+      <li><span>Profiles</span><span class="ft-pro"><a href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&amp;hl=en" rel="me">Google Scholar</a><a href="https://orcid.org/0000-0002-7124-2459" rel="me">ORCID</a><a href="https://www.linkedin.com/in/s-shuvo/" rel="me">LinkedIn</a><a href="https://github.com/shuvo961" rel="me">GitHub</a></span></li>
+    </ul>
+  </div>
+  <div class="ft-bar"><small>© 2026 Sabbir Alom Shuvo · sashuvo.com</small><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<script>
+{
+/* Keep the site's effects for everyone (Windows turns 'reduce motion' on for many PCs); only stop tilt and autoplay when it is set. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, reduce = false;
+
+/* ---------- build plate: laser hatching + reactive powder ---------- */
+const cv = document.getElementById('plate'), cx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, dots = [], tracks = [], laser = {x:0,y:0,row:0,dir:1,layer:0};
+const mouse = {x:-999,y:-999};
+const HOT = '#ff5a1f', HOT2 = '#ffb347';
+function size(){
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const gap = W < 600 ? 22 : 18; dots = [];
+  for (let y = gap/2; y < H; y += gap) for (let x = gap/2; x < W; x += gap)
+    dots.push({ox:x, oy:y, x, y, vx:0, vy:0, heat:0});
+  tracks = []; laser = {x:W*0.42, y:H*0.18, row:0, dir:1, layer:0};
+}
+const plate = () => ({x0:W*0.54, x1:W*0.97, y0:Math.max(110,H*0.14), y1:H*0.92});
+function dark(){ return matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark'; }
+function frame(){
+  const P = W < 700 ? {x0:W*0.04, x1:W*0.96, y0:120, y1:440} : plate();
+  const dk = dark();
+  cx.clearRect(0,0,W,H);
+  // advance laser along serpentine hatch
+  const step = W < 600 ? 6 : 9, pitch = 11;
+  laser.x += step*laser.dir;
+  if (laser.x > P.x1 || laser.x < P.x0){
+    laser.dir *= -1; laser.row++; laser.x = Math.max(P.x0, Math.min(P.x1, laser.x));
+    if (P.y0 + laser.row*pitch > P.y1){ laser.row = 0; laser.layer++; tracks = []; }
+  }
+  laser.y = P.y0 + laser.row*pitch;
+  tracks.push({x:laser.x, y:laser.y, a:1});
+  if (tracks.length > 4000) tracks.shift();
+  // powder dots
+  for (const d of dots){
+    const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx,dy);
+    if (dist < 110){ const f = (110-dist)/110; d.vx += dx/dist*f*1.6; d.vy += dy/dist*f*1.6; d.heat = Math.min(1, d.heat + f*0.15); }
+    const lx = d.x - laser.x, ly = d.y - laser.y;
+    if (lx*lx + ly*ly < 900) d.heat = 1;
+    d.vx += (d.ox - d.x)*0.04; d.vy += (d.oy - d.y)*0.04; d.vx *= 0.86; d.vy *= 0.86;
+    d.x += d.vx; d.y += d.vy; d.heat *= 0.965;
+    const inP = d.ox > P.x0-8 && d.ox < P.x1+8 && d.oy > P.y0-8 && d.oy < P.y1+8;
+    const base = dk ? (inP ? 0.30 : 0.12) : (inP ? 0.32 : 0.12);
+    cx.fillStyle = d.heat > 0.05 ? `rgba(255,${90+Math.round(d.heat*90)},31,${base + d.heat*0.7})` : (dk ? `rgba(160,190,195,${base})` : `rgba(30,70,78,${base+0.08})`);
+    cx.beginPath(); cx.arc(d.x, d.y, 1.3 + d.heat*1.6, 0, 6.283); cx.fill();
+  }
+  // solidified tracks
+  cx.lineCap = 'round';
+  for (let i = 1; i < tracks.length; i++){
+    const a = tracks[i-1], b = tracks[i];
+    if (a.y !== b.y) continue;
+    const age = (tracks.length - i)/tracks.length;
+    cx.strokeStyle = age < 0.04 ? HOT2 : (dk ? `rgba(255,120,60,${0.55 - age*0.4})` : `rgba(190,70,20,${0.5 - age*0.35})`);
+    cx.lineWidth = age < 0.04 ? 3.2 : 2.2;
+    cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+  }
+  // melt pool glow
+  const g = cx.createRadialGradient(laser.x, laser.y, 0, laser.x, laser.y, 46);
+  g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.2, 'rgba(255,179,71,.9)'); g.addColorStop(1, 'rgba(255,90,31,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(laser.x, laser.y, 46, 0, 6.283); cx.fill();
+  // beam
+  cx.strokeStyle = 'rgba(255,90,31,.35)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.moveTo(laser.x, 0); cx.lineTo(laser.x, laser.y); cx.stroke();
+  // layer label
+  cx.fillStyle = dk ? 'rgba(200,215,215,.75)' : 'rgba(30,50,55,.7)'; cx.font = '13px Inter, sans-serif';
+  if (!reduce) requestAnimationFrame(frame);
+}
+const hero = document.getElementById('top');
+hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+const ro = new ResizeObserver(size); ro.observe(cv); size(); frame();
+
+/* ---------- research areas ---------- */
+const icon = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const areas = [
+  {t:'Additive Manufacturing and Process Modeling', d:'LPBF, WAAM and AFSD: process–parameter relationships, material behavior, variability and defects.', i:'<path d="M4 18h16M6 14h12M8 10h8"/><circle cx="12" cy="5" r="2"/>'},
+  {t:'Digital Twin Development', d:'Physics-inspired and generative twins for forward process prediction and inverse parameter estimation.', i:'<rect x="3" y="4" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><path d="M11 8h4a2 2 0 0 1 2 2v2M13 16H9a2 2 0 0 1-2-2v-2"/>'},
+  {t:'Machine Learning and Predictive Analytics', d:'Small-data learning, ensembles and deep models for reliable engineering predictions.', i:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.5 7.5 11 16.5M16.5 7.5 13 16.5M8 6h8"/>'},
+  {t:'Reinforcement Learning for Network Control', d:'Intelligent recovery strategies for software-defined networks.', i:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M11 7 6 16M13 7l5 9M7 18h10"/>'},
+  {t:'Environmental Monitoring and Computer Vision', d:'Wildfire smoke detection and density estimation from imagery with probabilistic analysis.', i:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
+  {t:'Intelligent Systems for Industrial Applications', d:'Data-driven decision tools that turn manufacturing and engineering data into action.', i:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'}
+];
+const ana = [
+  {t:'Physics-Inspired & Scientific Machine Learning', d:'Models that respect the physics behind the data.', i:'<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="7"/>'},
+  {t:'Multivariate, Sensitivity & Uncertainty Analysis', d:'Which inputs matter, and how confident a prediction really is.', i:'<path d="M3 17c3-8 5-8 9 0s6 8 9 0"/><path d="M12 3v4"/>'},
+  {t:'Probabilistic & Generative Data Modeling', d:'CVAE, GMM and KDE to model whole distributions, not just points.', i:'<path d="M3 20h18"/><path d="M4 20c3-14 5-14 8-6s5 8 8-2"/>'},
+  {t:'Inverse Problems, Parameter Estimation & Design Optimization', d:'From a desired outcome back to the process settings that produce it.', i:'<path d="M4 12h12M12 8l4 4-4 4"/><path d="M20 4v16"/>'},
+  {t:'Process–Structure–Property Relationship Analysis', d:'Linking how a part is made to how it performs.', i:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M9 6h6M6 9l5 6M18 9l-5 6"/>'},
+  {t:'Multimodal Numerical & Image-Based Data Fusion', d:'Combining simulations, experiments and images in one model.', i:'<rect x="3" y="5" width="11" height="9" rx="1.5"/><path d="m3 12 3-3 3 3 2-2 3 3"/><path d="M17 8h4M17 12h4M17 16h4M8 18h13"/>'}
+];
+document.getElementById('ana').innerHTML = ana.map(a => `<div class="an reveal">${icon(a.i)}<div><h3>${a.t}</h3><p>${a.d}</p></div></div>`).join('');
+document.getElementById('areas').innerHTML = areas.map(a => `<article class="area reveal">${icon(a.i)}<h3>${a.t}</h3><p>${a.d}</p></article>`).join('');
+document.querySelectorAll('.area').forEach(el => {
+  el.addEventListener('pointermove', e => { if (calm) return; const r = el.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5; el.style.transform = `perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+/* ---------- citations chart ---------- */
+const cy = [[2022, 1], [2023, 0], [2024, 1], [2025, 17], [2026, 30]], cmax = 30;
+const barsEl = document.getElementById('bars');
+barsEl.innerHTML = cy.map(([y,c]) => `<div class="bar"><b>${c}</b><i class="${c?'':'z'}" data-h="${Math.max(4,c/cmax*100)}"></i><small>${y}</small></div>`).join('');
+const growBars = () => barsEl.querySelectorAll('i').forEach(i => { i.style.height = i.dataset.h + '%'; });
+const bio2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { growBars(); bio2.disconnect(); } }, {threshold:.3});
+bio2.observe(barsEl);
+
+/* ---------- publications ---------- */
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pubs = [{"id": "lpbf-digital-twin", "y": 2026, "k": "Journal", "topic": "Manufacturing & materials", "t": "A Bidirectional Physics-Inspired Digital Twin for Melt-Pool–Process Parameter Interplay in Laser Powder-Bed Fusion", "au": "Sabbir Alom Shuvo, Xiyuan Liu, M Shafiqur Rahman", "v": "Journal of Intelligent Manufacturing", "doi": "10.1007/s10845-026-02922-3", "c": 0, "oa": false, "first": true, "ab": "A bidirectional digital-twin framework that predicts melt-pool geometry, reconstructs cross-sectional melt-pool images and identifies feasible LPBF process parameters for a desired geometry, integrating numerical, experimental and image-based information through generative learning.", "absrc": "Summary of the published work."}, {"id": "ammonia-catalyst-ml", "y": 2026, "k": "Journal", "topic": "Manufacturing & materials", "t": "Machine learning-driven optimization of ammonia decomposition catalysts: A multi-model comparative study with hyperparameter tuning and synthetic data augmentation", "au": "M. A. Shadab Siddiqui, Radif Uddin Ahmed, Sabbir Alom Shuvo, Md Shaib Hossain, Shoaib Mahmud, Md Mamunur Rahman, Wahid Billah, Mst Nushrat Yasmin, Jahril Nur Fauzan, Fahad Alam, Mohammed Nasiruzzaman Shaikh", "v": "Molecular Catalysis 599, 115935", "doi": "10.1016/j.mcat.2026.115935", "c": 3, "oa": false, "ab": "", "absrc": ""}, {"id": "llm-agent-budget", "y": 2026, "k": "Preprint", "topic": "Computing & AI", "t": "Does Your Agent Need to Know Its Budget? A Placebo-Controlled Experiment on LLM Coding Agents", "au": "Iftesam Nabi, Jarif Ul Alam, Sunzid Hassan, Sabbir Alom Shuvo, Md Faiaz Al Islam, Yead Rahman, Mehrab Hosain", "v": "arXiv", "doi": "10.48550/arxiv.2611.21614", "c": 0, "oa": true, "ab": "Organizations deploying autonomous coding agents impose token budgets, yet the causal effects of a budget, and of telling the agent about it, are unmeasured. We conduct a placebo-controlled factorial experiment under a frozen, timestamped protocol, crossing budget enforcement with budget disclosure on two executable program-repair benchmarks (5,835 runs, two open models, three cap levels). Enforcing a calibrated cap reduced task resolution by 20.0 percentage points while reducing tokens per resolved task roughly twelvefold.", "absrc": "Abstract excerpt via OpenAlex."}, {"id": "waam-small-data", "y": 2026, "k": "Accepted", "topic": "Manufacturing & materials", "t": "Machine Learning Assisted Process Parameter Analysis of Wire-Arc Additively Manufactured 316 Stainless Steel Using Small Dataset", "au": "Sabbir Alom Shuvo, A. A. Kabhi, M. A. Siddiquee, X. Liu, S. Thapliyal, M. S. Rahman", "v": "ASME IMECE 2026 · Vancouver, Canada", "doi": "", "c": 0, "oa": false, "ab": "", "absrc": "", "short": true}, {"id": "afsd-civil-infrastructure", "y": 2026, "k": "Manuscript", "topic": "Manufacturing & materials", "t": "Revolutionizing Civil Infrastructure with Additive Friction Stir Deposition of Stainless Steel: A Predictive Thermomechanical Modeling Approach", "au": "MS Rahman, P Nourian, AA Kabhi, Sabbir Alom Shuvo", "v": "Manuscript (2026)", "doi": "", "c": 0, "oa": false, "ab": "", "absrc": "", "short": true}, {"id": "fe-ni-cr-atomistic", "y": 2026, "k": "Accepted", "topic": "Manufacturing & materials", "t": "Atomistic Investigation of Acoustic Softening and Dislocation Behavior in the Fe–Ni–Cr Ternary System for Solid-State Manufacturing in Space", "au": "A. A. Kabhi, H. Sharifi, Sabbir Alom Shuvo, M. A. Siddiquee, M. S. Rahman", "v": "ASME IMECE 2026 · Vancouver, Canada", "doi": "", "c": 0, "oa": false, "ab": "", "absrc": "", "short": true}, {"id": "afsd-lunar-regolith", "y": 2026, "k": "Accepted", "topic": "Manufacturing & materials", "t": "Additive Friction Stir Deposition of Lunar Regolith Integrated Aluminum Alloy for Space Manufacturing and Repair", "au": "M. A. Siddiquee, A. A. Kabhi, Sabbir Alom Shuvo, C. S. Alam, M. S. Rahman", "v": "ASME IMECE 2026 · Vancouver, Canada", "doi": "", "c": 0, "oa": false, "ab": "", "absrc": "", "short": true}, {"id": "smoke-yolo-kde", "y": 2025, "k": "Under review", "topic": "Computing & AI", "t": "Enhanced Smoke Detection Using Advanced Machine Learning Techniques: Integrating YOLO and KDE", "au": "Sabbir Alom Shuvo, X. Liu", "v": "IEEE Transactions on Image Processing", "doi": "", "c": 0, "oa": false, "ab": "", "absrc": "", "short": true}, {"id": "ml-business-intelligence", "y": 2025, "k": "Journal", "topic": "Computing & AI", "t": "Machine Learning in Business Intelligence: From Data Mining to Strategic Insights in MIS", "au": "Sabbir Alom Shuvo, M Tabassum, N Tafannum, S Chadni", "v": "Review of Applied Science and Technology 4(2), 339–369", "doi": "10.63125/drb8py41", "c": 25, "oa": false, "ab": "", "absrc": ""}, {"id": "mobile-birth-registration", "y": 2021, "k": "Journal", "topic": "Computing & AI", "t": "To Design & Develop Mobile-Based Birth Registration System for New Born Baby in Bangladesh", "au": "Sabbir Alom Shuvo, Mantasha Altab Noyela, Md. Fokhray Hossain", "v": "International Journal of Software & Hardware Research in Engineering 9(6)", "doi": "10.26821/IJSHRE.9.6.2021.9608", "c": 3, "oa": true, "first": true, "ab": "Being a developing country, Bangladesh has digitalized in many sectors but registration process for a new born baby in this country is still the conventional system. Manual methods are complex and can cause inaccurate registration. This research creates an automated, globally accessible mobile-based birth registration system to issue a birth certificate immediately to a new born baby in Bangladesh.", "absrc": "Abstract excerpt via OpenAlex."}, {"id": "thin-film-solar-review", "y": 2026, "k": "Journal", "topic": "Other co-authored", "t": "Thin-Film Solar Cells for Solar Thermal Cooling, Heating, and Energy Storage Systems: Materials, Manufacturing, and Emerging Applications", "au": "Sunzid Hassan, Sabbir Alom Shuvo, Jarif Ul Alam, Nafiya Islam, Md Faiaz Al Islam, Yead Rahman, Iftesam Nabi, Fatima Yeasmin, Md. Ashfaq Siddiquee, Ahsanul Alam Kabhi, Mehrab Hosain, M. Shafiqur Rahman", "v": "Energies 19(11), 2684", "doi": "10.3390/en19112684", "c": 2, "oa": true, "ab": "Thin-film solar cells (TFSCs) remain a cornerstone of the global transition toward renewable energy, characterized by consistent reductions in manufacturing costs and steady gains in power conversion efficiency. In addition to electricity generation, TFSCs play an important role in advanced solar thermal cooling, heating, and energy storage systems, where their tunable optical absorption, low thermal mass, and flexibility enable integration with photovoltaic–thermal (PV/T) collectors, thermally driven cooling cycles, and hybrid thermal–electrical storage architectures.", "absrc": "Abstract excerpt via OpenAlex.", "other": true}, {"id": "finfet-review", "y": 2026, "k": "Journal", "topic": "Other co-authored", "t": "FinFET technology: a comprehensive review on materials, structures, fabrication, and device performance", "au": "Yead Rahman, Md Faiaz Al Islam, Nafiya Islam, Sunzid Hassan, Sabbir Alom Shuvo, Iftesam Nabi, Jarif Ul Alam", "v": "International Journal of Electrical and Computer Engineering 16(1), 89–101", "doi": "10.11591/ijece.v16i1.pp89-101", "c": 2, "oa": true, "ab": "As semiconductor devices become smaller, FinFETs have replaced traditional planar MOSFETs. Planar devices face issues like weak electrostatic control and high leakage current at small sizes. FinFETs solve these problems with a three-dimensional structure and multigate design. This improves gate control and reduces short-channel effects. This paper explains FinFET design, materials, and fabrication methods. It highlights how fin geometry affects current flow and device performance.", "absrc": "Abstract excerpt via OpenAlex.", "other": true}, {"id": "web-security-ai-era", "y": 2025, "k": "Conference", "topic": "Other co-authored", "t": "Web Technologies Security in the AI Era: A Survey of CDN-Enhanced Defenses", "au": "Mehrab Hosain, Sabbir Alom Shuvo, Matthew Idakwo Ogbe, Md Shah Jalal Mazumder, Yead Rahman, Md. Azizul Hakim, Anukul Pandey", "v": "IEEE Asia Pacific Conference on Wireless and Mobile (APWiMob)", "doi": "10.1109/APWiMob67231.2025.11269122", "c": 5, "oa": true, "ab": "The modern web stack, which is dominated by browser-based applications and API-first backends, now operates under an adversarial equilibrium where automated, AI-assisted attacks evolve continuously. Content Delivery Networks (CDNs) and edge computing place programmable defenses closest to users and bots, making them natural enforcement points for machine-learning (ML) driven inspection, throttling, and isolation.", "absrc": "Abstract excerpt via OpenAlex.", "other": true}, {"id": "broiler-supplementation", "y": 2025, "k": "Journal", "topic": "Other co-authored", "t": "Effects of Citric Acid, Synbiotic, and Probiotic Supplementation Through Drinking Water on Growth Performance, Carcass Yield, and Blood Biochemistry of Broiler Chickens", "au": "Shahadot Hossain, Biswajit Kumar Biswas, Subir Das, Faija Sadia Pory, Rabin Raut, Fatima Yeasmin, Sharif Uddin Khan, Prantho Malakar Dipta, Sabbir Alom Shuvo, Tahera Yeasmin, Md Raihanul Hoque", "v": "Animals 15(8), 1168", "doi": "10.3390/ani15081168", "c": 12, "oa": true, "ab": "A study was undertaken to investigate the effects of non-antibiotic additives (citric acid, synbiotics, and probiotics) administered through drinking water on broiler growth performance, carcass characteristics, and blood biochemical profiles. A total of 400 one-day-old Cobb 500 broiler chicks were randomly divided into four treatment groups, each with 4 replicates of 25 chicks.", "absrc": "Abstract excerpt via OpenAlex.", "other": true}];
+const ME = 'Sabbir Alom Shuvo';
+const auHtml = a => a ? a.split(', ').map(n => n === ME ? `<span class="me">${esc(n)}</span>` : esc(n)).join(', ') : '';
+const topics = ['All topics', ...new Set(['Computing & AI', ...pubs.map(p => p.topic)])];
+const types = ['All types', ...new Set(pubs.map(p => p.k))];
+let topic = 'All topics', type = 'All types', q = '';
+const fEl = document.getElementById('filters'), tEl = document.getElementById('types'), pEl = document.getElementById('pubs');
+const btns = (arr, cur, key) => arr.map(k => { const n = k.startsWith('All') ? pubs.length : pubs.filter(p => p[key] === k).length; return `<button type="button" data-v="${esc(k)}" aria-pressed="${k===cur}">${esc(k)} · ${n}</button>`; }).join('');
+fEl.innerHTML = btns(topics, topic, 'topic'); tEl.innerHTML = btns(types, type, 'k');
+function renderPubs(){
+  const list = pubs.filter(p => (topic.startsWith('All') || p.topic===topic) && (type.startsWith('All') || p.k===type) && (p.t+' '+p.v+' '+p.au).toLowerCase().includes(q));
+  const card = p => `<article class="pub" data-id="${p.id}"><div class="yr">${p.y}</div><div><h3><a href="#paper-${p.id}">${esc(p.t)}</a></h3><div class="meta">${auHtml(p.au)}${p.au?' · ':''}${esc(p.v)}</div><div class="chips"><span class="chip${p.k==='Accepted'||p.k==='Preprint'||p.k==='Under review'?' acc':''}">${p.k}</span><span class="chip">${esc(p.topic)}</span>${p.oa?'<span class="chip">Open access</span>':''}${p.c?`<span class="cb">Cited by ${p.c}</span>`:''}${p.doi?` <a href="https://doi.org/${esc(p.doi)}" onclick="event.stopPropagation()">DOI ↗</a>`:''}</div></div></article>`;
+  const main = list.filter(p => !p.other), oth = list.filter(p => p.other);
+  pEl.innerHTML = list.length ? main.map(card).join('') + (oth.length ? `<h3 class="pubsub">Other co-authored papers</h3>` + oth.map(card).join('') : '') : '<div class="empty">No publications match these filters.</div>';
+  if (!reduce) pEl.querySelectorAll('.pub').forEach((el,i) => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; setTimeout(() => { el.style.opacity = 1; el.style.transform = 'none'; }, 30 + i*40); });
+}
+const pick = (el, set) => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); set(b.dataset.v); renderPubs(); });
+pick(fEl, v => topic = v); pick(tEl, v => type = v);
+document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); renderPubs(); });
+pEl.addEventListener('click', e => { const card = e.target.closest('.pub'); if (card && !e.target.closest('a')) location.hash = 'paper-' + card.dataset.id; });
+renderPubs();
+
+/* ---------- paper pages ---------- */
+const ppEl = document.getElementById('paper'), ppIn = document.getElementById('ppIn');
+const apaName = n => { const w = n.replace(/\./g,'').split(' '); const last = w.pop(); return last + ', ' + w.map(x => x[0] + '.').join(' '); };
+const apa = p => { const a = p.au ? p.au.split(', ').map(apaName) : ['Shuvo, S. A.']; const as = a.length > 1 ? a.slice(0,-1).join(', ') + ', & ' + a[a.length-1] : a[0]; return `${as} (${p.y}). ${p.t}. ${p.v}.${p.doi?' https://doi.org/'+p.doi:''}`; };
+const bib = p => `@article{${p.id.replace(/-/g,'')}${p.y},\n  title   = {${p.t}},\n  author  = {${(p.au||ME).split(', ').join(' and ')}},\n  journal = {${p.v}},\n  year    = {${p.y}}${p.doi?`,\n  doi     = {${p.doi}}`:''}\n}`;
+let lastFocus = null;
+function openPaper(id){
+  const p = pubs.find(x => x.id === id); if (!p) return closePaper();
+  lastFocus = lastFocus || document.activeElement;
+  const others = pubs.filter(x => x.id !== id && x.topic === p.topic).slice(0,4);
+  ppIn.innerHTML = `<button class="back" id="ppBack" type="button">← All publications</button>
+    <div class="crumb">Publications · ${esc(p.topic)} · ${p.k}</div>
+    <h1 id="ppT">${esc(p.t)}</h1>
+    ${p.au?`<div class="au">${auHtml(p.au)}</div>`:''}
+    <div class="vn">${esc(p.v)} · ${p.y}${p.c?` · Cited by ${p.c}`:''}${p.oa?' · Open access':''}</div>
+    <div class="btns" style="margin-top:20px">${p.doi?`<a class="btn hot" href="https://doi.org/${esc(p.doi)}">Read the paper ↗</a>`:''}</div>
+    <h2>Abstract</h2>
+    <p class="abs">${p.ab?esc(p.ab):'The abstract will appear here once the paper is published and indexed.'}</p>
+    ${p.absrc?`<div class="note">${esc(p.absrc)}</div>`:''}
+    ${p.short||!p.au?'':`<h2>How to cite</h2>
+    <div class="cite" id="apa">${esc(apa(p))}</div><button class="copy" data-c="apa" type="button">Copy citation</button>
+    <h2>BibTeX</h2>
+    <div class="cite"><pre id="bib">${esc(bib(p))}</pre></div><button class="copy" data-c="bib" type="button">Copy BibTeX</button>`}
+    ${others.length?`<h2>More in ${esc(p.topic)}</h2><div class="more-p">${others.map(o => `<a href="#paper-${o.id}">${esc(o.t)} <span style="color:var(--mute)">· ${o.y}</span></a>`).join('')}</div>`:''}`;
+  ppEl.hidden = false; ppEl.scrollTop = 0; document.body.style.overflow = 'hidden';
+  document.getElementById('ppBack').focus();
+}
+function closePaper(){ ppEl.hidden = true; document.body.style.overflow = ''; if (lastFocus) { lastFocus.focus?.(); lastFocus = null; } }
+ppIn.addEventListener('click', async e => {
+  if (e.target.id === 'ppBack') { history.length > 1 && location.hash.startsWith('#paper-') ? (location.hash = 'publications') : closePaper(); return; }
+  const c = e.target.closest('.copy'); if (!c) return;
+  try { await navigator.clipboard.writeText(document.getElementById(c.dataset.c).textContent); c.textContent = 'Copied ✓'; } catch { c.textContent = 'Select the text to copy'; }
+});
+const route = () => { const h = location.hash.slice(1); h.startsWith('paper-') ? openPaper(h.slice(6)) : closePaper(); };
+addEventListener('hashchange', route); route();
+addEventListener('keydown', e => { if (e.key === 'Escape' && !ppEl.hidden) location.hash = 'publications'; });
+
+/* ---------- news ---------- */
+const news = [{"id": "imece-2026", "date": "2026-11", "label": "Nov 2026", "title": "Three papers accepted at ASME IMECE 2026", "tag": "Conference", "style": "", "text": "", "link": "", "image": ""}, {"id": "jim-digital-twin", "date": "2026-01", "label": "2026", "title": "Digital twin paper published in Journal of Intelligent Manufacturing", "tag": "Publication", "style": "b", "text": "", "link": "https://doi.org/10.1007/s10845-026-02922-3", "image": ""}, {"id": "iotj-reviewer", "date": "2026-01", "label": "2026", "title": "Serving as reviewer for IEEE Internet of Things Journal", "tag": "Service", "style": "c", "text": "", "link": "", "image": ""}];
+const row = document.getElementById('newsrow');
+row.innerHTML = news.map(n => { const pic = n.image ? `<div class="pic img" style="background-image:url('${/^https?:|^\//.test(n.image) ? esc(n.image) : '/' + esc(n.image)}')"><em>${esc(n.tag)}</em></div>` : `<div class="pic ${esc(n.style||'')}"><em>${esc(n.tag)}</em></div>`; const body = `${pic}<div class="t"><time datetime="${esc(n.date)}">${esc(n.label)}</time><h3>${esc(n.title)}</h3>${n.text?`<p>${esc(n.text)}</p>`:''}</div>`; return n.link ? `<a class="card" href="${esc(n.link)}" target="_blank" rel="noopener">${body}</a>` : `<article class="card">${body}</article>`; }).join('');
+const slide = d => row.scrollBy({left: d*(row.firstElementChild.offsetWidth+16), behavior: reduce?'auto':'smooth'});
+document.getElementById('prev').onclick = () => slide(-1);
+document.getElementById('next').onclick = () => slide(1);
+row.addEventListener('keydown', e => { if (e.key==='ArrowRight') slide(1); if (e.key==='ArrowLeft') slide(-1); });
+
+
+/* ---------- about: bio toggle, portrait crossfade, timeline tabs ---------- */
+const more = document.getElementById('more'), mb = document.getElementById('moreBtn');
+mb.onclick = () => { const o = more.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Show less' : 'Read full bio'; };
+const pimgs = [...document.querySelectorAll('#portrait img')]; let pi = 0;
+if (!calm) setInterval(() => { pimgs[pi].classList.add('off'); pi = (pi+1)%pimgs.length; pimgs[pi].classList.remove('off'); }, 4500);
+const bg = {"Education": [{"h": "Ph.D., Computational Analysis and Modeling", "o": "Louisiana Tech University · Ruston, LA · Mar 2023 – expected May 2027", "p": "Research on generative digital twins and scientific machine learning for additive manufacturing.", "now": 1}, {"h": "M.S., Computer Science", "o": "Louisiana Tech University · Ruston, LA · Mar 2023 – May 2025", "p": "GPA 3.53 / 4.00", "now": 0}, {"h": "B.Sc., Computer Science and Engineering", "o": "Daffodil International University · Dhaka, Bangladesh · Mar 2016 – Dec 2020", "p": "GPA 3.82 / 4.00", "now": 0}], "Experience": [{"h": "Graduate Research Assistant", "o": "AM³ Laboratory, Institute for Micromanufacturing · May 2025 – Present", "p": "Analyze experimental and simulation data from LPBF, WAAM and AFSD to characterize parameter–response relationships, variability and defects. Build physics-inspired digital twins and ML models for process prediction, inverse parameter estimation and optimization.", "now": 1}, {"h": "Graduate Research Assistant", "o": "Statistics and Machine Learning Laboratory, Louisiana Tech · Mar 2023 – Apr 2025", "p": "Developed and validated ML and computer-vision models for smoke detection, density estimation, forecasting and network recovery. CNNs, LSTMs, reinforcement learning, object detection, segmentation and probabilistic density estimation.", "now": 0}, {"h": "Graduate Teaching Assistant", "o": "General Chemistry Laboratories, Louisiana Tech University · 3 years", "p": "Supported undergraduate General Chemistry laboratory instruction: experimental activities, student supervision and assessment.", "now": 0}, {"h": "Salesforce Development Trainee", "o": "Inovi Solutions · Dhaka, Bangladesh · Nov 2022", "p": "Built and configured Salesforce applications with Apex; testing, debugging and data-integrity validation.", "now": 0}], "Leadership & service": [{"h": "General Secretary", "o": "Graduate Student Council, Louisiana Tech · 2024–2025"}, {"h": "Treasurer", "o": "Students' Association of Bangladesh, Louisiana Tech · 2024–2025"}, {"h": "Peer reviewer", "o": "Journal of Intelligent Manufacturing · ASME J. of Engineering Materials and Technology · IEEE Internet of Things Journal", "p": "5 verified reviews on ORCID (2025–2026). Also technical paper reviewer for ASME IMECE.", "now": 1}, {"h": "Professional memberships", "o": "ASME and IEEE · 2025–present", "now": 1}], "Honors & certifications": [{"h": "Entergy Corporation LP&L Endowed College of Engineering and Science Scholarship", "o": "June 2025"}, {"h": "Doctoral Tuition Scholarship, College of Engineering and Science", "o": "2024–2025"}, {"h": "Six Sigma Green Belt", "o": "Certified"}, {"h": "Six Sigma Black Belt", "o": "Certified"}, {"h": "ISACA Data Science Fundamentals", "o": "Certificate"}, {"h": "ISACA Cybersecurity Fundamentals", "o": "Certificate"}], "Skills": [{"h": "Statistics & quality", "o": "Six Sigma · DMAIC · Design of Experiments (DOE) · ANOVA · Statistical Process Control (SPC) · Regression · Multivariate regression · Correlation analysis · Process capability · Root cause analysis · Sensitivity analysis · Uncertainty quantification · Model validation"}, {"h": "Manufacturing & process", "o": "LPBF · WAAM · AFSD · Process characterization · Process variability · Defect data analysis · Parameter–response analysis · Process optimization · Yield improvement · FinFET fundamentals & fabrication"}, {"h": "Machine learning & modeling", "o": "Generative digital twins · CVAE · CNN–CVAE · Forward & inverse modeling · Small-data regression · SVR · Random forest · XGBoost · CNN · LSTM · Prophet · TD3 reinforcement learning · Gaussian mixture models · Kernel density estimation · Feature importance · Cross-validation"}, {"h": "Computer vision", "o": "YOLOv7 · Mask R-CNN · Segment Anything · OpenCV · Fiji / ImageJ · Object detection · Image segmentation · Image reconstruction"}, {"h": "Programming & tools", "o": "Python · R · MATLAB · MATLAB Simulink · SQL · PyTorch · TensorFlow · scikit-learn · TorchRL · Pandas · NumPy · Minitab · Jupyter · Google Colab · Git · GitHub"}]};
+const tabs = document.getElementById('tabs'), tl = document.getElementById('tl');
+const keys = Object.keys(bg);
+tabs.innerHTML = keys.map((k,i) => `<button type="button" role="tab" aria-selected="${i===0}">${k}</button>`).join('');
+const showTab = k => { tl.innerHTML = bg[k].map((x,i) => `<div class="it${x.now?' now':''}" style="animation-delay:${i*80}ms"><h3>${x.h}${x.now?'<span class="pill">Current</span>':''}</h3><div class="org">${x.o}</div>${x.p?`<p>${x.p}</p>`:''}</div>`).join(''); };
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x===b)); showTab(b.textContent); });
+showTab(keys[0]);
+
+/* ---------- gallery lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+document.getElementById('gal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const im = b.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = b.dataset.c; lb.classList.add('open'); document.getElementById('lbX').focus(); });
+const closeLb = () => lb.classList.remove('open');
+document.getElementById('lbX').onclick = closeLb;
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+
+/* ---------- copy email ---------- */
+document.getElementById('copyMail').addEventListener('click', async e => { try { await navigator.clipboard.writeText('shovon961@gmail.com'); e.target.textContent = 'Copied ✓'; } catch { e.target.textContent = 'Select to copy'; } });
+
+/* ---------- pages: home and about ---------- */
+const homeEl = document.getElementById('home'), aboutEl = document.getElementById('aboutPage');
+const navAbout = document.querySelector('nav a[href="#about"]');
+function page(){
+  const h = location.hash.slice(1);
+  if (h.startsWith('paper-')) return;
+  const path = location.pathname.replace(/\/+$/, '');
+  const onAbout = h === 'about' || (!h && path === '/about');
+  homeEl.hidden = onAbout; aboutEl.hidden = !onAbout;
+  navAbout.toggleAttribute('aria-current', onAbout); if (onAbout) navAbout.setAttribute('aria-current','page');
+  if (onAbout) { scrollTo({top:0, behavior:'instant'}); }
+  else if (h) { const t = document.getElementById(h); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+}
+addEventListener('hashchange', page); page();
+if (!location.hash && location.pathname.replace(/\/+$/, '') === '/research') addEventListener('load', () => document.getElementById('publications')?.scrollIntoView());
+
+/* ---------- timelines, skills search, CV dialog ---------- */
+const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.tlist').forEach(el => tio.observe(el));
+const skq = document.getElementById('skq'), skgs = document.querySelector('.skgs'), skc = document.getElementById('skc');
+skq.addEventListener('input', () => { const v = skq.value.trim().toLowerCase(); let n = 0;
+  skgs.querySelectorAll('.sk').forEach(x => { const h = v && x.textContent.toLowerCase().includes(v); x.classList.toggle('hit', h); if (h) n++; });
+  skgs.classList.toggle('filtering', !!v); skc.textContent = v ? (n ? n + ' match' + (n>1?'es':'') : 'No match') : ''; });
+const cvbox = document.getElementById('cvbox');
+document.addEventListener('click', e => { if (e.target.closest('[data-cv]')) { e.preventDefault(); cvbox.classList.add('open'); document.getElementById('cvX').focus(); } });
+document.getElementById('cvX').onclick = () => cvbox.classList.remove('open');
+cvbox.addEventListener('click', e => { if (e.target === cvbox) cvbox.classList.remove('open'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') cvbox.classList.remove('open'); });
+
+/* ---------- project filters ---------- */
+const pjf = document.getElementById('pjf');
+pjf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pjf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  document.querySelectorAll('.pj').forEach(p => { p.hidden = !(b.dataset.v === 'all' || p.dataset.cat === b.dataset.v); }); });
+
+
+
+/* ---------- role-based skill highlighting ---------- */
+const RS = {
+  ml:['Python','PyTorch','TensorFlow','scikit-learn','SQL','Pandas','NumPy','Git','GitHub','Deep learning','Generative models','CVAE','CNN–CVAE','CNN','LSTM','XGBoost','Random forest','SVR','Prophet','TD3 reinforcement learning','Feature importance','Cross-validation','YOLOv7','Mask R-CNN','Segment Anything','OpenCV','Object detection','Image segmentation','Regression','Model validation'],
+  pc:['Six Sigma','DMAIC','Statistical Process Control (SPC)','Process capability','Root cause analysis','ANOVA','Design of Experiments (DOE)','Regression','Correlation analysis','Process variability','Defect data analysis','Yield improvement','Minitab','SQL','Python','R','Model validation'],
+  pe:['LPBF','WAAM','AFSD','Process characterization','Process variability','Defect data analysis','Parameter–response analysis','Process optimization','Yield improvement','Design of Experiments (DOE)','ANOVA','Six Sigma','DMAIC','Root cause analysis','FinFET fundamentals & fabrication','Minitab'],
+  ce:['Generative digital twins','Forward & inverse modeling','Small-data regression','Uncertainty quantification','Sensitivity analysis','MATLAB','MATLAB Simulink','Python','PyTorch','Gaussian mixture models','Kernel density estimation','LPBF','WAAM','AFSD','Process optimization','Multivariate regression']
+};
+const rolef = document.getElementById('rolef');
+const pickRole = r => { rolef.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === r)); skq.value = ''; let n = 0;
+  skgs.querySelectorAll('.sk').forEach(x => { const h = !!r && RS[r].includes(x.textContent); x.classList.toggle('hit', h); if (h) n++; });
+  skgs.classList.toggle('filtering', !!r); skc.textContent = r ? n + ' matching skills' : ''; };
+rolef.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickRole(b.dataset.r); });
+document.querySelectorAll('.rbtn').forEach(b => b.addEventListener('click', () => { pickRole(b.dataset.r); document.getElementById('skills').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }));
+skq.addEventListener('input', () => rolef.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === '')));
+/* ---------- reveal + counters ---------- */
+const count = el => { const n = +el.dataset.n, t0 = performance.now(); const tick = t => { const p = Math.min(1,(t-t0)/1200); el.textContent = Math.round(n*(1-(1-p)**3)); if (p<1) requestAnimationFrame(tick); }; reduce ? el.textContent = n : requestAnimationFrame(tick); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('[data-n]').forEach(count); io.unobserve(e.target); }), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
+
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csT" hidden><div class="cs-in" id="csIn"></div></div>
+<script>
+{
+const CS = [{"t": "Hybrid Wildfire Smoke Detection Framework", "big": "Precision 0.378 → 0.527", "ch": "Spotting wildfire smoke in aerial imagery is hard: smoke is faint, diffuse and easy to confuse with clouds and haze, so simple detectors raise many false alarms.", "ap": "A multistage pipeline: object detection to localize smoke, forest-region masking to ignore irrelevant areas, and probabilistic pixel analysis (Gaussian mixture models and kernel density estimation) to estimate smoke density.", "re": "Precision rose from 0.378 to 0.527 on the final evaluation set and the false discovery rate fell from 0.589 to 0.407. A follow-up paper integrating YOLO and KDE is under review at IEEE Transactions on Image Processing.", "tl": "YOLOv7 · Mask R-CNN · Segment Anything · GMM · KDE · OpenCV · Python"}, {"t": "Bidirectional Physics-Inspired Digital Twin", "big": "R² ≈ 0.948", "ch": "In laser powder bed fusion, finding process parameters that give a target melt-pool shape usually takes costly trial-and-error experiments and simulations.", "ap": "A generative digital twin (CVAE and CNN–CVAE) trained on 810 numerical samples and 23 calibrated images. It works in both directions: it predicts melt-pool geometry and reconstructs cross-sectional images from parameters, and it proposes feasible parameters for a desired geometry.", "re": "R² of about 0.948 across three train–test splits. Published in the Journal of Intelligent Manufacturing as part of a Louisiana Board of Regents RCS project.", "tl": "Python · PyTorch · CVAE · CNN–CVAE · Multimodal learning"}, {"t": "Token Budgets for LLM Coding Agents", "big": "~12× fewer tokens", "ch": "LLM coding agents can burn large token budgets. Does telling an agent its budget, or enforcing one, change cost and success?", "ap": "A placebo-controlled factorial experiment of 5,835 runs crossing budget enforcement with budget disclosure, on two executable program-repair benchmarks, two open models and three cap levels.", "re": "Enforcing a calibrated cap cut tokens per resolved task about twelvefold while lowering resolution by 20.0 percentage points. Disclosing the budget never helped. Preprint on arXiv.", "tl": "LLM agents · Experimental design · Statistics · Python"}, {"t": "Small-Data Process Modeling", "big": "60-case DOE", "ch": "Wire arc additive manufacturing experiments are expensive, so models must learn from very small datasets without overfitting.", "ap": "A 60-case design of experiments (50 training and 10 independent validation runs). ANN, CVAE and SVR models were benchmarked with repeated-split validation, and feature importance quantified how each input drives the prediction.", "re": "A validated small-data workflow for parameter–response prediction in WAAM 316 stainless steel, accepted at ASME IMECE 2026.", "tl": "Python · ANN · CVAE · SVR · Feature importance"}, {"t": "ML Optimization of Ammonia Decomposition Catalysts", "big": "Published", "ch": "Screening catalysts for ammonia decomposition experimentally is slow; the goal was to predict performance from material and operating descriptors.", "ap": "Compared linear, kernel and ensemble regression models with feature engineering, synthetic data augmentation, cross-validation and hyperparameter tuning.", "re": "A multi-model comparative study published in Molecular Catalysis.", "tl": "Regression · XGBoost · Data augmentation · Cross-validation · Python"}, {"t": "Reactive Failure Analysis & Preventive Maintenance", "big": "Six Sigma Black Belt", "ch": "Maintenance was largely reactive: equipment failed, then got fixed, with little insight into recurring problems.", "ap": "Built asset-level maintenance histories from JD Edwards work-order data using a DMAIC approach, then found recurring failure clusters using recurrence intervals and MTBF.", "re": "Recommended preventive work orders with estimated downtime avoided. This project supported my Six Sigma Black Belt certification.", "tl": "SQL · Data analysis · Reliability · DMAIC"}];
+const box = document.getElementById('cs'), inn = document.getElementById('csIn');
+const close = () => { box.hidden = true; document.body.style.overflow = ''; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cs]');
+  if (b) { const d = CS[+b.dataset.cs];
+    inn.innerHTML = `<button type="button" class="btn cs-x" id="csX">Close</button><div class="when">Case study</div><h2 id="csT">${d.t}</h2><span class="big">${d.big}</span><h3>Challenge</h3><p>${d.ch}</p><h3>Approach</h3><p>${d.ap}</p><h3>Result</h3><p>${d.re}</p><h3>Tools</h3><p>${d.tl}</p>`;
+    box.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('csX').focus(); return; }
+  if (e.target === box || e.target.id === 'csX') close();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+const root = document.documentElement, tb = document.getElementById('thm');
+const saved = (() => { try { return localStorage.getItem('theme'); } catch(e) { return null; } })();
+if (saved) root.dataset.theme = saved;
+tb.onclick = () => { const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = isDark ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch(e) {} };
+}
+</script>
+
+<div class="whonote" id="whonote" hidden><span id="whotxt"></span><button type="button" id="whoreset">Show everything</button></div>
+<script>
+{
+const home = document.getElementById('home');
+const base = [...home.children];
+const ORD = {
+  recruiter: ['top','snapshot','results','education','lab','projects','roles','skills','metrics','whoami','objective','research','analysis','publications','gallery','news'],
+  researcher: ['top','metrics','objective','research','analysis','lab','publications','projects','results','whoami','education','skills','snapshot','roles','gallery','news'],
+  student: ['top','whoami','lab','education','objective','research','analysis','projects','publications','metrics','results','skills','snapshot','roles','gallery','news']
+};
+const LBL = {recruiter:'Recruiter view: experience, results and skills first', researcher:'Researcher view: publications and research first', student:'Student view: background and teaching first'};
+const note = document.getElementById('whonote'), txt = document.getElementById('whotxt');
+function apply(w, scroll){
+  if (!ORD[w]) w = 'all';
+  if (w === 'all') base.forEach(el => home.appendChild(el));
+  else { const ids = ORD[w]; const byId = id => document.getElementById(id);
+    ids.forEach(id => { const el = byId(id); if (el && el.parentElement === home) home.appendChild(el); });
+    base.forEach(el => { if (!ids.includes(el.id)) home.appendChild(el); }); }
+  document.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === w));
+  note.hidden = w === 'all'; if (w !== 'all') txt.textContent = LBL[w];
+  try { localStorage.setItem('who', w); } catch(e) {}
+  if (scroll && w !== 'all') { const second = document.getElementById(ORD[w][1]); second && second.scrollIntoView({behavior:'smooth'}); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) apply(b.dataset.who, true); });
+document.getElementById('whoreset').onclick = () => apply('all');
+const q = new URLSearchParams(location.search).get('for');
+let start = q; if (!start) { try { start = localStorage.getItem('who'); } catch(e) {} }
+if (start && start !== 'all') apply(start, false);
+}
+</script>
+
+<script>
+{
+const g = document.getElementById('gal'), slides = [...g.children], dots = document.getElementById('slD');
+dots.innerHTML = slides.map((_,i) => `<button type="button" aria-label="Photo ${i+1}"></button>`).join('');
+const db = [...dots.children];
+const go = i => { i = (i + slides.length) % slides.length; const sl = slides[i]; g.scrollTo({left: sl.offsetLeft - (g.clientWidth - sl.clientWidth)/2, behavior:'smooth'}); };
+const cur = () => { let best=0, d=1e9; slides.forEach((sl,i) => { const c = sl.offsetLeft + sl.clientWidth/2 - g.scrollLeft - g.clientWidth/2; if (Math.abs(c) < d) { d = Math.abs(c); best = i; } }); return best; };
+const mark = () => { const c = cur(); db.forEach((b,i) => b.setAttribute('aria-current', i===c)); };
+g.addEventListener('scroll', () => requestAnimationFrame(mark)); mark();
+document.getElementById('slP').onclick = () => go(cur()-1);
+document.getElementById('slN').onclick = () => go(cur()+1);
+db.forEach((b,i) => b.onclick = () => go(i));
+g.addEventListener('keydown', e => { if (e.key==='ArrowRight') { e.preventDefault(); go(cur()+1); } if (e.key==='ArrowLeft') { e.preventDefault(); go(cur()-1); } });
+let hover = false, vis = false;
+g.parentElement.addEventListener('mouseenter', () => hover = true); g.parentElement.addEventListener('mouseleave', () => hover = false);
+new IntersectionObserver(es => vis = es[0].isIntersecting).observe(g);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (vis && !hover && !document.hidden && !document.getElementById('lb').classList.contains('open')) go(cur()+1); }, 5000);
+}
+</script>
+</body>
+</html>
