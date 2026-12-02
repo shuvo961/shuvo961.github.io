@@ -258,7 +258,7 @@ $('nSave').onclick = async () => {
 
 /* LinkedIn import: a GitHub job reads the post preview and saves a draft */
 $('liGo').onclick = async () => {
-  const url = $('liUrl').value.trim(); if (!/^https:\/\/([a-z]+\.)?linkedin\.com\//.test(url)) return toast('Please paste a linkedin.com post link.', 1);
+  const url = $('liUrl').value.trim(); if (!/^https:[/][/]([a-z]+[.])?linkedin[.]com[/]/.test(url)) return toast('Please paste a linkedin.com post link.', 1);
   $('liGo').disabled = true; $('liMsg').textContent = 'Reading the post… (about a minute)';
   const t0 = new Date(Date.now() - 5000).toISOString().slice(0, 19);
   try {
@@ -303,7 +303,7 @@ $('pSave').onclick = async () => {
     await loadPubs();
     const old = state.pubs.find(p => p.id === state.editP) || {};
     const topic = $('pTopic').value;
-    const p = {...old, id: old.id || slug(t), t, au: $('pAu').value.trim(), v: $('pV').value.trim(), y: +$('pY').value || new Date().getFullYear(), k: $('pK').value, topic, doi: $('pDoi').value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//, ''), ab: $('pAb').value.trim(), first: $('pFirst').checked, hidden: $('pHide').checked, other: topic === 'Other co-authored'};
+    const p = {...old, id: old.id || slug(t), t, au: $('pAu').value.trim(), v: $('pV').value.trim(), y: +$('pY').value || new Date().getFullYear(), k: $('pK').value, topic, doi: $('pDoi').value.trim().replace(/^https?:[/][/](dx[.])?doi[.]org[/]/, ''), ab: $('pAb').value.trim(), first: $('pFirst').checked, hidden: $('pHide').checked, other: topic === 'Other co-authored'};
     if (p.ab && !old.ab) p.absrc = 'Summary by the author.';
     p.c = old.c || 0; p.oa = !!old.oa; delete p.auto;
     state.pubs = old.id ? state.pubs.map(x => x.id === old.id ? p : x) : [...state.pubs, p];
