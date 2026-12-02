@@ -51,10 +51,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #dadce0;transition:transform .15s,box-shadow .15s}
 .gbtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px #0004}
 .lg-note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:left}
+header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}header a.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover;background:#fff;transition:transform .25s}header a.brand:hover img{transform:rotate(-6deg) scale(1.06)}
 </style>
 </head>
 <body>
-<header><b>sashuvo<i>.</i>com admin</b><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a></span></header>
+<header><a class="brand" href="https://sashuvo.com/" target="_top" aria-label="Back to sashuvo.com"><img src="https://sashuvo.com/images/site/0bde59edfe.jpg" alt="" width="30" height="30"><b>sashuvo<i>.</i>com admin</b></a><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a></span></header>
 <main>
 
 <section id="login" hidden>
@@ -187,7 +188,7 @@ const label = d => { if (!d) return ''; const t = new Date(d + 'T12:00'); return
 const live = ' It will be live on your site in about a minute.';
 
 /* ---------- login ---------- */
-function showLogin() { $('app').hidden = true; $('login').hidden = false; $('gBtn').href = APPS_URL; }
+function showLogin() { $('app').hidden = true; $('login').hidden = false; $('gBtn').href = 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(APPS_URL); }
 async function start() {
   if (!APPS) return showLogin();
   try { await gh(''); } catch (e) { toast(e.message, 1); return; }
