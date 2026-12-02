@@ -66,3 +66,50 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---------------------------------------------------------------- extra pages
+PAGES = {
+    'about': ('About Sabbir Alom Shuvo · Ph.D. Candidate, Louisiana Tech University',
+              'About Sabbir Alom Shuvo: Ph.D. candidate in Computational Analysis and Modeling and Graduate Research '
+              'Assistant in the AM³ Laboratory at Louisiana Tech University\'s Institute for Micromanufacturing. '
+              'Background, education, experience, leadership and awards.'),
+    'research': ('Research & Publications · Sabbir Alom Shuvo',
+                 'Research and publications by Sabbir Alom Shuvo at Louisiana Tech University\'s Institute for '
+                 'Micromanufacturing: digital twins for additive manufacturing, scientific machine learning, '
+                 'citations and peer review.'),
+}
+
+
+def pages():
+    s = (ROOT / 'index.html').read_text(encoding='utf-8')
+    for slug_, (title, desc) in PAGES.items():
+        url = f'https://sashuvo.com/{slug_}/'
+        t = sub_re(s, r'<title>.*?</title>', lambda _: f'<title>{html.escape(title, False)}</title>')
+        t = sub_re(t, r'<meta name="description" content="[^"]*">',
+                   lambda _: f'<meta name="description" content="{html.escape(desc)}">')
+        t = sub_re(t, r'<link rel="canonical" href="[^"]*">', lambda _: f'<link rel="canonical" href="{url}">')
+        t = sub_re(t, r'<meta property="og:url" content="[^"]*">', lambda _: f'<meta property="og:url" content="{url}">')
+        t = sub_re(t, r'<meta property="og:title" content="[^"]*">',
+                   lambda _: f'<meta property="og:title" content="{html.escape(title)}">')
+        d = ROOT / slug_
+        d.mkdir(exist_ok=True)
+        (d / 'index.html').write_text(t, encoding='utf-8')
+    # old Hostinger gallery address
+    d = ROOT / 'portfoilo'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text('<!DOCTYPE html><meta charset="utf-8"><title>Gallery · Sabbir Alom Shuvo</title>'
+                                  '<link rel="canonical" href="https://sashuvo.com/#gallery">'
+                                  '<meta http-equiv="refresh" content="0; url=/#gallery">'
+                                  '<a href="/#gallery">Gallery</a>\n', encoding='utf-8')
+    today = datetime.date.today().isoformat()
+    urls = [('https://sashuvo.com/', '1.0'), ('https://sashuvo.com/about/', '0.8'), ('https://sashuvo.com/research/', '0.8')]
+    (ROOT / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) +
+        '</urlset>\n', encoding='utf-8')
+    print('pages: about, research, portfoilo, sitemap')
+
+
+if __name__ == '__main__':
+    pages()
