@@ -20,7 +20,11 @@ function gh(method, path, body) {
     muteHttpExceptions: true
   };
   if (body) { opt.payload = body; opt.contentType = 'application/json'; }
-  const r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + path, opt);
+  let r;
+  for (let i = 0; i < 3 && !r; i++) {  // Google's network sometimes fails once; try again
+    try { r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + path, opt); }
+    catch (e) { if (i === 2) throw e; Utilities.sleep(1500); }
+  }
   return {status: r.getResponseCode(), text: r.getContentText()};
 }
 
