@@ -180,7 +180,7 @@ function toast(msg, err) { const t = document.createElement('div'); t.className 
 async function gh(path, opt = {}) {
   let status, text;
   if (APPS) {
-    const res = await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).gh(opt.method || 'GET', path, opt.body || ''));
+    const res = await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('Google did not answer within 30 seconds. Open this page in a private window signed in to only your own Google account, or run the "test" function once in the Apps Script editor to approve access.')), 30000); google.script.run.withSuccessHandler(r => { clearTimeout(t); ok(r); }).withFailureHandler(e => { clearTimeout(t); no(e); }).gh(opt.method || 'GET', path, opt.body || ''); });
     status = res.status; text = res.text;
   } else throw new Error('Please sign in with Google.');
   if (status >= 300) { let m = ''; try { m = JSON.parse(text).message; } catch {} throw new Error(`GitHub said ${status}${m ? ': ' + m : ''}`); }

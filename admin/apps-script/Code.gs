@@ -23,3 +23,10 @@ function gh(method, path, body) {
   const r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + path, opt);
   return {status: r.getResponseCode(), text: r.getContentText()};
 }
+
+// Run this once from the editor (select "test", click Run) to approve access
+// and check the GitHub key. The result appears in the Execution log.
+function test() {
+  const r = gh('GET', '');
+  Logger.log(r.status === 200 ? 'OK: GitHub key works.' : 'GitHub said ' + r.status + ': ' + r.text.slice(0, 200));
+}
