@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render data/*.json into index.html (static, SEO-friendly). Run from the repo root."""
 import json, re, html, datetime, pathlib
+import content
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf-8'))
@@ -24,6 +25,7 @@ def main():
     pubs, news, m = D('publications.json'), D('news.json'), D('metrics.json')
     sch, rev = m['scholar'], m['reviews']
     s = (ROOT / 'index.html').read_text(encoding='utf-8')
+    s = content.render(s, D('content.json'))
 
     pubs = sorted(pubs, key=lambda p: (bool(p.get('other')), -int(p.get('y') or 0)))
     npapers = sum(1 for p in pubs if not p.get('other') and p.get('k') != 'Manuscript' and not p.get('hidden'))
