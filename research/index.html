@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if (location.protocol === 'http:' && /(^|\.)sashuvo\.com$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/images/site/0bde59edfe.jpg">
 <title>Research &amp; Publications · Sabbir Alom Shuvo</title>
@@ -852,7 +855,7 @@ const btns = (arr, cur, key) => arr.map(k => { const n = k.startsWith('All') ? p
 fEl.innerHTML = btns(topics, topic, 'topic'); tEl.innerHTML = btns(types, type, 'k');
 function renderPubs(){
   const list = pubs.filter(p => (topic.startsWith('All') || p.topic===topic) && (type.startsWith('All') || p.k===type) && (p.t+' '+p.v+' '+p.au).toLowerCase().includes(q));
-  const card = p => `<article class="pub" data-id="${p.id}"><div class="yr">${p.y}</div><div><h3><a href="#paper-${p.id}">${esc(p.t)}</a></h3><div class="meta">${auHtml(p.au)}${p.au?' · ':''}${esc(p.v)}</div><div class="chips"><span class="chip${p.k==='Accepted'||p.k==='Preprint'||p.k==='Under review'?' acc':''}">${p.k}</span><span class="chip">${esc(p.topic)}</span>${p.oa?'<span class="chip">Open access</span>':''}${p.c?`<span class="cb">Cited by ${p.c}</span>`:''}${p.doi?` <a href="https://doi.org/${esc(p.doi)}" onclick="event.stopPropagation()">DOI ↗</a>`:''}</div></div></article>`;
+  const card = p => `<article class="pub" data-id="${esc(p.id)}"><div class="yr">${esc(p.y)}</div><div><h3><a href="#paper-${esc(p.id)}">${esc(p.t)}</a></h3><div class="meta">${auHtml(p.au)}${p.au?' · ':''}${esc(p.v)}</div><div class="chips"><span class="chip${p.k==='Accepted'||p.k==='Preprint'||p.k==='Under review'?' acc':''}">${esc(p.k)}</span><span class="chip">${esc(p.topic)}</span>${p.oa?'<span class="chip">Open access</span>':''}${p.c?`<span class="cb">Cited by ${p.c}</span>`:''}${p.doi?` <a href="https://doi.org/${esc(p.doi)}" onclick="event.stopPropagation()">DOI ↗</a>`:''}</div></div></article>`;
   const main = list.filter(p => !p.other), oth = list.filter(p => p.other);
   pEl.innerHTML = list.length ? main.map(card).join('') + (oth.length ? `<h3 class="pubsub">Other co-authored papers</h3>` + oth.map(card).join('') : '') : '<div class="empty">No publications match these filters.</div>';
   if (!reduce) pEl.querySelectorAll('.pub').forEach((el,i) => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; setTimeout(() => { el.style.opacity = 1; el.style.transform = 'none'; }, 30 + i*40); });
@@ -874,10 +877,10 @@ function openPaper(id){
   lastFocus = lastFocus || document.activeElement;
   const others = pubs.filter(x => x.id !== id && x.topic === p.topic).slice(0,4);
   ppIn.innerHTML = `<button class="back" id="ppBack" type="button">← All publications</button>
-    <div class="crumb">Publications · ${esc(p.topic)} · ${p.k}</div>
+    <div class="crumb">Publications · ${esc(p.topic)} · ${esc(p.k)}</div>
     <h1 id="ppT">${esc(p.t)}</h1>
     ${p.au?`<div class="au">${auHtml(p.au)}</div>`:''}
-    <div class="vn">${esc(p.v)} · ${p.y}${p.c?` · Cited by ${p.c}`:''}${p.oa?' · Open access':''}</div>
+    <div class="vn">${esc(p.v)} · ${esc(p.y)}${p.c?` · Cited by ${+p.c}`:''}${p.oa?' · Open access':''}</div>
     <div class="btns" style="margin-top:20px">${p.doi?`<a class="btn hot" href="https://doi.org/${esc(p.doi)}">Read the paper ↗</a>`:''}</div>
     <h2>Abstract</h2>
     <p class="abs">${p.ab?esc(p.ab):'The abstract will appear here once the paper is published and indexed.'}</p>
@@ -886,7 +889,7 @@ function openPaper(id){
     <div class="cite" id="apa">${esc(apa(p))}</div><button class="copy" data-c="apa" type="button">Copy citation</button>
     <h2>BibTeX</h2>
     <div class="cite"><pre id="bib">${esc(bib(p))}</pre></div><button class="copy" data-c="bib" type="button">Copy BibTeX</button>`}
-    ${others.length?`<h2>More in ${esc(p.topic)}</h2><div class="more-p">${others.map(o => `<a href="#paper-${o.id}">${esc(o.t)} <span style="color:var(--mute)">· ${o.y}</span></a>`).join('')}</div>`:''}`;
+    ${others.length?`<h2>More in ${esc(p.topic)}</h2><div class="more-p">${others.map(o => `<a href="#paper-${esc(o.id)}">${esc(o.t)} <span style="color:var(--mute)">· ${esc(o.y)}</span></a>`).join('')}</div>`:''}`;
   ppEl.hidden = false; ppEl.scrollTop = 0; document.body.style.overflow = 'hidden';
   document.getElementById('ppBack').focus();
 }
@@ -903,7 +906,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !ppEl.hidden) locat
 /* ---------- news ---------- */
 const news = [{"id": "imece-2026", "date": "2026-11", "label": "Nov 2026", "title": "Three papers accepted at ASME IMECE 2026", "tag": "Conference", "style": "", "text": "", "link": "", "image": ""}, {"id": "jim-digital-twin", "date": "2026-01", "label": "2026", "title": "Digital twin paper published in Journal of Intelligent Manufacturing", "tag": "Publication", "style": "b", "text": "", "link": "https://doi.org/10.1007/s10845-026-02922-3", "image": ""}, {"id": "iotj-reviewer", "date": "2026-01", "label": "2026", "title": "Serving as reviewer for IEEE Internet of Things Journal", "tag": "Service", "style": "c", "text": "", "link": "", "image": ""}];
 const row = document.getElementById('newsrow');
-row.innerHTML = news.map(n => { const pic = n.image ? `<div class="pic img" style="background-image:url('${/^https?:|^\//.test(n.image) ? esc(n.image) : '/' + esc(n.image)}')"><em>${esc(n.tag)}</em></div>` : `<div class="pic ${esc(n.style||'')}"><em>${esc(n.tag)}</em></div>`; const body = `${pic}<div class="t"><time datetime="${esc(n.date)}">${esc(n.label)}</time><h3>${esc(n.title)}</h3>${n.text?`<p>${esc(n.text)}</p>`:''}</div>`; return n.link ? `<a class="card" href="${esc(n.link)}" target="_blank" rel="noopener">${body}</a>` : `<article class="card">${body}</article>`; }).join('');
+row.innerHTML = news.map(n => { const pic = n.image ? `<div class="pic img" style="background-image:url('${/^https?:|^\//.test(n.image) ? esc(n.image) : '/' + esc(n.image)}')"><em>${esc(n.tag)}</em></div>` : `<div class="pic ${esc(n.style||'')}"><em>${esc(n.tag)}</em></div>`; const body = `${pic}<div class="t"><time datetime="${esc(n.date)}">${esc(n.label)}</time><h3>${esc(n.title)}</h3>${n.text?`<p>${esc(n.text)}</p>`:''}</div>`; return /^https?:\/\//i.test(n.link || '') ? `<a class="card" href="${esc(n.link)}" target="_blank" rel="noopener">${body}</a>` : `<article class="card">${body}</article>`; }).join('');
 const slide = d => row.scrollBy({left: d*(row.firstElementChild.offsetWidth+16), behavior: reduce?'auto':'smooth'});
 document.getElementById('prev').onclick = () => slide(-1);
 document.getElementById('next').onclick = () => slide(1);
