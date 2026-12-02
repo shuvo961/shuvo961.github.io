@@ -1,0 +1,25 @@
+// sashuvo.com admin, running in Google Apps Script.
+// Deploy as a Web app with "Execute as: Me" and "Who has access: Only myself",
+// so Google asks for your password and phone code before anyone can open it.
+// Your GitHub key goes in Project Settings -> Script properties as GH_TOKEN.
+const REPO = 'shuvo961/shuvo961.github.io';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('sashuvo.com admin')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function gh(method, path, body) {
+  if (!/^(\/(contents|actions)\/[\w./%?=&-]*)?$/.test(path) || path.indexOf('..') >= 0) throw new Error('Not allowed.');
+  const token = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+  if (!token) throw new Error('Add your GitHub key as GH_TOKEN in Project Settings → Script properties.');
+  const opt = {
+    method: String(method || 'GET').toLowerCase(),
+    headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'},
+    muteHttpExceptions: true
+  };
+  if (body) { opt.payload = body; opt.contentType = 'application/json'; }
+  const r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + path, opt);
+  return {status: r.getResponseCode(), text: r.getContentText()};
+}
