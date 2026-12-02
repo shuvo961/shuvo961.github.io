@@ -1,0 +1,386 @@
+{
+ "objective": "To advance interdisciplinary research in artificial intelligence, scientific machine learning, and computational modeling, with emphasis on advanced manufacturing, digital twins, environmental monitoring, and data-driven engineering for reliable, sustainable, and intelligent systems.",
+ "areas": [
+  {
+   "t": "Additive Manufacturing and Process Modeling",
+   "d": "LPBF, WAAM and AFSD: process–parameter relationships, material behavior, variability and defects.",
+   "i": "<path d=\"M4 18h16M6 14h12M8 10h8\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/>"
+  },
+  {
+   "t": "Digital Twin Development",
+   "d": "Physics-inspired and generative twins for forward process prediction and inverse parameter estimation.",
+   "i": "<rect x=\"3\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.5\"/><rect x=\"13\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"/><path d=\"M11 8h4a2 2 0 0 1 2 2v2M13 16H9a2 2 0 0 1-2-2v-2\"/>"
+  },
+  {
+   "t": "Machine Learning and Predictive Analytics",
+   "d": "Small-data learning, ensembles and deep models for reliable engineering predictions.",
+   "i": "<circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"12\" cy=\"18\" r=\"2\"/><path d=\"M7.5 7.5 11 16.5M16.5 7.5 13 16.5M8 6h8\"/>"
+  },
+  {
+   "t": "Reinforcement Learning for Network Control",
+   "d": "Intelligent recovery strategies for software-defined networks.",
+   "i": "<circle cx=\"12\" cy=\"5\" r=\"2\"/><circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"18\" r=\"2\"/><path d=\"M11 7 6 16M13 7l5 9M7 18h10\"/>"
+  },
+  {
+   "t": "Environmental Monitoring and Computer Vision",
+   "d": "Wildfire smoke detection and density estimation from imagery with probabilistic analysis.",
+   "i": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"
+  },
+  {
+   "t": "Intelligent Systems for Industrial Applications",
+   "d": "Data-driven decision tools that turn manufacturing and engineering data into action.",
+   "i": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1\"/>"
+  }
+ ],
+ "analysis": [
+  {
+   "t": "Physics-Inspired & Scientific Machine Learning",
+   "d": "Models that respect the physics behind the data.",
+   "i": "<path d=\"M12 2v20M2 12h20\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/>"
+  },
+  {
+   "t": "Multivariate, Sensitivity & Uncertainty Analysis",
+   "d": "Which inputs matter, and how confident a prediction really is.",
+   "i": "<path d=\"M3 17c3-8 5-8 9 0s6 8 9 0\"/><path d=\"M12 3v4\"/>"
+  },
+  {
+   "t": "Probabilistic & Generative Data Modeling",
+   "d": "CVAE, GMM and KDE to model whole distributions, not just points.",
+   "i": "<path d=\"M3 20h18\"/><path d=\"M4 20c3-14 5-14 8-6s5 8 8-2\"/>"
+  },
+  {
+   "t": "Inverse Problems, Parameter Estimation & Design Optimization",
+   "d": "From a desired outcome back to the process settings that produce it.",
+   "i": "<path d=\"M4 12h12M12 8l4 4-4 4\"/><path d=\"M20 4v16\"/>"
+  },
+  {
+   "t": "Process–Structure–Property Relationship Analysis",
+   "d": "Linking how a part is made to how it performs.",
+   "i": "<rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M9 6h6M6 9l5 6M18 9l-5 6\"/>"
+  },
+  {
+   "t": "Multimodal Numerical & Image-Based Data Fusion",
+   "d": "Combining simulations, experiments and images in one model.",
+   "i": "<rect x=\"3\" y=\"5\" width=\"11\" height=\"9\" rx=\"1.5\"/><path d=\"m3 12 3-3 3 3 2-2 3 3\"/><path d=\"M17 8h4M17 12h4M17 16h4M8 18h13\"/>"
+  }
+ ],
+ "education": [
+  {
+   "title": "Ph.D., Computational Analysis and Modeling",
+   "org": "Louisiana Tech University · Ruston, LA",
+   "when": "Mar 2023 – expected May 2027",
+   "current": true,
+   "points": [
+    "Research on generative digital twins and scientific machine learning for additive manufacturing."
+   ]
+  },
+  {
+   "title": "M.S., Computer Science",
+   "org": "Louisiana Tech University · Ruston, LA",
+   "when": "Mar 2023 – May 2025",
+   "current": false,
+   "points": [
+    "GPA 3.53 / 4.00"
+   ]
+  },
+  {
+   "title": "B.Sc., Computer Science and Engineering",
+   "org": "Daffodil International University · Dhaka, Bangladesh",
+   "when": "Mar 2016 – Dec 2020",
+   "current": false,
+   "points": [
+    "GPA 3.82 / 4.00"
+   ]
+  }
+ ],
+ "experience": [
+  {
+   "title": "Graduate Research Assistant",
+   "org": "AM³ Laboratory, Institute for Micromanufacturing",
+   "when": "May 2025 – Present",
+   "current": true,
+   "points": [
+    "Analyze experimental and simulation data from LPBF, WAAM and AFSD to characterize parameter–response relationships, variability and defects.",
+    "Build physics-inspired digital twins and ML models for process prediction, inverse parameter estimation and optimization."
+   ]
+  },
+  {
+   "title": "Graduate Research Assistant",
+   "org": "Statistics and Machine Learning Laboratory, Louisiana Tech",
+   "when": "Mar 2023 – Apr 2025",
+   "current": false,
+   "points": [
+    "Developed and validated ML and computer-vision models for smoke detection, density estimation, forecasting and network recovery.",
+    "CNNs, LSTMs, reinforcement learning, object detection, segmentation and probabilistic density estimation."
+   ]
+  },
+  {
+   "title": "Graduate Teaching Assistant",
+   "org": "General Chemistry Laboratories, Louisiana Tech University",
+   "when": "3 years",
+   "current": false,
+   "points": [
+    "Supported undergraduate General Chemistry laboratory instruction: experimental activities, student supervision and assessment."
+   ]
+  },
+  {
+   "title": "Salesforce Development Trainee",
+   "org": "Inovi Solutions · Dhaka, Bangladesh",
+   "when": "Nov 2022",
+   "current": false,
+   "points": [
+    "Built and configured Salesforce applications with Apex; testing, debugging and data-integrity validation."
+   ]
+  }
+ ],
+ "leadership": [
+  {
+   "title": "General Secretary",
+   "detail": "Graduate Student Council, Louisiana Tech · 2024–2025",
+   "note": "",
+   "current": false
+  },
+  {
+   "title": "Treasurer",
+   "detail": "Students' Association of Bangladesh, Louisiana Tech · 2024–2025",
+   "note": "",
+   "current": false
+  },
+  {
+   "title": "Peer reviewer",
+   "detail": "Journal of Intelligent Manufacturing · ASME J. of Engineering Materials and Technology · IEEE Internet of Things Journal",
+   "note": "5 verified reviews on ORCID (2025–2026). Also technical paper reviewer for ASME IMECE.",
+   "current": true
+  },
+  {
+   "title": "Professional memberships",
+   "detail": "ASME and IEEE · 2025–present",
+   "note": "",
+   "current": true
+  }
+ ],
+ "skills": [
+  {
+   "group": "Programming & tools",
+   "items": [
+    "Python",
+    "R",
+    "MATLAB",
+    "MATLAB Simulink",
+    "SQL",
+    "PyTorch",
+    "TensorFlow",
+    "scikit-learn",
+    "TorchRL",
+    "Pandas",
+    "NumPy",
+    "Minitab",
+    "Jupyter",
+    "Google Colab",
+    "Git",
+    "GitHub"
+   ]
+  },
+  {
+   "group": "Machine learning & modeling",
+   "items": [
+    "Deep learning",
+    "Generative models",
+    "Generative digital twins",
+    "CVAE",
+    "CNN–CVAE",
+    "Forward & inverse modeling",
+    "Small-data regression",
+    "SVR",
+    "Random forest",
+    "XGBoost",
+    "CNN",
+    "LSTM",
+    "Prophet",
+    "TD3 reinforcement learning",
+    "Gaussian mixture models",
+    "Kernel density estimation",
+    "Feature importance",
+    "Cross-validation"
+   ]
+  },
+  {
+   "group": "Computer vision",
+   "items": [
+    "YOLOv7",
+    "Mask R-CNN",
+    "Segment Anything",
+    "OpenCV",
+    "Fiji / ImageJ",
+    "Object detection",
+    "Image segmentation",
+    "Image reconstruction"
+   ]
+  },
+  {
+   "group": "Statistics & quality",
+   "items": [
+    "Six Sigma",
+    "DMAIC",
+    "Design of Experiments (DOE)",
+    "ANOVA",
+    "Statistical Process Control (SPC)",
+    "Regression",
+    "Multivariate regression",
+    "Correlation analysis",
+    "Process capability",
+    "Root cause analysis",
+    "Sensitivity analysis",
+    "Uncertainty quantification",
+    "Model validation"
+   ]
+  },
+  {
+   "group": "Manufacturing & process",
+   "items": [
+    "LPBF",
+    "WAAM",
+    "AFSD",
+    "Process characterization",
+    "Process variability",
+    "Defect data analysis",
+    "Parameter–response analysis",
+    "Process optimization",
+    "Yield improvement",
+    "FinFET fundamentals & fabrication"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "abbr": "Py",
+   "color": "#3776AB",
+   "name": "Python"
+  },
+  {
+   "abbr": "PT",
+   "color": "#EE4C2C",
+   "name": "PyTorch"
+  },
+  {
+   "abbr": "TF",
+   "color": "#FF8F00",
+   "name": "TensorFlow"
+  },
+  {
+   "abbr": "sk",
+   "color": "#F7931E",
+   "name": "scikit-learn"
+  },
+  {
+   "abbr": "SQL",
+   "color": "#336791",
+   "name": "SQL"
+  },
+  {
+   "abbr": "R",
+   "color": "#276DC3",
+   "name": "R"
+  },
+  {
+   "abbr": "M",
+   "color": "#E16737",
+   "name": "MATLAB / Simulink"
+  },
+  {
+   "abbr": "Mt",
+   "color": "#7AB800",
+   "name": "Minitab"
+  },
+  {
+   "abbr": "CV",
+   "color": "#5C3EE8",
+   "name": "OpenCV"
+  },
+  {
+   "abbr": "Pd",
+   "color": "#150458",
+   "name": "Pandas / NumPy"
+  },
+  {
+   "abbr": "Jp",
+   "color": "#F37626",
+   "name": "Jupyter"
+  },
+  {
+   "abbr": "Git",
+   "color": "#24292F",
+   "name": "Git / GitHub"
+  }
+ ],
+ "certifications": [
+  {
+   "name": "Six Sigma Green Belt",
+   "note": "Certified"
+  },
+  {
+   "name": "Six Sigma Black Belt",
+   "note": "Certified"
+  },
+  {
+   "name": "ISACA Data Science Fundamentals",
+   "note": "Certificate"
+  },
+  {
+   "name": "ISACA Cybersecurity Fundamentals",
+   "note": "Certificate"
+  }
+ ],
+ "awards": [
+  {
+   "name": "Entergy Corporation LP&L Endowed College of Engineering and Science Scholarship",
+   "note": "June 2025"
+  },
+  {
+   "name": "Doctoral Tuition Scholarship, College of Engineering and Science",
+   "note": "2024–2025"
+  }
+ ],
+ "memberships": [
+  {
+   "name": "American Society of Mechanical Engineers (ASME)",
+   "note": "Member, 2025–present"
+  },
+  {
+   "name": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "note": "Member, 2025–present"
+  }
+ ],
+ "results": [
+  {
+   "big": "R² ≈ 0.948",
+   "label": "Digital twin accuracy",
+   "note": "Melt-pool prediction, three train–test splits"
+  },
+  {
+   "big": "+39%",
+   "label": "Smoke-detection precision",
+   "note": "0.378 → 0.527; false discovery rate 0.589 → 0.407"
+  },
+  {
+   "big": "~12×",
+   "label": "Fewer tokens per solved task",
+   "note": "LLM coding agents, 5,835 runs"
+  },
+  {
+   "big": "60-case",
+   "label": "Design of experiments",
+   "note": "WAAM small-data process modeling"
+  },
+  {
+   "big": "{cites}",
+   "label": "Citations",
+   "note": "Google Scholar, h-index {h}"
+  },
+  {
+   "big": "Black Belt",
+   "label": "Six Sigma",
+   "note": "Preventive-maintenance analytics project"
+  }
+ ]
+}

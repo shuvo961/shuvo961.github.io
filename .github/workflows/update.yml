@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/**', 'scripts/build.py']
+    paths: ['data/**', 'scripts/build.py', 'scripts/content.py']
 
 permissions:
   contents: write
