@@ -1,0 +1,58 @@
+{
+ "scholar": {
+  "citations": 51,
+  "h": 3,
+  "i10": 2,
+  "per_year": [
+   [
+    2022,
+    1
+   ],
+   [
+    2023,
+    0
+   ],
+   [
+    2024,
+    1
+   ],
+   [
+    2025,
+    17
+   ],
+   [
+    2026,
+    30
+   ]
+  ],
+  "updated": "2026-12-01"
+ },
+ "reviews": {
+  "total": 5,
+  "journals": [
+   {
+    "name": "Journal of Intelligent Manufacturing",
+    "publisher": "Springer Nature",
+    "issn": "0956-5515",
+    "count": 2,
+    "year": 2026
+   },
+   {
+    "name": "ASME Journal of Engineering Materials and Technology",
+    "publisher": "ASME",
+    "issn": "1528-8889",
+    "count": 1,
+    "year": 2026
+   },
+   {
+    "name": "IEEE Internet of Things Journal",
+    "publisher": "IEEE",
+    "issn": "2327-4662",
+    "count": 2,
+    "year": 2025
+   }
+  ],
+  "updated": "2026-12-01",
+  "note": "Also a technical paper reviewer for ASME IMECE."
+ }
+}

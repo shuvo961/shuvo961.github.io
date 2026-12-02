@@ -1,0 +1,35 @@
+[
+ {
+  "id": "imece-2026",
+  "date": "2026-11",
+  "label": "Nov 2026",
+  "title": "Three papers accepted at ASME IMECE 2026",
+  "tag": "Conference",
+  "style": "",
+  "text": "",
+  "link": "",
+  "image": ""
+ },
+ {
+  "id": "jim-digital-twin",
+  "date": "2026-01",
+  "label": "2026",
+  "title": "Digital twin paper published in Journal of Intelligent Manufacturing",
+  "tag": "Publication",
+  "style": "b",
+  "text": "",
+  "link": "https://doi.org/10.1007/s10845-026-02922-3",
+  "image": ""
+ },
+ {
+  "id": "iotj-reviewer",
+  "date": "2026-01",
+  "label": "2026",
+  "title": "Serving as reviewer for IEEE Internet of Things Journal",
+  "tag": "Service",
+  "style": "c",
+  "text": "",
+  "link": "",
+  "image": ""
+ }
+]

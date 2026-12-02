@@ -1,0 +1,33 @@
+name: Import LinkedIn post
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: LinkedIn post link
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the post preview
+        env:
+          POST_URL: ${{ github.event.inputs.url }}
+        run: python3 scripts/linkedin.py "$POST_URL"
+      - name: Save draft
+        run: |
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A admin/drafts images/news
+          git diff --cached --quiet && exit 0
+          git commit -m "LinkedIn import draft"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done

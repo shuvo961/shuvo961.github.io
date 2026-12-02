@@ -1,0 +1,38 @@
+name: Update site
+
+on:
+  schedule:
+    - cron: '17 8 * * *'   # every night, about 2–3 AM in Louisiana
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/**', 'scripts/build.py']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh papers, citations and peer reviews
+        if: github.event_name != 'push'
+        run: python3 scripts/update.py
+      - name: Build the page
+        run: python3 scripts/build.py
+      - name: Save changes
+        run: |
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data index.html
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update site data ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
