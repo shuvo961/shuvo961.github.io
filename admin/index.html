@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 </style>
 </head>
 <body>
-<header><b>sashuvo<i>.</i>com admin</b><span><a class="btn" href="/" target="_blank">View site ↗</a> <button class="btn" id="logout" hidden>Log out</button></span></header>
+<header><b>sashuvo<i>.</i>com admin</b><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a> <button class="btn" id="logout" hidden>Log out</button></span></header>
 <main>
 
 <section id="login" hidden>
@@ -54,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
     <h2>Log in</h2>
     <div id="gBox" hidden>
       <p class="m">Sign in with your Google account. Google asks for your password and the code it sends to your phone.</p>
-      <div id="gBtn" style="margin:16px 0"></div>
+      <div class="btns"><a class="btn hot" id="gBtn" target="_top" rel="noopener">Sign in with Google</a></div>
     </div>
     <details id="keyBox"><summary class="m" style="cursor:pointer">Use a GitHub key instead</summary>
     <p class="m">This works without Google sign-in. The key only works on your website's repository and is saved only in this browser.</p>
@@ -157,22 +157,27 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 
 <script>
 const REPO = 'shuvo961/shuvo961.github.io';
-/* Google sign-in: filled in once the login helper is set up */
-const WORKER = '', GOOGLE_CLIENT_ID = '';
-let SESSION = JSON.parse(localStorage.getItem('admin_session') || 'null');
-if (SESSION && SESSION.exp < Date.now() / 1000 + 60) SESSION = null;
-const useG = () => WORKER && SESSION && !localStorage.getItem('gh_admin_token');
-const apiBase = () => useG() ? WORKER + '/gh' : 'https://api.github.com/repos/' + REPO;
+/* Google sign-in: the admin also runs inside Google Apps Script ("Only myself"),
+   where Google checks your password and phone code before the page loads. */
+const APPS_URL = '';
+const APPS = typeof google !== 'undefined' && !!(google.script && google.script.run);
+const SITE = 'https://sashuvo.com';
 const $ = id => document.getElementById(id);
 let TOKEN = localStorage.getItem('gh_admin_token') || '';
 const state = {news: null, newsSha: '', pubs: null, pubsSha: '', met: null, metSha: '', editN: null, editP: null, img: null};
 
 function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), err ? 7000 : 3500); }
 async function gh(path, opt = {}) {
-  const r = await fetch(path.startsWith('http') ? path : apiBase() + path, {...opt, cache: 'no-store', headers: {Authorization: 'Bearer ' + (useG() ? SESSION.session : TOKEN), Accept: 'application/vnd.github+json', ...(opt.headers || {})}});
-  if (r.status === 401 && useG()) { localStorage.removeItem('admin_session'); SESSION = null; showLogin(); throw new Error('Your sign-in expired. Please sign in again.'); }
-  if (!r.ok && r.status !== 204) { let m = ''; try { m = (await r.json()).message; } catch {} throw new Error(`GitHub said ${r.status}${m ? ': ' + m : ''}`); }
-  return r.status === 204 ? null : r.json();
+  let status, text;
+  if (APPS) {
+    const res = await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).gh(opt.method || 'GET', path, opt.body || ''));
+    status = res.status; text = res.text;
+  } else {
+    const r = await fetch('https://api.github.com/repos/' + REPO + path, {...opt, cache: 'no-store', headers: {Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json'}});
+    status = r.status; text = r.status === 204 ? '' : await r.text();
+  }
+  if (status >= 300) { let m = ''; try { m = JSON.parse(text).message; } catch {} throw new Error(`GitHub said ${status}${m ? ': ' + m : ''}`); }
+  return text ? JSON.parse(text) : null;
 }
 const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
@@ -187,26 +192,16 @@ const live = ' It will be live on your site in about a minute.';
 /* ---------- login ---------- */
 function showLogin() {
   $('app').hidden = true; $('login').hidden = false; $('logout').hidden = true;
-  if (!WORKER || !GOOGLE_CLIENT_ID) { $('keyBox').open = true; return; }
-  $('gBox').hidden = false;
-  const go = () => { google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: onGoogle, ux_mode: 'popup'}); google.accounts.id.renderButton($('gBtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with'}); };
-  if (window.google?.accounts) go(); else { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = go; document.head.append(sc); }
-}
-async function onGoogle(resp) {
-  try {
-    const r = await fetch(WORKER + '/session', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({credential: resp.credential})});
-    const j = await r.json(); if (!r.ok) throw new Error(j.message || 'Sign-in failed.');
-    SESSION = j; localStorage.setItem('admin_session', JSON.stringify(j)); localStorage.removeItem('gh_admin_token'); TOKEN = ''; start();
-  } catch (e) { toast(e.message, 1); }
+  if (APPS_URL) { $('gBox').hidden = false; $('gBtn').href = APPS_URL; } else $('keyBox').open = true;
 }
 async function start() {
-  if (!TOKEN && !useG()) return showLogin();
-  try { await gh(''); } catch (e) { localStorage.removeItem('gh_admin_token'); TOKEN = ''; showLogin(); toast(e.message, 1); return; }
-  $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+  if (!APPS && !TOKEN) return showLogin();
+  try { await gh(''); } catch (e) { if (!APPS) { localStorage.removeItem('gh_admin_token'); TOKEN = ''; showLogin(); } toast(e.message, 1); return; }
+  $('login').hidden = true; $('app').hidden = false; $('logout').hidden = APPS;
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
 $('go').onclick = () => { TOKEN = $('tok').value.trim(); if (!TOKEN) return; localStorage.setItem('gh_admin_token', TOKEN); start(); };
-$('logout').onclick = () => { localStorage.removeItem('gh_admin_token'); localStorage.removeItem('admin_session'); location.reload(); };
+$('logout').onclick = () => { localStorage.removeItem('gh_admin_token'); location.reload(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
@@ -217,7 +212,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 async function loadNews() {
   [state.news, state.newsSha] = await readJSON('data/news.json');
   state.news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  $('nList').innerHTML = state.news.length ? state.news.map((n, i) => `<div class="item"><div class="th" style="${n.image ? `background-image:url('/${esc(n.image)}')` : ''}"></div><div><b>${esc(n.title)}</b><small><span class="tag">${esc(n.tag)}</span>${esc(n.label)}${n.link ? ' · has link' : ''}</small></div><div class="btns" style="margin:0"><button class="btn" data-e="${i}">Edit</button><button class="btn bad" data-d="${i}">Delete</button></div></div>`).join('') : '<p class="m">No news yet.</p>';
+  $('nList').innerHTML = state.news.length ? state.news.map((n, i) => `<div class="item"><div class="th" style="${n.image ? `background-image:url('${SITE}/${esc(n.image)}')` : ''}"></div><div><b>${esc(n.title)}</b><small><span class="tag">${esc(n.tag)}</span>${esc(n.label)}${n.link ? ' · has link' : ''}</small></div><div class="btns" style="margin:0"><button class="btn" data-e="${i}">Edit</button><button class="btn bad" data-d="${i}">Delete</button></div></div>`).join('') : '<p class="m">No news yet.</p>';
   $('nList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editNews(+b.dataset.e));
   $('nList').querySelectorAll('[data-d]').forEach(b => b.onclick = () => delNews(+b.dataset.d));
 }
@@ -227,7 +222,7 @@ function editNews(i) {
   const n = state.news[i]; state.editN = n.id; state.img = n.image ? {path: n.image} : null;
   $('nTitle').value = n.title; $('nText').value = n.text || ''; $('nLink').value = n.link || ''; $('nTag').value = n.tag;
   $('nDate').value = (n.date || '').length === 7 ? n.date + '-01' : (n.date || '').length === 4 ? n.date + '-01-01' : n.date || '';
-  showPrev(n.image ? '/' + n.image : ''); $('nHead').textContent = 'Edit post'; $('nSave').textContent = 'Save changes';
+  showPrev(n.image ? SITE + '/' + n.image : ''); $('nHead').textContent = 'Edit post'; $('nSave').textContent = 'Save changes';
   $('nForm').scrollIntoView({behavior: 'smooth'});
 }
 async function delNews(i) {
