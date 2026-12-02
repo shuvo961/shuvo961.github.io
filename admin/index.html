@@ -27,7 +27,7 @@ header b{font:800 17px/1 Manrope,Inter,sans-serif;letter-spacing:-.01em}header b
 header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
 header a.brand img{width:34px;height:34px;border-radius:10px;object-fit:cover;background:#fff;transition:transform .25s;box-shadow:0 0 0 2px rgba(255,90,31,.5)}
 header a.brand:hover img{transform:rotate(-6deg) scale(1.06)}
-main{max-width:1040px;margin:0 auto;padding:28px max(4vw,16px) 90px}
+main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 90px}
 h2{font:800 30px/1.15 Manrope,Inter,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
 h3{font:700 17px/1.3 Manrope,Inter,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:10px}
 h3 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,90,31,.25),rgba(255,179,71,.15));color:var(--hot2)}
@@ -100,6 +100,49 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
 .lg-note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:left}
 .lg-note svg{color:var(--ok);flex:none}
 .loader{width:42px;height:42px;margin:0 auto 18px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--hot);animation:spin .9s linear infinite}
+.shell{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.side{position:sticky;top:84px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px 14px;backdrop-filter:blur(14px);animation:rise .5s both}
+.me{display:flex;gap:12px;align-items:center;padding:6px 6px 16px;border-bottom:1px solid var(--line)}
+.me img{width:46px;height:46px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 2px var(--hot)}
+.me b{display:block;font:700 14px/1.3 Manrope,Inter,sans-serif}.me small{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);display:inline-block}
+.navh{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5f7477;margin:20px 10px 8px}
+.side .tabs{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none}
+.side .tabs button,.navl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;color:var(--mute);font:600 14px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;background:none;border:0;transition:background .2s,color .2s,transform .2s}
+.side .tabs button:hover,.navl:hover{background:rgba(255,255,255,.05);color:var(--ink);transform:translateX(3px)}
+.side .tabs button.on{background:linear-gradient(135deg,var(--hot),#ff7a3d);color:#fff;box-shadow:var(--glow)}
+.side .tabs em{margin-left:auto;font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08)}
+.side .tabs button.on em{background:rgba(255,255,255,.22)}
+.navl.out{margin-top:14px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:14px;color:#ff9a8a}
+.navl.out:hover{background:rgba(255,107,107,.1);color:var(--bad)}
+.content{min-width:0}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center;padding:30px 32px;border-radius:26px;margin:0 0 20px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,90,31,.35),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(31,181,165,.25),transparent 60%),linear-gradient(135deg,#162a2e,#0e1b1e);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.4);animation:rise .5s both}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.hero h2{font-size:34px}.hero p{color:#c3d1d2;margin:0}
+.hero-art{position:relative;width:170px;height:170px;justify-self:end;z-index:1}
+.hero-art img{position:absolute;inset:14px;width:142px;height:142px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.15)}
+.orb{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--hot),var(--hot2),#1fb5a5,var(--hot));animation:spin 8s linear infinite;filter:blur(1px)}
+.btn.glass{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.kpi{padding:18px}
+.kpi .ki{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;color:#fff}
+.k1 .ki{background:linear-gradient(135deg,#ff5a1f,#ff8a3d);box-shadow:0 8px 20px rgba(255,90,31,.35)}
+.k2 .ki{background:linear-gradient(135deg,#7c5cff,#a58bff);box-shadow:0 8px 20px rgba(124,92,255,.35)}
+.k3 .ki{background:linear-gradient(135deg,#1fb5a5,#4be0c4);box-shadow:0 8px 20px rgba(31,181,165,.35)}
+.k4 .ki{background:linear-gradient(135deg,#f5b400,#ffd56b);box-shadow:0 8px 20px rgba(245,180,0,.3)}
+.k2::before{background:linear-gradient(90deg,#7c5cff,#a58bff)}.k3::before{background:linear-gradient(90deg,#1fb5a5,#4be0c4)}.k4::before{background:linear-gradient(90deg,#f5b400,#ffd56b)}
+.kpi b{margin-top:4px}
+.duo{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.chart i{display:block;width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--hot2),var(--hot));box-shadow:0 0 20px rgba(255,90,31,.3);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.chart b{font-size:12px;color:var(--ink)}.chart small{font-size:12px;color:var(--mute);margin-bottom:-24px}
+.chart{margin-bottom:26px}
+@keyframes grow{from{transform:scaleY(0)}}
+.act{display:grid;gap:4px}
+.act div{display:flex;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px}.act div:last-child{border:0}
+.act i{width:9px;height:9px;border-radius:50%;flex:none}.act .s{background:var(--ok);box-shadow:0 0 8px var(--ok)}.act .f{background:var(--bad);box-shadow:0 0 8px var(--bad)}.act .r{background:var(--hot2);box-shadow:0 0 8px var(--hot2)}
+.act span{flex:1}.act small{color:var(--mute)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.side .tabs{flex-direction:row;flex-wrap:wrap}.side .tabs button{width:auto}.duo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-art{display:none}}
 @media(max-width:600px){.item{grid-template-columns:1fr}.item .th{display:none}h2{font-size:24px}.tabs{display:flex}}
 @media(prefers-reduced-motion:reduce){.bgfx i{animation:none}}
 </style>
@@ -135,18 +178,39 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
   <ol class="steps"><li>Make a new key at <b>github.com/settings/personal-access-tokens/new</b>: only the repository <b>shuvo961.github.io</b>, with <b>Contents</b> and <b>Actions</b> set to Read and write.</li><li>In <b>script.google.com</b>, open <b>sashuvo admin → Project Settings → Script properties</b>, edit <code>GH_TOKEN</code>, paste the new key and save.</li><li>Reload this page.</li></ol>
   <div class="btns"><button class="btn hot" onclick="location.reload()">Reload</button></div>
 </div></section>
-<section id="app" hidden>
-  <div class="hello"><div><p class="eyebrow">Dashboard</p><h2><span id="hiT">Welcome back</span>, <span class="grad">Shuvo</span></h2><p class="m">Everything you change here goes live on sashuvo.com in about a minute.</p></div><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">Open my site ↗</a></div>
+<section id="app" hidden><div class="shell">
+  <aside class="side">
+    <div class="me"><img src="https://sashuvo.com/images/site/132cc6fd0f.jpg" alt="" width="46" height="46"><div><b>Sabbir Alom Shuvo</b><small><i class="dot"></i>Signed in · owner</small></div></div>
+    <p class="navh">Manage</p>
+    <div class="tabs" role="tablist">
+      <button data-t="news" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg><span>News</span><em id="tN"></em></button>
+      <button data-t="papers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Papers</span><em id="tP"></em></button>
+      <button data-t="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Citations</span></button>
+      <button data-t="upd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Updates</span></button>
+    </div>
+    <p class="navh">Shortcuts</p>
+    <a class="navl" href="https://sashuvo.com/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg><span>Open my site</span></a>
+    <a class="navl" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Google Scholar</span></a>
+    <a class="navl" href="https://orcid.org/0000-0002-7124-2459" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M12 8h2a4 4 0 010 8h-2z"/></svg><span>ORCID</span></a>
+    <a class="navl out" id="logout" target="_top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></a>
+  </aside>
+  <div class="content">
+  <div class="hero">
+    <div class="hero-t"><p class="eyebrow">Dashboard</p><h2><span id="hiT">Welcome back</span>, <span class="grad">Shuvo</span></h2><p>Everything you change here goes live on sashuvo.com in about a minute.</p>
+      <div class="btns"><button class="btn hot" data-go="news"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New post</button><button class="btn glass" data-go="papers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Add a paper</button><button class="btn glass" data-go="upd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Run update</button></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="orb"></div><img src="https://sashuvo.com/images/site/132cc6fd0f.jpg" alt=""></div>
+  </div>
   <div class="kpis">
-    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News posts</span><b id="kN">–</b><small>on your homepage</small></div>
-    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Papers</span><b id="kP">–</b><small id="kPs">listed on the site</small></div>
-    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Citations</span><b id="kC">–</b><small id="kCs">Google Scholar</small></div>
-    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Last update</span><b id="kU" style="font-size:22px;padding-top:6px">–</b><small id="kUs">nightly job</small></div>
+    <div class="kpi k1"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg></div><span>News posts</span><b id="kN">–</b><small>on your homepage</small></div>
+    <div class="kpi k2"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span>Papers</span><b id="kP">–</b><small id="kPs">listed on the site</small></div>
+    <div class="kpi k3"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Citations</span><b id="kC">–</b><small id="kCs">Google Scholar</small></div>
+    <div class="kpi k4"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><span>Last update</span><b id="kU">–</b><small id="kUs">nightly job</small></div>
   </div>
-  <div class="tabs" role="tablist">
-    <button data-t="news" class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News</button><button data-t="papers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Papers</button><button data-t="stats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Citations</button><button data-t="upd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Updates</button>
+  <div class="duo">
+    <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Citations per year<small class="m" style="margin-left:auto;font:500 12px Inter,sans-serif" id="chU"></small></h3><div class="chart" id="chart"></div></div>
+    <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Recent activity</h3><div id="act" class="act"><p class="m">Loading…</p></div></div>
   </div>
-
+  <div class="panel">
   <!-- NEWS -->
   <div data-p="news">
     <div class="box">
@@ -223,7 +287,9 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
     </div>
     <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Recent runs</h3><table id="uTbl"><tr><td class="m">Loading…</td></tr></table></div>
   </div>
-</section>
+  </div>
+  </div>
+</div></section>
 </main>
 
 <script>
@@ -263,19 +329,22 @@ async function start() {
   try { await gh(''); } catch (e) { $('boot').hidden = true; $('fail').hidden = false; $('failMsg').textContent = String(e && e.message || e); return; }
   $('boot').hidden = true; $('login').hidden = true; $('app').hidden = false;
   const hr = new Date().getHours(); $('hiT').textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  $('logout').href = 'https://accounts.google.com/Logout?continue=' + encodeURIComponent('https://sashuvo.com/admin/');
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { document.querySelector(`.tabs button[data-t="${b.dataset.go}"]`).click(); if (b.dataset.go === 'papers') editPaper(null); if (b.dataset.go === 'news') $('nTitle').focus(); if (b.dataset.go === 'upd') $('uRun').scrollIntoView({behavior: 'smooth', block: 'center'}); });
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
   if (b.dataset.t === 'upd') loadRuns();
+  document.querySelector('.panel').scrollIntoView({behavior: 'smooth', block: 'start'});
 });
 
 /* ---------- news ---------- */
 async function loadNews() {
   [state.news, state.newsSha] = await readJSON('data/news.json');
   state.news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  $('kN').textContent = state.news.length;
+  $('kN').textContent = state.news.length; $('tN').textContent = state.news.length;
   $('nList').innerHTML = state.news.length ? state.news.map((n, i) => `<div class="item"><div class="th" style="${n.image ? `background-image:url('${SITE}/${esc(n.image)}')` : ''}"></div><div><b>${esc(n.title)}</b><small><span class="tag">${esc(n.tag)}</span>${esc(n.label)}${n.link ? ' · has link' : ''}</small></div><div class="btns" style="margin:0"><button class="btn" data-e="${i}">Edit</button><button class="btn bad" data-d="${i}">Delete</button></div></div>`).join('') : '<p class="m">No news yet.</p>';
   $('nList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editNews(+b.dataset.e));
   $('nList').querySelectorAll('[data-d]').forEach(b => b.onclick = () => delNews(+b.dataset.d));
@@ -350,7 +419,7 @@ $('liGo').onclick = async () => {
 /* ---------- papers ---------- */
 async function loadPubs() {
   [state.pubs, state.pubsSha] = await readJSON('data/publications.json');
-  const shown = state.pubs.filter(p => !p.hidden); $('kP').textContent = shown.length; $('kPs').textContent = shown.filter(p => p.first).length + ' as first author';
+  const shown = state.pubs.filter(p => !p.hidden); $('kP').textContent = shown.length; $('tP').textContent = shown.length; $('kPs').textContent = shown.filter(p => p.first).length + ' as first author';
   $('pList').innerHTML = state.pubs.map((p, i) => `<div class="item"><div class="th" style="background:var(--bg3)"></div><div><b>${esc(p.t)}</b><small><span class="tag">${esc(p.k)}</span>${esc(p.y)} · ${esc(p.v || '')}${p.hidden ? ' · <span class="bad">hidden</span>' : ''}${p.auto ? ' · added automatically' : ''}</small></div><button class="btn" data-e="${i}">Edit</button></div>`).join('');
   $('pList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editPaper(+b.dataset.e));
 }
@@ -389,7 +458,7 @@ $('pDel').onclick = async () => {
 /* ---------- stats ---------- */
 async function loadStats() {
   [state.met, state.metSha] = await readJSON('data/metrics.json');
-  const s = state.met.scholar; $('kC').textContent = s.citations; $('kCs').textContent = 'h-index ' + s.h + ' · Google Scholar'; $('sC').value = s.citations; $('sH').value = s.h; $('sI').value = s.i10;
+  const s = state.met.scholar; $('kC').textContent = s.citations; const mx = Math.max(1, ...s.per_year.map(x => x[1])); $('chart').innerHTML = s.per_year.map(([y, c], i) => `<div><b>${c}</b><i style="height:${Math.max(4, c / mx * 120)}px;animation-delay:${i * .08}s"></i><small>${y}</small></div>`).join(''); $('chU').textContent = 'updated ' + s.updated; $('kCs').textContent = 'h-index ' + s.h + ' · Google Scholar'; $('sC').value = s.citations; $('sH').value = s.h; $('sI').value = s.i10;
   $('sY').value = s.per_year.map(([y, c]) => `${y}: ${c}`).join('\n'); $('sUpd').textContent = 'Last updated: ' + s.updated;
 }
 $('sSave').onclick = async () => {
@@ -409,6 +478,7 @@ async function loadRuns() {
   try {
     const r = await gh('/actions/runs?per_page=8');
     const w0 = r.workflow_runs[0]; if (w0) { $('kU').textContent = new Date(w0.created_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); $('kUs').textContent = (w0.conclusion || w0.status) + ' · ' + w0.name; }
+    $('act').innerHTML = r.workflow_runs.slice(0, 6).map(w => `<div><i class="${w.conclusion === 'success' ? 's' : w.conclusion ? 'f' : 'r'}"></i><span>${esc(w.name)}</span><small>${new Date(w.created_at).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}</small></div>`).join('') || '<p class="m">No activity yet.</p>';
     $('uTbl').innerHTML = r.workflow_runs.map(w => `<tr><td>${esc(w.name)}</td><td class="m">${new Date(w.created_at).toLocaleString()}</td><td class="${w.conclusion === 'success' ? 'ok' : w.conclusion ? 'bad' : 'm'}">${esc(w.conclusion || w.status)}</td></tr>`).join('') || '<tr><td class="m">No runs yet.</td></tr>';
   } catch (e) { $('uTbl').innerHTML = `<tr><td class="bad">${esc(e.message)}</td></tr>`; }
 }
