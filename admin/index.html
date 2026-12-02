@@ -43,32 +43,33 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 [hidden]{display:none!important}
 @media(max-width:600px){.item{grid-template-columns:1fr}.item .th{display:none}}
+.lg{max-width:420px;margin:8vh auto 0;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:40px 32px 28px;box-shadow:0 30px 80px #0006;position:relative;overflow:hidden}
+.lg::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--hot),#ffb347)}
+.lg-logo{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:18px;box-shadow:0 8px 24px #0005}
+.lg h1{font:800 26px/1.2 Manrope,Inter,sans-serif;margin:0 0 8px}
+.lg .m{margin:0 0 26px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #dadce0;transition:transform .15s,box-shadow .15s}
+.gbtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px #0004}
+.lg-note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:left}
 </style>
 </head>
 <body>
-<header><b>sashuvo<i>.</i>com admin</b><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a> <button class="btn" id="logout" hidden>Log out</button></span></header>
+<header><b>sashuvo<i>.</i>com admin</b><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a></span></header>
 <main>
 
 <section id="login" hidden>
-  <div class="box">
-    <h2>Log in</h2>
-    <div id="gBox" hidden>
-      <p class="m">Sign in with your Google account. Google asks for your password and the code it sends to your phone.</p>
-      <div class="btns"><a class="btn hot" id="gBtn" target="_top" rel="noopener">Sign in with Google</a></div>
+  <div class="lg">
+    <img class="lg-logo" src="https://sashuvo.com/images/site/0bde59edfe.jpg" alt="" width="64" height="64">
+    <h1>Welcome back</h1>
+    <p class="m">Sign in to manage news, papers and citations on <b>sashuvo.com</b>.</p>
+    <a class="gbtn" id="gBtn" target="_top" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Sign in with Google
+    </a>
+    <div class="lg-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      Protected by Google 2-Step Verification. Only the site owner can sign in.
     </div>
-    <details id="keyBox"><summary class="m" style="cursor:pointer">Use a GitHub key instead</summary>
-    <p class="m">This works without Google sign-in. The key only works on your website's repository and is saved only in this browser.</p>
-    <ol class="steps">
-      <li>Open <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a GitHub key ↗</a></li>
-      <li><b>Token name:</b> sashuvo admin. <b>Expiration:</b> 1 year (or your choice).</li>
-      <li><b>Repository access:</b> Only select repositories → <code>shuvo961.github.io</code></li>
-      <li><b>Repository permissions:</b> set <b>Contents</b> to Read and write, and <b>Actions</b> to Read and write.</li>
-      <li>Click <b>Generate token</b>, copy it, and paste it below.</li>
-    </ol>
-    <label for="tok">GitHub key</label>
-    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
-    <div class="btns"><button class="btn hot" id="go">Log in</button></div>
-    </details>
   </div>
 </section>
 
@@ -163,7 +164,6 @@ const APPS_URL = 'https://script.google.com/macros/s/AKfycbxwZzKXMoAt3l9gd3lRbJB
 const APPS = typeof google !== 'undefined' && !!(google.script && google.script.run);
 const SITE = 'https://sashuvo.com';
 const $ = id => document.getElementById(id);
-let TOKEN = localStorage.getItem('gh_admin_token') || '';
 const state = {news: null, newsSha: '', pubs: null, pubsSha: '', met: null, metSha: '', editN: null, editP: null, img: null};
 
 function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), err ? 7000 : 3500); }
@@ -172,10 +172,7 @@ async function gh(path, opt = {}) {
   if (APPS) {
     const res = await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).gh(opt.method || 'GET', path, opt.body || ''));
     status = res.status; text = res.text;
-  } else {
-    const r = await fetch('https://api.github.com/repos/' + REPO + path, {...opt, cache: 'no-store', headers: {Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json'}});
-    status = r.status; text = r.status === 204 ? '' : await r.text();
-  }
+  } else throw new Error('Please sign in with Google.');
   if (status >= 300) { let m = ''; try { m = JSON.parse(text).message; } catch {} throw new Error(`GitHub said ${status}${m ? ': ' + m : ''}`); }
   return text ? JSON.parse(text) : null;
 }
@@ -190,18 +187,13 @@ const label = d => { if (!d) return ''; const t = new Date(d + 'T12:00'); return
 const live = ' It will be live on your site in about a minute.';
 
 /* ---------- login ---------- */
-function showLogin() {
-  $('app').hidden = true; $('login').hidden = false; $('logout').hidden = true;
-  if (APPS_URL) { $('gBox').hidden = false; $('gBtn').href = APPS_URL; } else $('keyBox').open = true;
-}
+function showLogin() { $('app').hidden = true; $('login').hidden = false; $('gBtn').href = APPS_URL; }
 async function start() {
-  if (!APPS && !TOKEN) return showLogin();
-  try { await gh(''); } catch (e) { if (!APPS) { localStorage.removeItem('gh_admin_token'); TOKEN = ''; showLogin(); } toast(e.message, 1); return; }
-  $('login').hidden = true; $('app').hidden = false; $('logout').hidden = APPS;
+  if (!APPS) return showLogin();
+  try { await gh(''); } catch (e) { toast(e.message, 1); return; }
+  $('login').hidden = true; $('app').hidden = false;
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
-$('go').onclick = () => { TOKEN = $('tok').value.trim(); if (!TOKEN) return; localStorage.setItem('gh_admin_token', TOKEN); start(); };
-$('logout').onclick = () => { localStorage.removeItem('gh_admin_token'); location.reload(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
