@@ -52,7 +52,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 <section id="login" hidden>
   <div class="box">
     <h2>Log in</h2>
-    <p class="m">This page edits your website through GitHub. It needs a GitHub key that only works on your website's repository. The key is saved only in this browser.</p>
+    <div id="gBox" hidden>
+      <p class="m">Sign in with your Google account. Google asks for your password and the code it sends to your phone.</p>
+      <div id="gBtn" style="margin:16px 0"></div>
+    </div>
+    <details id="keyBox"><summary class="m" style="cursor:pointer">Use a GitHub key instead</summary>
+    <p class="m">This works without Google sign-in. The key only works on your website's repository and is saved only in this browser.</p>
     <ol class="steps">
       <li>Open <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a GitHub key ↗</a></li>
       <li><b>Token name:</b> sashuvo admin. <b>Expiration:</b> 1 year (or your choice).</li>
@@ -63,6 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
     <label for="tok">GitHub key</label>
     <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
     <div class="btns"><button class="btn hot" id="go">Log in</button></div>
+    </details>
   </div>
 </section>
 
@@ -150,14 +156,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;bord
 </main>
 
 <script>
-const REPO = 'shuvo961/shuvo961.github.io', API = 'https://api.github.com/repos/' + REPO;
+const REPO = 'shuvo961/shuvo961.github.io';
+/* Google sign-in: filled in once the login helper is set up */
+const WORKER = '', GOOGLE_CLIENT_ID = '';
+let SESSION = JSON.parse(localStorage.getItem('admin_session') || 'null');
+if (SESSION && SESSION.exp < Date.now() / 1000 + 60) SESSION = null;
+const useG = () => WORKER && SESSION && !localStorage.getItem('gh_admin_token');
+const apiBase = () => useG() ? WORKER + '/gh' : 'https://api.github.com/repos/' + REPO;
 const $ = id => document.getElementById(id);
 let TOKEN = localStorage.getItem('gh_admin_token') || '';
 const state = {news: null, newsSha: '', pubs: null, pubsSha: '', met: null, metSha: '', editN: null, editP: null, img: null};
 
 function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), err ? 7000 : 3500); }
 async function gh(path, opt = {}) {
-  const r = await fetch(path.startsWith('http') ? path : API + path, {...opt, cache: 'no-store', headers: {Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', ...(opt.headers || {})}});
+  const r = await fetch(path.startsWith('http') ? path : apiBase() + path, {...opt, cache: 'no-store', headers: {Authorization: 'Bearer ' + (useG() ? SESSION.session : TOKEN), Accept: 'application/vnd.github+json', ...(opt.headers || {})}});
+  if (r.status === 401 && useG()) { localStorage.removeItem('admin_session'); SESSION = null; showLogin(); throw new Error('Your sign-in expired. Please sign in again.'); }
   if (!r.ok && r.status !== 204) { let m = ''; try { m = (await r.json()).message; } catch {} throw new Error(`GitHub said ${r.status}${m ? ': ' + m : ''}`); }
   return r.status === 204 ? null : r.json();
 }
@@ -172,14 +185,28 @@ const label = d => { if (!d) return ''; const t = new Date(d + 'T12:00'); return
 const live = ' It will be live on your site in about a minute.';
 
 /* ---------- login ---------- */
+function showLogin() {
+  $('app').hidden = true; $('login').hidden = false; $('logout').hidden = true;
+  if (!WORKER || !GOOGLE_CLIENT_ID) { $('keyBox').open = true; return; }
+  $('gBox').hidden = false;
+  const go = () => { google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: onGoogle, ux_mode: 'popup'}); google.accounts.id.renderButton($('gBtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with'}); };
+  if (window.google?.accounts) go(); else { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = go; document.head.append(sc); }
+}
+async function onGoogle(resp) {
+  try {
+    const r = await fetch(WORKER + '/session', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({credential: resp.credential})});
+    const j = await r.json(); if (!r.ok) throw new Error(j.message || 'Sign-in failed.');
+    SESSION = j; localStorage.setItem('admin_session', JSON.stringify(j)); localStorage.removeItem('gh_admin_token'); TOKEN = ''; start();
+  } catch (e) { toast(e.message, 1); }
+}
 async function start() {
-  if (!TOKEN) { $('login').hidden = false; return; }
-  try { await gh(''); } catch (e) { localStorage.removeItem('gh_admin_token'); TOKEN = ''; $('login').hidden = false; toast('That key did not work. ' + e.message, 1); return; }
+  if (!TOKEN && !useG()) return showLogin();
+  try { await gh(''); } catch (e) { localStorage.removeItem('gh_admin_token'); TOKEN = ''; showLogin(); toast(e.message, 1); return; }
   $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
 $('go').onclick = () => { TOKEN = $('tok').value.trim(); if (!TOKEN) return; localStorage.setItem('gh_admin_token', TOKEN); start(); };
-$('logout').onclick = () => { localStorage.removeItem('gh_admin_token'); location.reload(); };
+$('logout').onclick = () => { localStorage.removeItem('gh_admin_token'); localStorage.removeItem('admin_session'); location.reload(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
