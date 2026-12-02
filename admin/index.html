@@ -75,6 +75,14 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
   </div>
 </section>
 
+<section id="boot" class="lg" style="margin-top:10vh"><h1 style="font-size:20px">Loading your admin…</h1><p class="m" style="margin:0">Connecting to GitHub.</p></section>
+<section id="fail" hidden><div class="lg" style="text-align:left">
+  <h1 style="font-size:22px">Couldn't connect to GitHub</h1>
+  <p class="m" id="failMsg" style="margin:0 0 14px"></p>
+  <p class="m" style="margin:0 0 8px">Most likely the GitHub key saved in your Google script is missing, deleted or expired. To fix it:</p>
+  <ol class="steps"><li>Make a new key at <b>github.com/settings/personal-access-tokens/new</b>: only the repository <b>shuvo961.github.io</b>, with <b>Contents</b> and <b>Actions</b> set to Read and write.</li><li>In <b>script.google.com</b>, open <b>sashuvo admin → Project Settings → Script properties</b>, edit <code>GH_TOKEN</code>, paste the new key and save.</li><li>Reload this page.</li></ol>
+  <div class="btns"><button class="btn hot" onclick="location.reload()">Reload</button></div>
+</div></section>
 <section id="app" hidden>
   <div class="tabs" role="tablist">
     <button data-t="news" class="on">News</button><button data-t="papers">Papers</button><button data-t="stats">Citations</button><button data-t="upd">Updates</button>
@@ -189,11 +197,11 @@ const label = d => { if (!d) return ''; const t = new Date(d + 'T12:00'); return
 const live = ' It will be live on your site in about a minute.';
 
 /* ---------- login ---------- */
-function showLogin() { $('app').hidden = true; $('login').hidden = false; $('gBtn').href = 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(APPS_URL); }
+function showLogin() { $('boot').hidden = true; $('app').hidden = true; $('login').hidden = false; $('gBtn').href = 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(APPS_URL); }
 async function start() {
   if (!APPS) return showLogin();
-  try { await gh(''); } catch (e) { toast(e.message, 1); return; }
-  $('login').hidden = true; $('app').hidden = false;
+  try { await gh(''); } catch (e) { $('boot').hidden = true; $('fail').hidden = false; $('failMsg').textContent = String(e && e.message || e); return; }
+  $('boot').hidden = true; $('login').hidden = true; $('app').hidden = false;
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
