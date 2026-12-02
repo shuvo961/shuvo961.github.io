@@ -5,68 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Site admin · sashuvo.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c1517;--bg2:#122023;--bg3:#172a2e;--ink:#e9efee;--mute:#9fb0b2;--line:#21363a;--hot:#ff5a1f;--ok:#3ccf91;--bad:#ff6b6b}
+:root{color-scheme:dark;--bg:#081012;--bg2:rgba(20,34,38,.72);--bg3:#1a2e33;--ink:#eef4f3;--mute:#93a7aa;--line:rgba(255,255,255,.08);--hot:#ff5a1f;--hot2:#ffb347;--ok:#3ccf91;--bad:#ff6b6b;--glow:0 0 0 1px rgba(255,90,31,.35),0 10px 30px rgba(255,90,31,.25)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-header b{font-size:17px}header b i{color:var(--hot);font-style:normal}
-main{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 80px}
-h2{font-size:22px;margin:0 0 6px}h3{font-size:17px;margin:0 0 10px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){width:520px;height:520px;background:#ff5a1f;top:-180px;left:-140px;opacity:.28}
+.bgfx i:nth-child(2){width:460px;height:460px;background:#1fb5a5;bottom:-160px;right:-120px;opacity:.22;animation-duration:22s}
+.bgfx i:nth-child(3){width:340px;height:340px;background:#ffb347;top:40%;left:55%;opacity:.14;animation-duration:26s}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+@keyframes float{to{transform:translate(60px,40px) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{to{background-position:200% 0}}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,16,18,.7);backdrop-filter:blur(14px);z-index:5}
+header b{font:800 17px/1 Manrope,Inter,sans-serif;letter-spacing:-.01em}header b i{color:var(--hot);font-style:normal}
+header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+header a.brand img{width:34px;height:34px;border-radius:10px;object-fit:cover;background:#fff;transition:transform .25s;box-shadow:0 0 0 2px rgba(255,90,31,.5)}
+header a.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+main{max-width:1040px;margin:0 auto;padding:28px max(4vw,16px) 90px}
+h2{font:800 30px/1.15 Manrope,Inter,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+h3{font:700 17px/1.3 Manrope,Inter,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h3 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,90,31,.25),rgba(255,179,71,.15));color:var(--hot2)}
 p.m,.m{color:var(--mute)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}
-.tabs button{background:none;border:1px solid var(--line);color:var(--mute);padding:8px 16px;border-radius:999px;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
-.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
-label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px/1.4 Inter,system-ui,sans-serif}
+.grad{background:linear-gradient(90deg,var(--hot),var(--hot2),var(--hot));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.eyebrow{font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hot2);margin:0 0 10px}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:6px 0 22px;animation:rise .5s both}
+.hello .m{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 26px}
+.kpi{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(12px);animation:rise .5s both;transition:transform .2s,border-color .2s}
+.kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(255,90,31,.4)}
+.kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--hot),var(--hot2))}
+.kpi span{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;font-weight:500}
+.kpi span svg{color:var(--hot2)}
+.kpi b{display:block;font:800 32px/1.1 Manrope,Inter,sans-serif;margin-top:8px;letter-spacing:-.02em}
+.kpi small{color:var(--mute);font-size:12px}
+.tabs{display:inline-flex;gap:4px;flex-wrap:wrap;margin:0 0 22px;padding:5px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(12px)}
+.tabs button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--mute);padding:9px 18px;border-radius:999px;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:color .2s,background .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:linear-gradient(135deg,var(--hot),#ff7a3d);color:#fff;box-shadow:var(--glow)}
+[data-p]{animation:rise .35s both}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 18px;backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:14px 0 6px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 13px;font:15px/1.4 Inter,system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:rgba(255,255,255,.16)}
 textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--hot);outline-offset:-1px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(255,90,31,.18)}
+input[type=file]{padding:9px}
+input[type=file]::file-selector-button{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-right:10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
-.btn.bad{color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:wait}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:999px;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),#ff7a3d);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(255,90,31,.3)}
+.btn.hot:hover{box-shadow:var(--glow)}
+.btn.bad{color:var(--bad)}.btn.bad:hover{border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .list{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px}
-.item .th{width:64px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--hot),#ffb347) center/cover}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .4s both}
+.item:hover{transform:translateY(-2px);border-color:rgba(255,90,31,.35);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.item .th{width:72px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--hot),var(--hot2)) center/cover}
 .item b{display:block;line-height:1.35}.item small{color:var(--mute)}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20;max-width:92vw}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.3);color:var(--hot2);margin-right:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;z-index:20;max-width:92vw;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:rise .3s both}
 .toast.err{background:var(--bad);color:#fff}
-.prev{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
-.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ink);font-size:14px}.chk input{width:auto}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0;padding:26px 16px;border:1.5px dashed rgba(255,255,255,.18);border-radius:16px;background:rgba(0,0,0,.18);color:var(--mute);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop svg{color:var(--hot2)}.drop b{color:var(--ink);font-size:15px}.drop span{font-size:13px}
+.drop:hover,.drop.over{border-color:var(--hot);background:rgba(255,90,31,.08)}
+.prev{width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-top:12px;display:none;border:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--ink);font-size:14px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--hot)}
 ol.steps{padding-left:20px;color:var(--mute)}ol.steps li{margin:6px 0}ol.steps b{color:var(--ink)}
 code{background:var(--bg3);padding:1px 6px;border-radius:6px}
-table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 6px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:11px 8px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:currentColor;box-shadow:0 0 10px currentColor}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 [hidden]{display:none!important}
-@media(max-width:600px){.item{grid-template-columns:1fr}.item .th{display:none}}
-.lg{max-width:420px;margin:8vh auto 0;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:40px 32px 28px;box-shadow:0 30px 80px #0006;position:relative;overflow:hidden}
-.lg::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--hot),#ffb347)}
-.lg-logo{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:18px;box-shadow:0 8px 24px #0005}
-.lg h1{font:800 26px/1.2 Manrope,Inter,sans-serif;margin:0 0 8px}
+.lg{max-width:440px;margin:9vh auto 0;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:44px 34px 30px;box-shadow:0 40px 100px rgba(0,0,0,.5);position:relative;overflow:hidden;backdrop-filter:blur(18px);animation:rise .6s both}
+.lg::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--hot),var(--hot2),var(--hot));background-size:200% 100%;animation:shine 4s linear infinite}
+.ring{position:relative;width:88px;height:88px;margin:0 auto 22px;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--hot),var(--hot2),transparent 70%,var(--hot));animation:spin 4s linear infinite}
+.ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0e1a1d}
+.lg-logo{position:relative;z-index:1;width:74px;height:74px;border-radius:50%;object-fit:cover;background:#fff}
+.lg h1{font:800 28px/1.2 Manrope,Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
 .lg .m{margin:0 0 26px}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 18px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #dadce0;transition:transform .15s,box-shadow .15s}
-.gbtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px #0004}
-.lg-note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:left}
-header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}header a.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover;background:#fff;transition:transform .25s}header a.brand:hover img{transform:rotate(-6deg) scale(1.06)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px 18px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid #dadce0;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,90,31,.25)}
+.feats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.feats span{font-size:12px;color:var(--mute);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.lg-note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:left}
+.lg-note svg{color:var(--ok);flex:none}
+.loader{width:42px;height:42px;margin:0 auto 18px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--hot);animation:spin .9s linear infinite}
+@media(max-width:600px){.item{grid-template-columns:1fr}.item .th{display:none}h2{font-size:24px}.tabs{display:flex}}
+@media(prefers-reduced-motion:reduce){.bgfx i{animation:none}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><a class="brand" href="https://sashuvo.com/" target="_top" aria-label="Back to sashuvo.com"><img src="https://sashuvo.com/images/site/0bde59edfe.jpg" alt="" width="30" height="30"><b>sashuvo<i>.</i>com admin</b></a><span><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">View site ↗</a></span></header>
 <main>
 
 <section id="login" hidden>
   <div class="lg">
-    <img class="lg-logo" src="https://sashuvo.com/images/site/0bde59edfe.jpg" alt="" width="64" height="64">
-    <h1>Welcome back</h1>
+    <div class="ring"><img class="lg-logo" src="https://sashuvo.com/images/site/0bde59edfe.jpg" alt="" width="74" height="74"></div>
+    <p class="eyebrow">sashuvo.com admin</p>
+    <h1>Welcome <span class="grad">back</span></h1>
     <p class="m">Sign in to manage news, papers and citations on <b>sashuvo.com</b>.</p>
     <a class="gbtn" id="gBtn" target="_top" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
       Sign in with Google
     </a>
+    <div class="feats"><span>News</span><span>Papers</span><span>Citations</span><span>Auto updates</span></div>
     <div class="lg-note">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
       Protected by Google 2-Step Verification. Only the site owner can sign in.
@@ -74,7 +127,7 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
   </div>
 </section>
 
-<section id="boot" class="lg" style="margin-top:10vh"><h1 style="font-size:20px">Loading your admin…</h1><p class="m" style="margin:0">Connecting to GitHub.</p></section>
+<section id="boot" class="lg" style="margin-top:12vh"><div class="loader"></div><h1 style="font-size:20px">Loading your admin…</h1><p class="m" style="margin:0">Connecting to GitHub.</p></section>
 <section id="fail" hidden><div class="lg" style="text-align:left">
   <h1 style="font-size:22px">Couldn't connect to GitHub</h1>
   <p class="m" id="failMsg" style="margin:0 0 14px"></p>
@@ -83,20 +136,27 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
   <div class="btns"><button class="btn hot" onclick="location.reload()">Reload</button></div>
 </div></section>
 <section id="app" hidden>
+  <div class="hello"><div><p class="eyebrow">Dashboard</p><h2><span id="hiT">Welcome back</span>, <span class="grad">Shuvo</span></h2><p class="m">Everything you change here goes live on sashuvo.com in about a minute.</p></div><a class="btn" href="https://sashuvo.com/" target="_blank" rel="noopener">Open my site ↗</a></div>
+  <div class="kpis">
+    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News posts</span><b id="kN">–</b><small>on your homepage</small></div>
+    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Papers</span><b id="kP">–</b><small id="kPs">listed on the site</small></div>
+    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Citations</span><b id="kC">–</b><small id="kCs">Google Scholar</small></div>
+    <div class="kpi"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Last update</span><b id="kU" style="font-size:22px;padding-top:6px">–</b><small id="kUs">nightly job</small></div>
+  </div>
   <div class="tabs" role="tablist">
-    <button data-t="news" class="on">News</button><button data-t="papers">Papers</button><button data-t="stats">Citations</button><button data-t="upd">Updates</button>
+    <button data-t="news" class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>News</button><button data-t="papers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Papers</button><button data-t="stats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Citations</button><button data-t="upd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Updates</button>
   </div>
 
   <!-- NEWS -->
   <div data-p="news">
     <div class="box">
-      <h3>Import from LinkedIn</h3>
+      <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>Import from LinkedIn</h3>
       <p class="m">Paste the link to one of your public LinkedIn posts. The title, text and picture are filled in below for you to check. This takes about a minute.</p>
       <div class="row"><div style="grid-column:1/-1"><input id="liUrl" placeholder="https://www.linkedin.com/posts/s-shuvo_…"></div></div>
       <div class="btns"><button class="btn" id="liGo">Import</button><span class="m" id="liMsg"></span></div>
     </div>
     <div class="box" id="nForm">
-      <h3 id="nHead">New post</h3>
+      <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="nHead">New post</span></h3>
       <label for="nTitle">Title</label><input id="nTitle" maxlength="160">
       <div class="row">
         <div><label for="nDate">Date</label><input id="nDate" type="date"></div>
@@ -104,11 +164,12 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
       </div>
       <label for="nText">Short text (optional)</label><textarea id="nText" maxlength="600"></textarea>
       <label for="nLink">Link (optional, e.g. the LinkedIn post or the paper)</label><input id="nLink" type="url" placeholder="https://">
-      <label for="nImg">Picture (optional)</label><input id="nImg" type="file" accept="image/*">
+      <label>Picture (optional)</label>
+      <label class="drop" id="nDrop" for="nImg"><input id="nImg" type="file" accept="image/*" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Add a picture</b><span>Click to choose, or drag a photo here. JPG or PNG, resized for you.</span></label>
       <img class="prev" id="nPrev" alt="">
-      <div class="btns"><button class="btn hot" id="nSave">Publish</button><button class="btn" id="nClear">Clear</button><button class="btn" id="nNoImg" hidden>Remove picture</button></div>
+      <div class="btns"><button class="btn hot" id="nSave">Publish</button><button class="btn" id="nClear">Clear</button><button class="btn" id="nNoImg" hidden>Remove / change picture</button></div>
     </div>
-    <h3>Published news</h3>
+    <h3 style="margin-top:8px">Published news</h3>
     <div class="list" id="nList"><p class="m">Loading…</p></div>
   </div>
 
@@ -140,7 +201,7 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
   <!-- STATS -->
   <div data-p="stats" hidden>
     <div class="box">
-      <h3>Google Scholar numbers</h3>
+      <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Google Scholar numbers</h3>
       <p class="m">These update by themselves each night when Google Scholar allows it. Google sometimes blocks automatic checks. If the numbers look old, copy them from your <a href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" target="_blank" rel="noopener" style="color:var(--hot)">Scholar profile</a> and save.</p>
       <div class="row">
         <div><label for="sC">Citations</label><input id="sC" type="number" min="0"></div>
@@ -156,11 +217,11 @@ header a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-de
   <!-- UPDATES -->
   <div data-p="upd" hidden>
     <div class="box">
-      <h3>Automatic updates</h3>
+      <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>Automatic updates</h3>
       <p class="m">Every night your site checks Google Scholar, ORCID and OpenAlex for new papers, citations and peer reviews. You can also run it now.</p>
       <div class="btns"><button class="btn hot" id="uRun">Update now</button></div>
     </div>
-    <div class="box"><h3>Recent runs</h3><table id="uTbl"><tr><td class="m">Loading…</td></tr></table></div>
+    <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Recent runs</h3><table id="uTbl"><tr><td class="m">Loading…</td></tr></table></div>
   </div>
 </section>
 </main>
@@ -201,6 +262,7 @@ async function start() {
   if (!APPS) return showLogin();
   try { await gh(''); } catch (e) { $('boot').hidden = true; $('fail').hidden = false; $('failMsg').textContent = String(e && e.message || e); return; }
   $('boot').hidden = true; $('login').hidden = true; $('app').hidden = false;
+  const hr = new Date().getHours(); $('hiT').textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   loadNews(); loadPubs(); loadStats(); loadRuns();
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
@@ -213,12 +275,13 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 async function loadNews() {
   [state.news, state.newsSha] = await readJSON('data/news.json');
   state.news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  $('kN').textContent = state.news.length;
   $('nList').innerHTML = state.news.length ? state.news.map((n, i) => `<div class="item"><div class="th" style="${n.image ? `background-image:url('${SITE}/${esc(n.image)}')` : ''}"></div><div><b>${esc(n.title)}</b><small><span class="tag">${esc(n.tag)}</span>${esc(n.label)}${n.link ? ' · has link' : ''}</small></div><div class="btns" style="margin:0"><button class="btn" data-e="${i}">Edit</button><button class="btn bad" data-d="${i}">Delete</button></div></div>`).join('') : '<p class="m">No news yet.</p>';
   $('nList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editNews(+b.dataset.e));
   $('nList').querySelectorAll('[data-d]').forEach(b => b.onclick = () => delNews(+b.dataset.d));
 }
 function clearNews() { state.editN = null; state.img = null; ['nTitle','nText','nLink','liUrl'].forEach(i => $(i).value = ''); $('nDate').value = new Date().toISOString().slice(0, 10); $('nTag').value = 'News'; $('nImg').value = ''; showPrev(''); $('nHead').textContent = 'New post'; $('nSave').textContent = 'Publish'; }
-function showPrev(src) { $('nPrev').src = src || ''; $('nPrev').style.display = src ? 'block' : 'none'; $('nNoImg').hidden = !src; }
+function showPrev(src) { $('nPrev').src = src || ''; $('nPrev').style.display = src ? 'block' : 'none'; $('nNoImg').hidden = !src; $('nDrop').hidden = !!src; }
 function editNews(i) {
   const n = state.news[i]; state.editN = n.id; state.img = n.image ? {path: n.image} : null;
   $('nTitle').value = n.title; $('nText').value = n.text || ''; $('nLink').value = n.link || ''; $('nTag').value = n.tag;
@@ -232,13 +295,17 @@ async function delNews(i) {
 }
 $('nClear').onclick = clearNews;
 $('nNoImg').onclick = () => { state.img = null; $('nImg').value = ''; showPrev(''); };
-$('nImg').onchange = async () => {
-  const f = $('nImg').files[0]; if (!f) return;
+$('nImg').onchange = () => useImg($('nImg').files[0]);
+['dragenter', 'dragover'].forEach(e => $('nDrop').addEventListener(e, ev => { ev.preventDefault(); $('nDrop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(e => $('nDrop').addEventListener(e, ev => { ev.preventDefault(); $('nDrop').classList.remove('over'); }));
+$('nDrop').addEventListener('drop', ev => useImg(ev.dataTransfer.files[0]));
+async function useImg(f) {
+  if (!f || !/^image[/]/.test(f.type)) return f && toast('Please choose a picture file.', 1);
   const img = await createImageBitmap(f); const s = Math.min(1, 1200 / img.width);
   const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   const url = c.toDataURL('image/jpeg', .85); state.img = {data: url.split(',')[1]}; showPrev(url);
-};
+}
 $('nSave').onclick = async () => {
   const title = $('nTitle').value.trim(); if (!title) return toast('Please add a title.', 1);
   const date = $('nDate').value || new Date().toISOString().slice(0, 10);
@@ -283,6 +350,7 @@ $('liGo').onclick = async () => {
 /* ---------- papers ---------- */
 async function loadPubs() {
   [state.pubs, state.pubsSha] = await readJSON('data/publications.json');
+  const shown = state.pubs.filter(p => !p.hidden); $('kP').textContent = shown.length; $('kPs').textContent = shown.filter(p => p.first).length + ' as first author';
   $('pList').innerHTML = state.pubs.map((p, i) => `<div class="item"><div class="th" style="background:var(--bg3)"></div><div><b>${esc(p.t)}</b><small><span class="tag">${esc(p.k)}</span>${esc(p.y)} · ${esc(p.v || '')}${p.hidden ? ' · <span class="bad">hidden</span>' : ''}${p.auto ? ' · added automatically' : ''}</small></div><button class="btn" data-e="${i}">Edit</button></div>`).join('');
   $('pList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editPaper(+b.dataset.e));
 }
@@ -321,7 +389,7 @@ $('pDel').onclick = async () => {
 /* ---------- stats ---------- */
 async function loadStats() {
   [state.met, state.metSha] = await readJSON('data/metrics.json');
-  const s = state.met.scholar; $('sC').value = s.citations; $('sH').value = s.h; $('sI').value = s.i10;
+  const s = state.met.scholar; $('kC').textContent = s.citations; $('kCs').textContent = 'h-index ' + s.h + ' · Google Scholar'; $('sC').value = s.citations; $('sH').value = s.h; $('sI').value = s.i10;
   $('sY').value = s.per_year.map(([y, c]) => `${y}: ${c}`).join('\n'); $('sUpd').textContent = 'Last updated: ' + s.updated;
 }
 $('sSave').onclick = async () => {
@@ -340,6 +408,7 @@ $('sSave').onclick = async () => {
 async function loadRuns() {
   try {
     const r = await gh('/actions/runs?per_page=8');
+    const w0 = r.workflow_runs[0]; if (w0) { $('kU').textContent = new Date(w0.created_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); $('kUs').textContent = (w0.conclusion || w0.status) + ' · ' + w0.name; }
     $('uTbl').innerHTML = r.workflow_runs.map(w => `<tr><td>${esc(w.name)}</td><td class="m">${new Date(w.created_at).toLocaleString()}</td><td class="${w.conclusion === 'success' ? 'ok' : w.conclusion ? 'bad' : 'm'}">${esc(w.conclusion || w.status)}</td></tr>`).join('') || '<tr><td class="m">No runs yet.</td></tr>';
   } catch (e) { $('uTbl').innerHTML = `<tr><td class="bad">${esc(e.message)}</td></tr>`; }
 }
