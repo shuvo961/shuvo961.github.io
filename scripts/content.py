@@ -123,10 +123,11 @@ def render(s, c):
         bg.setdefault(k, v)
     s = _sub(s, r'const bg = \{.*?\};\n', lambda _: f'const bg = {J(bg)};\n')
 
-    # availability badge in the hero
+    # availability tags under "Seeking full-time roles"
     av = (c.get('availability') or [{}])[0]
     s = _sub(s, r'<!--c:avail-->.*?<!--/c:avail-->', lambda _: '<!--c:avail-->' + (
-        f'<p class="avail"><i></i>{E(av.get("text"))}</p>' if av.get('show') and av.get('text') else '') + '<!--/c:avail-->')
+        '<div class="otags">' + ''.join(f'<span>{E(t.strip())}</span>' for t in av['text'].split('·') if t.strip()) + '</div>'
+        if av.get('show') and av.get('text') else '') + '<!--/c:avail-->')
     # talks & posters
     tk = c.get('talks', [])
     ev = tk[0]['event'] if tk else ''
