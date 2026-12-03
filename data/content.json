@@ -162,27 +162,6 @@
  ],
  "skills": [
   {
-   "group": "Programming & tools",
-   "items": [
-    "Python",
-    "R",
-    "MATLAB",
-    "MATLAB Simulink",
-    "SQL",
-    "PyTorch",
-    "TensorFlow",
-    "scikit-learn",
-    "TorchRL",
-    "Pandas",
-    "NumPy",
-    "Minitab",
-    "Jupyter",
-    "Google Colab",
-    "Git",
-    "GitHub"
-   ]
-  },
-  {
    "group": "Machine learning & modeling",
    "items": [
     "Deep learning",
@@ -206,20 +185,7 @@
    ]
   },
   {
-   "group": "Computer vision",
-   "items": [
-    "YOLOv7",
-    "Mask R-CNN",
-    "Segment Anything",
-    "OpenCV",
-    "Fiji / ImageJ",
-    "Object detection",
-    "Image segmentation",
-    "Image reconstruction"
-   ]
-  },
-  {
-   "group": "Statistics & quality",
+   "group": "Statistics, SPC & Six Sigma",
    "items": [
     "Six Sigma",
     "DMAIC",
@@ -237,6 +203,19 @@
    ]
   },
   {
+   "group": "Computer vision",
+   "items": [
+    "YOLOv7",
+    "Mask R-CNN",
+    "Segment Anything",
+    "OpenCV",
+    "Fiji / ImageJ",
+    "Object detection",
+    "Image segmentation",
+    "Image reconstruction"
+   ]
+  },
+  {
    "group": "Manufacturing & process",
    "items": [
     "LPBF",
@@ -249,6 +228,27 @@
     "Process optimization",
     "Yield improvement",
     "FinFET fundamentals & fabrication"
+   ]
+  },
+  {
+   "group": "Programming & tools",
+   "items": [
+    "Python",
+    "R",
+    "MATLAB",
+    "MATLAB Simulink",
+    "SQL",
+    "PyTorch",
+    "TensorFlow",
+    "scikit-learn",
+    "TorchRL",
+    "Pandas",
+    "NumPy",
+    "Minitab",
+    "Jupyter",
+    "Google Colab",
+    "Git",
+    "GitHub"
    ]
   }
  ],
