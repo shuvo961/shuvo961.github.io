@@ -66,6 +66,8 @@ def main():
                lambda _: f'<div class="note" style="margin-top:12px">{html.escape(note)}</div>' if note else '<!--rnote-->')
     s = sub_re(s, r'"p": "\d+ verified reviews on ORCID \([^)]*\)\.',
                lambda _: f'"p": "{tot} verified reviews on ORCID ({yr}).')
+    (ROOT / 'resume').mkdir(exist_ok=True)
+    (ROOT / 'resume' / 'index.html').write_text(content.resume(D('content.json'), pubs, m), encoding='utf-8')
     (ROOT / 'index.html').write_text(s, encoding='utf-8')
     print(f'built: {len(shown)} pubs, {len(news)} news, {cites} cites, {tot} reviews')
 
@@ -108,7 +110,7 @@ def pages():
                                   '<meta http-equiv="refresh" content="0; url=/#gallery">'
                                   '<a href="/#gallery">Gallery</a>\n', encoding='utf-8')
     today = datetime.date.today().isoformat()
-    urls = [('https://sashuvo.com/', '1.0'), ('https://sashuvo.com/about/', '0.8'), ('https://sashuvo.com/research/', '0.8')]
+    urls = [('https://sashuvo.com/', '1.0'), ('https://sashuvo.com/about/', '0.8'), ('https://sashuvo.com/research/', '0.8'), ('https://sashuvo.com/resume/', '0.7')]
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) +

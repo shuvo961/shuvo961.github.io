@@ -276,6 +276,9 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
       </div>
       <label for="pDoi">DOI (optional)</label><input id="pDoi" placeholder="10.xxxx/…">
       <label for="pAb">Short summary (optional)</label><textarea id="pAb"></textarea>
+      <label>Graphical abstract or key figure (optional)</label>
+      <label class="drop" id="pDrop" for="pImg"><input id="pImg" type="file" accept="image/*" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Add a picture</b><span>Shown as a thumbnail on the paper card and in full on the paper page.</span></label>
+      <div id="pPrevW" hidden><img id="pPrev" alt="" style="max-width:100%;max-height:220px;border-radius:12px;display:block"><button class="btn" type="button" id="pNoImg" style="margin-top:8px">Remove picture</button></div>
       <label class="chk"><input type="checkbox" id="pFirst"> I am the first author</label>
       <label class="chk"><input type="checkbox" id="pHide"> Hide this paper from the website</label>
       <div class="btns"><button class="btn hot" id="pSave">Save paper</button><button class="btn" id="pCancel">Cancel</button><button class="btn bad" id="pDel" hidden>Delete</button></div>
@@ -405,13 +408,14 @@ $('nImg').onchange = () => useImg($('nImg').files[0]);
 ['dragenter', 'dragover'].forEach(e => $('nDrop').addEventListener(e, ev => { ev.preventDefault(); $('nDrop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(e => $('nDrop').addEventListener(e, ev => { ev.preventDefault(); $('nDrop').classList.remove('over'); }));
 $('nDrop').addEventListener('drop', ev => useImg(ev.dataTransfer.files[0]));
-async function useImg(f) {
-  if (!f || !/^image[/]/.test(f.type)) return f && toast('Please choose a picture file.', 1);
+async function shrink(f) {
+  if (!f || !/^image[/]/.test(f.type)) { if (f) toast('Please choose a picture file.', 1); return null; }
   const img = await createImageBitmap(f); const s = Math.min(1, 1200 / img.width);
   const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  const url = c.toDataURL('image/jpeg', .85); state.img = {data: url.split(',')[1]}; showPrev(url);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85);
 }
+async function useImg(f) { const url = await shrink(f); if (url) { state.img = {data: url.split(',')[1]}; showPrev(url); } }
 $('nSave').onclick = async () => {
   const title = $('nTitle').value.trim(); if (!title) return toast('Please add a title.', 1);
   const date = $('nDate').value || new Date().toISOString().slice(0, 10);
@@ -457,7 +461,7 @@ $('liGo').onclick = async () => {
 async function loadPubs() {
   [state.pubs, state.pubsSha] = await readJSON('data/publications.json');
   const shown = state.pubs.filter(p => !p.hidden); $('kP').textContent = shown.length; $('tP').textContent = shown.length; $('kPs').textContent = shown.filter(p => p.first).length + ' as first author';
-  $('pList').innerHTML = state.pubs.map((p, i) => `<div class="item"><div class="th" style="background:var(--bg3)"></div><div><b>${esc(p.t)}</b><small><span class="tag">${esc(p.k)}</span>${esc(p.y)} · ${esc(p.v || '')}${p.hidden ? ' · <span class="bad">hidden</span>' : ''}${p.auto ? ' · added automatically' : ''}</small></div><button class="btn" data-e="${i}">Edit</button></div>`).join('');
+  $('pList').innerHTML = state.pubs.map((p, i) => `<div class="item"><div class="th" style="${p.img ? `background-image:url('${SITE}/${esc(p.img)}')` : 'background:var(--bg3)'}"></div><div><b>${esc(p.t)}</b><small><span class="tag">${esc(p.k)}</span>${esc(p.y)} · ${esc(p.v || '')}${p.hidden ? ' · <span class="bad">hidden</span>' : ''}${p.auto ? ' · added automatically' : ''}</small></div><button class="btn" data-e="${i}">Edit</button></div>`).join('');
   $('pList').querySelectorAll('[data-e]').forEach(b => b.onclick = () => editPaper(+b.dataset.e));
 }
 function editPaper(i) {
@@ -465,10 +469,17 @@ function editPaper(i) {
   $('pT').value = p.t || ''; $('pAu').value = p.au || ''; $('pV').value = p.v || ''; $('pY').value = p.y || new Date().getFullYear();
   $('pK').value = p.k || 'Accepted'; $('pTopic').value = p.topic || 'Manufacturing & materials'; $('pDoi').value = p.doi || ''; $('pAb').value = p.ab || '';
   $('pFirst').checked = !!p.first; $('pHide').checked = !!p.hidden;
+  state.pImg = p.img ? {path: p.img} : null; $('pImg').value = ''; showPImg(p.img ? SITE + '/' + p.img : '');
   $('pHead').textContent = i == null ? 'Add a paper' : 'Edit paper'; $('pDel').hidden = i == null; $('pForm').hidden = false;
   $('pForm').scrollIntoView({behavior: 'smooth'});
 }
 $('pNew').onclick = () => editPaper(null);
+function showPImg(src) { $('pPrev').src = src || ''; $('pPrevW').hidden = !src; $('pDrop').hidden = !!src; }
+$('pNoImg').onclick = () => { state.pImg = null; $('pImg').value = ''; showPImg(''); };
+$('pImg').onchange = async () => { const r = await shrink($('pImg').files[0]); if (r) { state.pImg = {data: r.split(',')[1]}; showPImg(r); } };
+['dragenter', 'dragover'].forEach(e => $('pDrop').addEventListener(e, ev => { ev.preventDefault(); $('pDrop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(e => $('pDrop').addEventListener(e, ev => { ev.preventDefault(); $('pDrop').classList.remove('over'); }));
+$('pDrop').addEventListener('drop', async ev => { const r = await shrink(ev.dataTransfer.files[0]); if (r) { state.pImg = {data: r.split(',')[1]}; showPImg(r); } });
 $('pCancel').onclick = () => $('pForm').hidden = true;
 $('pSave').onclick = async () => {
   const t = $('pT').value.trim(); if (!t) return toast('Please add a title.', 1);
@@ -477,9 +488,12 @@ $('pSave').onclick = async () => {
     await loadPubs();
     const old = state.pubs.find(p => p.id === state.editP) || {};
     const topic = $('pTopic').value;
-    const p = {...old, id: old.id || slug(t), t, au: $('pAu').value.trim(), v: $('pV').value.trim(), y: +$('pY').value || new Date().getFullYear(), k: $('pK').value, topic, doi: $('pDoi').value.trim().replace(/^https?:[/][/](dx[.])?doi[.]org[/]/, ''), ab: $('pAb').value.trim(), first: $('pFirst').checked, hidden: $('pHide').checked, other: topic === 'Other co-authored'};
+    const id = old.id || slug(t);
+    let img = state.pImg?.path || '';
+    if (state.pImg?.data) { img = `images/papers/${id}.jpg`; let sha; try { sha = (await gh(`/contents/${img}?ref=main`)).sha; } catch {} await writeFile(img, state.pImg.data, 'Add paper picture', sha); }
+    const p = {...old, id, t, au: $('pAu').value.trim(), v: $('pV').value.trim(), y: +$('pY').value || new Date().getFullYear(), k: $('pK').value, topic, doi: $('pDoi').value.trim().replace(/^https?:[/][/](dx[.])?doi[.]org[/]/, ''), ab: $('pAb').value.trim(), first: $('pFirst').checked, hidden: $('pHide').checked, other: topic === 'Other co-authored'};
     if (p.ab && !old.ab) p.absrc = 'Summary by the author.';
-    p.c = old.c || 0; p.oa = !!old.oa; delete p.auto;
+    p.c = old.c || 0; p.oa = !!old.oa; delete p.auto; if (img) p.img = img; else delete p.img;
     state.pubs = old.id ? state.pubs.map(x => x.id === old.id ? p : x) : [...state.pubs, p];
     await writeJSON('data/publications.json', state.pubs, (old.id ? 'Edit paper: ' : 'Add paper: ') + t, state.pubsSha);
     toast('Saved.' + live); $('pForm').hidden = true; loadPubs();
@@ -526,6 +540,7 @@ $('uRun').onclick = async () => {
 
 /* ---------- site content ---------- */
 const SEC = {
+  availability: {name: 'Availability badge', fixed: true, hint: 'The green badge above your name. Untick Show to hide it.', f: [['text', 'Badge text'], ['show', 'Show on homepage', 'check']]},
   objective: {name: 'Objective', single: true, hint: 'The objective statement near the top of your homepage.'},
   areas: {name: 'Research interests', hint: 'Cards in the Research interests section.', f: [['t', 'Title'], ['d', 'Short description', 'area']]},
   analysis: {name: 'Analysis', hint: 'Cards in the Analysis section.', f: [['t', 'Title'], ['d', 'Short description', 'area']]},
@@ -537,6 +552,8 @@ const SEC = {
   certifications: {name: 'Certifications', hint: 'Skills section and About page.', f: [['name', 'Certification'], ['note', 'Status or date']]},
   awards: {name: 'Honors & awards', hint: 'Skills section and About page.', f: [['name', 'Award'], ['note', 'Date']]},
   memberships: {name: 'Memberships', hint: 'Professional memberships in the Skills section.', f: [['name', 'Organization'], ['note', 'Member since']]},
+  talks: {name: 'Talks & presentations', hint: 'Conference talks and posters. Add a link to the slides or abstract if you have one.', f: [['title', 'Talk title', 'area'], ['role', 'Your role, e.g. Presenter · oral talk'], ['event', 'Event · city'], ['link', 'Link (optional, https...)']]},
+  testimonials: {name: 'Recommendations', hint: 'Quotes from advisors or colleagues, used with their permission. The section stays hidden until you add one.', f: [['quote', 'What they said', 'area'], ['name', 'Name'], ['role', 'Title · organization'], ['link', 'LinkedIn or profile link (optional)']]},
   results: {name: 'Results in numbers', hint: 'Big-number tiles. Write {cites} or {h} to show your live citation count or h-index.', f: [['big', 'Big number'], ['label', 'What it is'], ['note', 'Small print']]}
 };
 let cur = 'skills';
@@ -558,12 +575,12 @@ function field([k, label, type], x, i) {
   return `<div class="${solo ? 'full' : ''}"><label for="${id}">${label}</label><input id="${id}" value="${esc(val(x, k))}"></div>`;
 }
 function drawSec() {
-  const d = SEC[cur]; $('cTitle').textContent = d.name; $('cHint').textContent = d.hint; $('cAdd').hidden = !!d.single;
+  const d = SEC[cur]; $('cTitle').textContent = d.name; $('cHint').textContent = d.hint; $('cAdd').hidden = !!(d.single || d.fixed);
   if (d.single) { $('cList').innerHTML = `<textarea id="f_obj" style="min-height:140px">${esc(state.con[cur])}</textarea>`; return; }
   const xs = state.con[cur] || [];
   const up = '<path d="M12 19V5M5 12l7-7 7 7"/>', dn = '<path d="M12 5v14M5 12l7 7 7-7"/>', del = '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>';
   const sv = p => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  $('cList').innerHTML = xs.map((x, i) => `<div class="ci" style="animation-delay:${i * 30}ms"><div class="ci-h"><span class="n">${i + 1}</span><b>${esc(x[d.f[0][0]] || 'New item')}</b><button title="Move up" data-u="${i}">${sv(up)}</button><button title="Move down" data-w="${i}">${sv(dn)}</button><button class="x" title="Remove" data-x="${i}">${sv(del)}</button></div><div class="row">${d.f.map(f => field(f, x, i)).join('')}</div></div>`).join('') || '<p class="m">Nothing here yet. Press + Add item.</p>';
+  $('cList').innerHTML = xs.map((x, i) => `<div class="ci" style="animation-delay:${i * 30}ms"><div class="ci-h"><span class="n">${i + 1}</span><b>${esc(String(x[d.f[0][0]] || 'New item').slice(0, 80))}</b><button title="Move up" data-u="${i}">${sv(up)}</button><button title="Move down" data-w="${i}">${sv(dn)}</button>${d.fixed ? '' : `<button class="x" title="Remove" data-x="${i}">${sv(del)}</button>`}</div><div class="row">${d.f.map(f => field(f, x, i)).join('')}</div></div>`).join('') || '<p class="m">Nothing here yet. Press + Add item.</p>';
   const mv = (i, j) => { grab(); const a = state.con[cur]; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; drawSec(); };
   $('cList').querySelectorAll('[data-u]').forEach(b => b.onclick = () => mv(+b.dataset.u, +b.dataset.u - 1));
   $('cList').querySelectorAll('[data-w]').forEach(b => b.onclick = () => mv(+b.dataset.w, +b.dataset.w + 1));

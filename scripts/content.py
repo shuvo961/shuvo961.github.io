@@ -122,9 +122,89 @@ def render(s, c):
     for k, v in old.items():
         bg.setdefault(k, v)
     s = _sub(s, r'const bg = \{.*?\};\n', lambda _: f'const bg = {J(bg)};\n')
+
+    # availability badge in the hero
+    av = (c.get('availability') or [{}])[0]
+    s = _sub(s, r'<!--c:avail-->.*?<!--/c:avail-->', lambda _: '<!--c:avail-->' + (
+        f'<p class="avail"><i></i>{E(av.get("text"))}</p>' if av.get('show') and av.get('text') else '') + '<!--/c:avail-->')
+    # talks & posters
+    tk = c.get('talks', [])
+    ev = tk[0]['event'] if tk else ''
+    lis = ''.join(f'\n      <li>' + (f'<a href="{E(x["link"])}" target="_blank" rel="noopener">{E(x["title"])} ↗</a>' if x.get('link', '').startswith('http') else E(x['title'])) +
+                  f'<small>{E(" · ".join(v for v in [x.get("role"), x.get("event") if x.get("event") != ev else ""] if v))}</small></li>' for x in tk)
+    s = _sub(s, r'<div class="pres reveal" id="talks">.*?</ol>\n  </div>', lambda _: (
+        '<div class="pres reveal" id="talks">\n    <div class="prv-h" style="margin-bottom:12px"><h3 style="font-size:24px;font-weight:800">Talks &amp; presentations</h3>'
+        f'<span>{E(ev)}</span></div>\n    <ol>{lis}\n    </ol>\n  </div>') if tk else '<div class="pres reveal" id="talks" hidden><ol></ol>\n  </div>')
+    # recommendations
+    rs = [r for r in c.get('testimonials', []) if r.get('quote')]
+    s = _sub(s, r'<!--c:recs-->.*?<!--/c:recs-->', lambda _: '<!--c:recs-->' + ((
+        '<section class="band" id="recs"><div class="wrap">\n  <div class="sec-h reveal"><h2>Recommendations</h2><p>What advisors and colleagues say about working with me.</p></div>\n  <div class="recs">' +
+        ''.join(f'<figure class="rec reveal"><blockquote>{E(r["quote"])}</blockquote><figcaption><b>{E(r.get("name"))}</b><span>{E(r.get("role"))}</span>'
+                + (f'<a href="{E(r["link"])}" target="_blank" rel="noopener">Profile ↗</a>' if r.get('link', '').startswith('http') else '') + '</figcaption></figure>' for r in rs) +
+        '</div>\n</div></section>') if rs else '') + '<!--/c:recs-->')
     return s
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['extract']:
         extract()
+
+
+def resume(c, pubs, metrics):
+    """A printable one-page résumé at /resume/, built from the same data."""
+    sch, rev = metrics['scholar'], metrics['reviews']
+    av = (c.get('availability') or [{}])[0]
+    tl = lambda xs: ''.join(
+        f'<div class="it"><div class="r"><b>{E(x["title"])}</b><span>{E(x["when"])}</span></div><div class="o">{E(x["org"])}</div>'
+        + (f'<ul>{"".join(f"<li>{E(p)}</li>" for p in x.get("points", []) if p)}</ul>' if x.get('points') else '') + '</div>' for x in xs)
+    mine = [p for p in pubs if not p.get('hidden') and not p.get('other')]
+    pl = ''.join(f'<li>{E(p.get("au") or "Sabbir Alom Shuvo")} ({E(p.get("y"))}). <i>{E(p["t"])}</i>. {E(p.get("v"))}.'
+                 + (f' <a href="https://doi.org/{E(p["doi"])}">doi:{E(p["doi"])}</a>' if p.get('doi') else '') + '</li>' for p in mine)
+    pl = pl.replace('Sabbir Alom Shuvo', '<b>Sabbir Alom Shuvo</b>')
+    certs = ' · '.join(E(x['name']) for x in c['certifications'])
+    awards = ''.join(f'<li><b>{E(x["name"])}</b>, {E(x["note"])}</li>' for x in c['awards'])
+    lead = ''.join(f'<li><b>{E(x["title"])}</b>, {E(x.get("detail"))}</li>' for x in c['leadership'])
+    skills = ''.join(f'<div><b>{E(g["group"])}:</b> {E(", ".join(g["items"]))}</div>' for g in c['skills'])
+    talks = ''.join(f'<li>{E(x["title"])} <span>({E(x.get("event"))})</span></li>' for x in c.get('talks', []))
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'">
+<title>Résumé · Sabbir Alom Shuvo</title>
+<meta name="description" content="One-page résumé of Sabbir Alom Shuvo: Ph.D. candidate in Computational Analysis and Modeling at Louisiana Tech University. Machine learning, statistics, process modeling.">
+<link rel="canonical" href="https://sashuvo.com/resume/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@700;800&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E55VW374ZQ"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', 'G-E55VW374ZQ');</script>
+<style>
+:root{{--hot:#e0480f;--ink:#14201f;--mute:#56656a;--line:#dfe5e4}}
+*{{box-sizing:border-box}}body{{margin:0;background:#eef1f0;color:var(--ink);font:13.5px/1.5 Inter,system-ui,sans-serif}}
+.bar{{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;background:#0c1517;color:#fff;z-index:2}}
+.bar a{{color:#fff;text-decoration:none;font-weight:600}}.bar button{{font:700 14px Inter,sans-serif;background:#ff5a1f;color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}}
+.page{{max-width:860px;margin:24px auto;background:#fff;padding:44px 52px;box-shadow:0 10px 40px #0002;border-radius:6px}}
+h1{{font:800 30px/1.1 Manrope,Inter,sans-serif;margin:0}}h1 span{{color:var(--hot)}}
+.sub{{font-weight:600;margin:6px 0 4px}}.ct{{color:var(--mute);font-size:12.5px}}.ct a{{color:inherit}}
+.av{{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#1d8a5c;background:#e5f7ee;border-radius:999px;padding:3px 10px}}
+h2{{font:800 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);border-bottom:1.5px solid var(--line);padding-bottom:4px;margin:20px 0 8px}}
+.it{{margin:0 0 9px}}.r{{display:flex;justify-content:space-between;gap:10px}}.r span{{color:var(--mute);white-space:nowrap;font-size:12.5px}}.o{{color:var(--mute);font-size:12.5px}}
+ul{{margin:3px 0 0;padding-left:18px}}li{{margin:1px 0}}.sk div{{margin:2px 0}}.pubs li{{margin:3px 0}}.pubs a{{color:var(--mute)}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}li span{{color:var(--mute)}}
+@media(max-width:700px){{.page{{padding:26px 20px;margin:0;border-radius:0}}.two{{grid-template-columns:1fr}}.r{{flex-direction:column;gap:0}}}}
+@media print{{@page{{margin:12mm}}body{{background:#fff}}.bar{{display:none}}.page{{box-shadow:none;margin:0;padding:0;max-width:none}}a{{text-decoration:none}}h2{{break-after:avoid}}.it{{break-inside:avoid}}}}
+</style></head><body>
+<div class="bar"><a href="/">← sashuvo.com</a><button type="button" onclick="print()">Save as PDF / Print</button></div>
+<main class="page">
+<h1>Sabbir Alom <span>Shuvo</span></h1>
+<div class="sub">Ph.D. Candidate, Computational Analysis &amp; Modeling · Graduate Research Assistant, AM³ Lab, Institute for Micromanufacturing, Louisiana Tech University</div>
+<div class="ct">Ruston, Louisiana · <a href="mailto:shovon961@gmail.com">shovon961@gmail.com</a> · <a href="https://sashuvo.com">sashuvo.com</a> · <a href="https://www.linkedin.com/in/s-shuvo/">linkedin.com/in/s-shuvo</a> · <a href="https://scholar.google.com/citations?user=EXq6ingAAAAJ">Google Scholar</a> ({sch["citations"]} citations, h-index {sch["h"]})</div>
+{f'<div class="av">{E(av.get("text"))}</div>' if av.get('show') and av.get('text') else ''}
+<h2>Summary</h2><p style="margin:0">{E(c["objective"])}</p>
+<h2>Experience</h2>{tl(c["experience"])}
+<h2>Education</h2>{tl(c["education"])}
+<h2>Skills</h2><div class="sk">{skills}</div>
+<h2>Selected publications</h2><ol class="pubs">{pl}</ol>
+<div class="two"><div><h2>Certifications</h2><p style="margin:0">{certs}</p>
+<h2>Honors &amp; awards</h2><ul>{awards}</ul></div>
+<div><h2>Leadership &amp; service</h2><ul>{lead}<li><b>Peer reviewer</b>, {rev["total"]} verified reviews on ORCID</li></ul></div></div>
+{f'<h2>Talks &amp; presentations</h2><ul>{talks}</ul>' if talks else ''}
+</main></body></html>
+'''
