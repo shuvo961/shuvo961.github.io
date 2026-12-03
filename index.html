@@ -471,6 +471,13 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 .twdlg h2{font:800 clamp(24px,3vw,32px)/1.15 Manrope,sans-serif;margin:0 40px 8px 0}.twsub{color:var(--mute);margin:0 0 18px;line-height:1.6;max-width:70ch}
 .twdlg .twin{box-shadow:none}.twx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .pj .twbtn{margin-left:8px}
+.twcase{margin-top:18px;padding:20px 22px;border-radius:20px;background:color-mix(in srgb,var(--hot) 7%,var(--bg2));border:1px solid color-mix(in srgb,var(--hot) 22%,transparent)}
+.twcase h3{margin:0 0 10px;font:800 18px Manrope,sans-serif}.twcase ol{margin:0;padding-left:20px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:28px}.twcase li{font-size:14px;line-height:1.55;color:var(--mute)}.twcase li b{color:var(--ink)}
+.trng{display:grid;gap:9px;margin-top:16px}.trng .r{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13px}.trng .r>span:first-child{font-weight:600}
+.trng .bar{position:relative;height:10px;border-radius:99px;background:color-mix(in srgb,var(--steel) 16%,transparent)}.trng .bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--hot) 45%,transparent)}.trng .bar em{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;background:var(--hot);transform:translateX(-2px)}
+.trng .r b{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}.trng .hd{font-size:12.5px;color:var(--mute)}
+.twin .ctl label sub{font-size:.75em}
+
 .pubx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .pubx button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;min-height:38px}
 .pubx button:hover{border-color:var(--hot);color:var(--hot)}
@@ -1127,20 +1134,35 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 </script>
 <div class="twbox" id="twbox" role="dialog" aria-modal="true" aria-labelledby="twH"><div class="twdlg">
   <button type="button" class="twx" id="twX" aria-label="Close">×</button>
-  <h2 id="twH">Try the digital twin</h2><p class="twsub">Laser powder-bed fusion of Ti-6Al-4V. Move the sliders to see how laser power and scan speed shape the melt pool, or pick a target width and let the model suggest a scan speed.</p>
+  <h2 id="twH">Try the digital twin</h2><p class="twsub">Laser powder-bed fusion of Ti-6Al-4V. <b>Predict</b> goes forward: five process settings → melt-pool width and depth. <b>Find settings</b> goes in reverse: a target width and depth → the ranges of all five settings that can produce it.</p>
   <div class="twin">
     <div class="ctl">
-      <div class="modes" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict melt pool</button><button type="button" data-m="i" aria-pressed="false">Find settings</button></div>
-      <div id="tF"><label for="tP">Laser power <b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="50" max="400" step="5" value="155">
-      <label for="tV">Scan speed <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="200" max="2000" step="20" value="860"></div>
-      <div id="tI" hidden><label for="tW">Target melt-pool width <b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="50" max="300" step="2" value="120">
-      <label for="tP2">Keep laser power at <b><span id="tP2v"></span> W</b></label><input type="range" id="tP2" min="50" max="400" step="5" value="195"></div>
+      <div class="modes" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict melt pool (5 → 2)</button><button type="button" data-m="i" aria-pressed="false">Find settings (2 → 5)</button></div>
+      <div id="tF">
+      <label for="tP"><span>Laser power, P</span> <b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="50" max="400" step="5" value="155">
+      <label for="tV"><span>Scan speed, v</span> <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="200" max="2000" step="20" value="860">
+      <label for="tL"><span>Layer thickness, l<sub>t</sub></span> <b><span id="tLv"></span> µm</b></label><input type="range" id="tL" min="20" max="80" step="1" value="37">
+      <label for="tS"><span>Laser spot size, d</span> <b><span id="tSv"></span> µm</b></label><input type="range" id="tS" min="70" max="130" step="1" value="100">
+      <label for="tF2"><span>Powder porosity, ϕ</span> <b><span id="tF2v"></span> %</b></label><input type="range" id="tF2" min="35" max="60" step="0.5" value="47.5">
+      </div>
+      <div id="tI" hidden>
+      <label for="tW"><span>Target melt-pool width, W</span> <b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="50" max="300" step="2" value="150">
+      <label for="tD"><span>Target melt-pool depth, D</span> <b><span id="tDv"></span> µm</b></label><input type="range" id="tD" min="10" max="600" step="2" value="90">
+      <div class="trng" id="tRng"></div>
+      <button type="button" class="btn" id="tUse" style="margin-top:12px">Check this set in Predict mode →</button>
+      </div>
       <div id="tReg" class="regime ok"></div>
-      <p class="fine">A simplified illustration fitted to the Ti-6Al-4V data in my paper (810 samples, mean width ≈ 120 µm and depth ≈ 71 µm; e.g. 195 W at 400 mm/s gives a 206 µm wide, 363 µm deep pool). It uses linear energy P/v only. The published CVAE digital twin also uses layer thickness, spot size and powder porosity, and reconstructs melt-pool images. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p>
     </div>
     <div><div class="tv"><canvas id="tC" aria-label="Melt-pool cross-section"></canvas></div>
-      <div class="tstats"><div><b id="tw">–</b><span>Width (µm)</span></div><div><b id="td">–</b><span>Depth (µm)</span></div><div><b id="te">–</b><span>Energy (J/mm)</span></div></div></div>
+      <div class="tstats"><div><b id="tw">–</b><span>Width W (µm)</span></div><div><b id="td">–</b><span>Depth D (µm)</span></div><div><b id="tr">–</b><span>Depth / width</span></div></div>
+      <p class="fine">A lightweight, physics-inspired stand-in fitted to the 810-sample Ti-6Al-4V dataset in my paper (average pool ≈ 120 µm wide, 71 µm deep). Many different settings can give the same pool, so the reverse mode shows feasible ranges rather than one answer, as the published CVAE does. The real model also reconstructs melt-pool images. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p></div>
   </div>
+  <div class="twcase"><h3>How it helps an engineer</h3><ol>
+    <li><b>The goal.</b> A team qualifying a Ti-6Al-4V bracket needs melt pools about 150 µm wide and 90 µm deep, so neighbouring tracks overlap and each 40 µm layer fuses without keyhole pores.</li>
+    <li><b>Reverse.</b> They enter that width and depth. The twin returns feasible ranges for power, speed, layer thickness, spot size and powder porosity, plus one suggested set.</li>
+    <li><b>Forward check.</b> They test what-ifs, such as a more porous powder batch or a wider spot as the optics drift, and see whether the pool stays in a safe regime.</li>
+    <li><b>The payoff.</b> They print a few confirmation coupons near the suggested set instead of a large trial-and-error matrix, saving machine time, powder and lab analysis.</li>
+  </ol></div>
 </div></div>
 <div class="qrbox" id="qrbox" role="dialog" aria-modal="true" aria-label="Contact QR code"><div><img src="/images/site/contact-qr.svg" alt="QR code that saves my contact details" width="230" height="230"><p>Scan with your phone camera to save my contact.</p><button class="btn hot" type="button" id="qrX">Close</button></div></div>
 <script>
@@ -1162,18 +1184,30 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 (() => {
   const $ = id => document.getElementById(id), cv = $('tC'); if (!cv) return;
   const ctx = cv.getContext('2d'); let mode = 'f', anim = 0, shown = {w: 0, d: 0};
-  const model = (P, v) => { const E = P / v, w = 302 * Math.pow(E, 0.533), R = Math.min(3, 3.85 * Math.pow(E, 1.09)); return {E, w, d: w * R, R}; };
-  const regime = m => m.d < 40 ? ['lof', '⚠ Lack-of-fusion risk: too shallow to bond the layer'] : m.R > 1.4 ? ['kh', '⚠ Deep–narrow (keyhole) regime: pores likely'] : m.R > 0.75 ? ['ok', '✓ Balanced regime (depth ≈ width)'] : ['ok', '✓ Shallow–wide conduction regime'];
+  const PR = [['tP', 'Power', 'W', 50, 400], ['tV', 'Speed', 'mm/s', 200, 2000], ['tL', 'Layer', 'µm', 20, 80], ['tS', 'Spot', 'µm', 70, 130], ['tF2', 'Porosity', '%', 35, 60]];
+  // physics-inspired surrogate fitted to the paper's Ti-6Al-4V data (means: 153 W, 865 mm/s, 37 µm, 100 µm, 47.7 %)
+  const model = (P, v, lt, d, phi) => { const E = P / v * Math.pow((1 - phi / 100) / .523, .6) * Math.pow(lt / 36.6, .15) * Math.pow(100 / d, .4);
+    const w = 302 * Math.pow(E, .533) * Math.pow(d / 100, .6), R = Math.min(3, 3.85 * Math.pow(E, 1.09) * Math.pow(100 / d, .6)); return {w, d: w * R, R, lt}; };
+  const regime = m => m.d < m.lt ? ['lof', '⚠ Lack of fusion: the pool does not reach through the layer'] : m.R > 1.4 ? ['kh', '⚠ Deep–narrow (keyhole) regime: pores likely'] : m.R > .75 ? ['ok', '✓ Balanced regime (depth ≈ width)'] : ['ok', '✓ Shallow–wide conduction regime'];
+  let S = null; const samples = () => S || (S = Array.from({length: 40000}, () => { const x = PR.map(p => p[3] + Math.random() * (p[4] - p[3])); return {x, m: model(...x)}; }));
+  let best = null;
+  function reverse(W, D) {
+    let tol = .06, hits = []; for (; tol <= .2 && hits.length < 25; tol += .04) hits = samples().filter(s => Math.abs(s.m.w - W) / W < tol && Math.abs(s.m.d - D) / D < tol);
+    if (!hits.length) { best = null; $('tRng').innerHTML = '<p class="hd">No combination in the usual Ti-6Al-4V window gives this pool. Try a depth closer to the width.</p>'; return; }
+    const MU = [153, 865, 37, 100, 47.7], sc = h => Math.hypot(h.m.w / W - 1, h.m.d / D - 1) + .2 * Math.hypot(...h.x.map((x, i) => (x - MU[i]) / (PR[i][4] - PR[i][3])));
+    best = hits.reduce((a, b) => sc(a) < sc(b) ? a : b);
+    const q = (arr, f) => arr[Math.min(arr.length - 1, Math.floor(f * arr.length))];
+    $('tRng').innerHTML = `<p class="hd">${hits.length} feasible combinations within ±${Math.round(tol * 100 - 4)}%. Bars show the 10–90% range, the mark is a suggested set close to typical settings.</p>` + PR.map(([, n, u, lo, hi], i) => {
+      const v = hits.map(h => h.x[i]).sort((a, b) => a - b), a = q(v, .1), b = q(v, .9), pc = x => (x - lo) / (hi - lo) * 100, f = x => (hi > 500 ? Math.round(x / 10) * 10 : hi > 100 ? Math.round(x) : x.toFixed(hi > 60 ? 0 : 1));
+      return `<div class="r"><span>${n}</span><div class="bar"><i style="left:${pc(a)}%;width:${Math.max(2, pc(b) - pc(a))}%"></i><em style="left:${pc(best.x[i])}%"></em></div><b>${f(a)}–${f(b)} ${u} · <span style="color:var(--hot)">${f(best.x[i])}</span></b></div>`; }).join('');
+  }
   function target() {
-    let P, v, note = '';
-    if (mode === 'f') { P = +$('tP').value; v = +$('tV').value; }
-    else { P = +$('tP2').value; const E = Math.pow(+$('tW').value / 302, 1 / 0.533); v = P / E;
-      if (v < 200 || v > 2000) note = ' · outside the usual speed range'; v = Math.min(2000, Math.max(200, v)); }
-    $('tPv').textContent = $('tP').value; $('tVv').textContent = $('tV').value; $('tWv').textContent = $('tW').value; $('tP2v').textContent = $('tP2').value;
-    const m = model(P, v), r = regime(m);
-    $('tReg').className = 'regime ' + r[0]; $('tReg').textContent = mode === 'i' ? `Suggested scan speed: ${Math.round(v)} mm/s${note}` : r[1];
-    if (mode === 'i' && !note) $('tReg').textContent += ' · ' + r[1].replace(/^. /, '');
-    $('tw').textContent = Math.round(m.w); $('td').textContent = Math.round(m.d); $('te').textContent = m.E.toFixed(2);
+    PR.forEach(([id]) => $(id + 'v').textContent = $(id).value); $('tWv').textContent = $('tW').value; $('tDv').textContent = $('tD').value;
+    let m;
+    if (mode === 'f') m = model(...PR.map(([id]) => +$(id).value));
+    else { const W = +$('tW').value, D = +$('tD').value; m = {w: W, d: D, R: D / W, lt: best ? best.x[2] : 37}; }
+    const r = regime(m); $('tReg').className = 'regime ' + r[0]; $('tReg').textContent = r[1];
+    $('tw').textContent = Math.round(m.w); $('td').textContent = Math.round(m.d); $('tr').textContent = m.R.toFixed(2);
     return m;
   }
   function draw() {
@@ -1194,7 +1228,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     ctx.strokeStyle = '#ff5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, top - 26); ctx.stroke();
     ctx.globalAlpha = .25; ctx.lineWidth = 12; ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = '#cfe0e2'; ctx.font = '600 12px Inter, sans-serif';
-    ctx.fillText('laser', cx + 8, 16); ctx.fillText('powder layer', 10, top - 32); ctx.fillText('solid metal', 10, H - 12);
+    ctx.fillText(mode === 'f' ? 'laser' : 'target pool', cx + 8, 16); ctx.fillText('powder layer', 10, top - 32); ctx.fillText('solid metal', 10, H - 12);
     const sbu = k < .35 ? 500 : k < .7 ? 200 : 100, sb = sbu * k; ctx.fillRect(W - sb - 16, H - 22, sb, 3); ctx.fillText(sbu + ' µm', W - sb - 16, H - 28);
     ctx.setLineDash([4, 4]); ctx.strokeStyle = '#cfe0e2aa'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(cx - rw, top + rd + 14); ctx.lineTo(cx + rw, top + rd + 14); ctx.stroke(); ctx.setLineDash([]);
@@ -1202,9 +1236,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     if (Math.abs(m.w - shown.w) > .3 || Math.abs(m.d - shown.d) > .3) anim = requestAnimationFrame(draw); else anim = 0;
   }
   const go = () => { if (!anim) anim = requestAnimationFrame(draw); };
-  ['tP', 'tV', 'tW', 'tP2'].forEach(id => $(id).addEventListener('input', go));
-  document.querySelectorAll('.twin .modes button').forEach(b => b.onclick = () => { mode = b.dataset.m;
-    document.querySelectorAll('.twin .modes button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('tF').hidden = mode !== 'f'; $('tI').hidden = mode !== 'i'; go(); });
+  let rt = 0; const inv = () => { clearTimeout(rt); rt = setTimeout(() => { reverse(+$('tW').value, +$('tD').value); go(); }, 60); };
+  PR.forEach(([id]) => $(id).addEventListener('input', go)); ['tW', 'tD'].forEach(id => $(id).addEventListener('input', () => { go(); inv(); }));
+  const setMode = m => { mode = m; document.querySelectorAll('.twin .modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('tF').hidden = m !== 'f'; $('tI').hidden = m !== 'i'; if (m === 'i') inv(); go(); };
+  document.querySelectorAll('.twin .modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  $('tUse').onclick = () => { if (!best) return; PR.forEach(([id], i) => $(id).value = best.x[i]); setMode('f'); };
   addEventListener('resize', go);
   const box = $('twbox'), close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
   document.querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { box.classList.add('open'); document.body.style.overflow = 'hidden'; shown = {w: 0, d: 0}; cv.width = 0; requestAnimationFrame(() => { anim = 0; go(); }); $('twX').focus(); });
