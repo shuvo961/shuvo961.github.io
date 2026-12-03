@@ -454,7 +454,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 .twdlg{--tb:#0c1517;--tp:#122024;--tl:#203338;--tt:#e9f1f2;--tm:#8fa4a8;position:relative;width:min(1100px,100%);max-height:calc(100vh - 32px);overflow:auto;background:radial-gradient(900px 400px at 85% -10%,#ff5a1f22,transparent 60%),var(--tb);color:var(--tt);border:1px solid var(--tl);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 40px 120px #000c;font-family:Inter,sans-serif}
 .twhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin:0 46px 20px 0}
 .twhd .eb{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
-.twwhy{margin:10px 0 0;max-width:62ch;font:400 14.5px/1.6 Inter,sans-serif;color:var(--tm)}
+.twwhy2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 2px 0}.twwhy2 h3{margin:0;font:800 18px Manrope,sans-serif;color:var(--tt)}.twwhy2 p{margin:0;font:500 13.5px Inter,sans-serif;color:var(--hot2)}
 .twdlg h2{font:800 clamp(24px,3vw,32px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;margin:0;color:var(--tt)}
 .twx{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--tl);background:var(--tp);color:var(--tt);font-size:22px;line-height:1;cursor:pointer;transition:background .2s}.twx:hover{background:var(--tl)}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--tp);border:1px solid var(--tl)}
@@ -484,7 +484,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 .trng .bar{position:relative;height:6px;border-radius:99px;background:var(--tl)}.trng .bar i{position:absolute;top:0;height:6px;border-radius:99px;background:linear-gradient(90deg,#ff5a1f88,#ffb34788)}.trng .bar em{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--hot);transform:translateX(-7px)}
 .trng .r b{text-align:right;font:700 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.trng .r b small{display:block;font:500 11px Inter,sans-serif;color:var(--tm)}
 .twbtn2{margin-top:16px;font:600 13px Inter,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--tl);background:var(--tb);color:var(--tt);cursor:pointer}.twbtn2:hover{border-color:var(--hot);color:var(--hot2)}
-.twflow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+.twflow{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
 .twflow li{counter-increment:f;position:relative;padding:14px 16px 14px 48px;border-radius:16px;background:var(--tp);border:1px solid var(--tl);font:400 13px/1.45 Inter,sans-serif;color:var(--tm)}
 .twflow li::before{content:counter(f);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#ff5a1f26;color:var(--hot2);font:700 12px Inter,sans-serif}
 .twflow li b{display:block;color:var(--tt);font-weight:600;margin-bottom:2px}
@@ -1140,7 +1140,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 </script>
 <div class="twbox" id="twbox" role="dialog" aria-modal="true" aria-labelledby="twH"><div class="twdlg">
   <button type="button" class="twx" id="twX" aria-label="Close">×</button>
-  <header class="twhd"><div><span class="eb">Interactive demo · Laser powder-bed fusion</span><h2 id="twH">Bidirectional Melt-Pool Digital Twin</h2><p class="twwhy">Dialing in laser settings for a sound melt pool usually takes dozens of test prints. This Digital Twin predicts the melt pool from the settings, and works backward from a target pool to the settings that produce it, so engineers start with a few well-chosen prints instead of trial and error.</p></div>
+  <header class="twhd"><div><span class="eb">Interactive demo · Laser powder-bed fusion</span><h2 id="twH">Bidirectional Melt-Pool Digital Twin</h2></div>
     <div class="modes seg" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict<em>5 → 2</em></button><button type="button" data-m="i" aria-pressed="false">Reverse design<em>2 → 5</em></button></div></header>
   <div class="twin">
     <div class="ctl">
@@ -1162,11 +1162,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
       <div class="tstats"><div><b id="tw">–</b><span>Width W · µm</span></div><div><b id="td">–</b><span>Depth D · µm</span></div><div><b id="tr">–</b><span>Depth / width</span></div></div>
       <div id="tReg" class="regime ok"></div></div>
   </div>
-  <ol class="twflow" aria-label="How engineers use it">
-    <li><b>Set a target</b>Width and depth that fuse each layer without pores.</li>
-    <li><b>Reverse design</b>Feasible ranges for all five settings, plus a suggested set.</li>
-    <li><b>What-if check</b>Test powder or optics drift in Predict.</li>
-    <li><b>Print less</b>A few confirmation coupons instead of a trial matrix.</li>
+  <div class="twwhy2"><h3>Why engineers need it</h3><p>Fewer test prints, faster process setup.</p></div>
+  <ol class="twflow" aria-label="Why engineers need it">
+    <li><b>Set a target</b>Melt-pool width and depth</li>
+    <li><b>Reverse design</b>All five settings in seconds</li>
+    <li><b>What-if check</b>Test drift before printing</li>
+    <li><b>Print less</b>Fewer test coupons</li>
   </ol>
   <p class="twfine">Simplified surrogate of my published CVAE Digital Twin, fitted to Ti-6Al-4V data; the framework can be retrained for any alloy. <a href="#paper-lpbf-digital-twin">Read the paper →</a></p>
 </div></div>
