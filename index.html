@@ -1140,10 +1140,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
       <div class="modes" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict melt pool (5 → 2)</button><button type="button" data-m="i" aria-pressed="false">Find settings (2 → 5)</button></div>
       <div id="tF">
       <label for="tP"><span>Laser power, P</span> <b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="50" max="400" step="5" value="155">
-      <label for="tV"><span>Scan speed, v</span> <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="200" max="2000" step="20" value="860">
-      <label for="tL"><span>Layer thickness, l<sub>t</sub></span> <b><span id="tLv"></span> µm</b></label><input type="range" id="tL" min="20" max="80" step="1" value="37">
-      <label for="tS"><span>Laser spot size, d</span> <b><span id="tSv"></span> µm</b></label><input type="range" id="tS" min="70" max="130" step="1" value="100">
-      <label for="tF2"><span>Powder porosity, ϕ</span> <b><span id="tF2v"></span> %</b></label><input type="range" id="tF2" min="35" max="60" step="0.5" value="47.5">
+      <label for="tV"><span>Scan speed, v</span> <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="300" max="1800" step="20" value="860">
+      <label for="tL"><span>Layer thickness, l<sub>t</sub></span> <b><span id="tLv"></span> µm</b></label><input type="range" id="tL" min="15" max="80" step="1" value="37">
+      <label for="tS"><span>Laser spot size, d</span> <b><span id="tSv"></span> µm</b></label><input type="range" id="tS" min="88" max="112" step="1" value="100">
+      <label for="tF2"><span>Powder porosity, ϕ</span> <b><span id="tF2v"></span> %</b></label><input type="range" id="tF2" min="38" max="58" step="0.5" value="47.5">
       </div>
       <div id="tI" hidden>
       <label for="tW"><span>Target melt-pool width, W</span> <b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="50" max="300" step="2" value="150">
@@ -1155,10 +1155,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     </div>
     <div><div class="tv"><canvas id="tC" aria-label="Melt-pool cross-section"></canvas></div>
       <div class="tstats"><div><b id="tw">–</b><span>Width W (µm)</span></div><div><b id="td">–</b><span>Depth D (µm)</span></div><div><b id="tr">–</b><span>Depth / width</span></div></div>
-      <p class="fine">A lightweight, physics-inspired stand-in fitted to the 810-sample Ti-6Al-4V dataset in my paper (average pool ≈ 120 µm wide, 71 µm deep). Many different settings can give the same pool, so the reverse mode shows feasible ranges rather than one answer, as the published CVAE does. The real model also reconstructs melt-pool images. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p></div>
+      <p class="fine">A lightweight, physics-inspired stand-in fitted to the 810-sample Ti-6Al-4V dataset in my paper (average pool ≈ 120 µm wide, 71 µm deep). Many settings give the same pool, so the reverse mode shows feasible ranges, as the published model does. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p></div>
   </div>
   <div class="twcase"><h3>How it helps an engineer</h3><ol>
-    <li><b>The goal.</b> A team qualifying a Ti-6Al-4V bracket needs melt pools about 150 µm wide and 90 µm deep, so neighbouring tracks overlap and each 40 µm layer fuses without keyhole pores.</li>
+    <li><b>The goal.</b> A team qualifying a Ti-6Al-4V bracket needs melt pools about 150 µm wide and 90 µm deep, so neighbouring tracks overlap and each 30 µm layer fuses without keyhole pores.</li>
     <li><b>Reverse.</b> They enter that width and depth. The twin returns feasible ranges for power, speed, layer thickness, spot size and powder porosity, plus one suggested set.</li>
     <li><b>Forward check.</b> They test what-ifs, such as a more porous powder batch or a wider spot as the optics drift, and see whether the pool stays in a safe regime.</li>
     <li><b>The payoff.</b> They print a few confirmation coupons near the suggested set instead of a large trial-and-error matrix, saving machine time, powder and lab analysis.</li>
@@ -1184,10 +1184,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 (() => {
   const $ = id => document.getElementById(id), cv = $('tC'); if (!cv) return;
   const ctx = cv.getContext('2d'); let mode = 'f', anim = 0, shown = {w: 0, d: 0};
-  const PR = [['tP', 'Power', 'W', 50, 400], ['tV', 'Speed', 'mm/s', 200, 2000], ['tL', 'Layer', 'µm', 20, 80], ['tS', 'Spot', 'µm', 70, 130], ['tF2', 'Porosity', '%', 35, 60]];
+  const PR = [['tP', 'Power', 'W', 50, 400], ['tV', 'Speed', 'mm/s', 300, 1800], ['tL', 'Layer', 'µm', 15, 80], ['tS', 'Spot', 'µm', 88, 112], ['tF2', 'Porosity', '%', 38, 58]];
   // physics-inspired surrogate fitted to the paper's Ti-6Al-4V data (means: 153 W, 865 mm/s, 37 µm, 100 µm, 47.7 %)
   const model = (P, v, lt, d, phi) => { const E = P / v * Math.pow((1 - phi / 100) / .523, .6) * Math.pow(lt / 36.6, .15) * Math.pow(100 / d, .4);
-    const w = 302 * Math.pow(E, .533) * Math.pow(d / 100, .6), R = Math.min(3, 3.85 * Math.pow(E, 1.09) * Math.pow(100 / d, .6)); return {w, d: w * R, R, lt}; };
+    const w = 302 * Math.pow(E, .533) * Math.pow(d / 100, .6), R = Math.min(3, 3.85 * Math.pow(E, 1.09) * Math.pow(100 / d, 1.2) * Math.pow(lt / 36.6, .2)); return {w, d: w * R, R, lt}; };
   const regime = m => m.d < m.lt ? ['lof', '⚠ Lack of fusion: the pool does not reach through the layer'] : m.R > 1.4 ? ['kh', '⚠ Deep–narrow (keyhole) regime: pores likely'] : m.R > .75 ? ['ok', '✓ Balanced regime (depth ≈ width)'] : ['ok', '✓ Shallow–wide conduction regime'];
   let S = null; const samples = () => S || (S = Array.from({length: 40000}, () => { const x = PR.map(p => p[3] + Math.random() * (p[4] - p[3])); return {x, m: model(...x)}; }));
   let best = null;
