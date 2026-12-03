@@ -61,6 +61,9 @@ def main():
     s = sub_block(s, 'reviews',
                   f'<div class="prv-h"><h3>Peer review · {tot} verified reviews</h3><span>Source: ORCID · updated {nice(rev["updated"])}</span></div>\n'
                   f'    <ul>\n{lis}\n    </ul>')
+    note = rev.get('note', '')
+    s = sub_re(s, r'<div class="note" style="margin-top:12px">.*?</div>|<!--rnote-->',
+               lambda _: f'<div class="note" style="margin-top:12px">{html.escape(note)}</div>' if note else '<!--rnote-->')
     s = sub_re(s, r'"p": "\d+ verified reviews on ORCID \([^)]*\)\.',
                lambda _: f'"p": "{tot} verified reviews on ORCID ({yr}).')
     (ROOT / 'index.html').write_text(s, encoding='utf-8')
