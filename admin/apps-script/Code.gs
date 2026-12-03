@@ -4,8 +4,19 @@
 // Your GitHub key goes in Project Settings -> Script properties as GH_TOKEN.
 const REPO = 'shuvo961/shuvo961.github.io';
 
+// The admin page is loaded fresh from GitHub (admin/index.html) each time you
+// open it, so design updates appear without pasting anything here. If GitHub
+// can't be reached, the copy saved in Index.html is used instead.
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
+  let page = null;
+  try {
+    const r = gh('GET', '/contents/admin/index.html?ref=main');
+    if (r.status === 200) {
+      const b = Utilities.base64Decode(JSON.parse(r.text).content.replace(/\n/g, ''));
+      page = HtmlService.createHtmlOutput(Utilities.newBlob(b).getDataAsString('UTF-8'));
+    }
+  } catch (e) { console.warn('Using saved Index.html: ' + e); }
+  return (page || HtmlService.createHtmlOutputFromFile('Index'))
     .setTitle('sashuvo.com admin')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
