@@ -454,6 +454,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 .twdlg{--tb:#0c1517;--tp:#122024;--tl:#203338;--tt:#e9f1f2;--tm:#8fa4a8;position:relative;width:min(1100px,100%);max-height:calc(100vh - 32px);overflow:auto;background:radial-gradient(900px 400px at 85% -10%,#ff5a1f22,transparent 60%),var(--tb);color:var(--tt);border:1px solid var(--tl);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 40px 120px #000c;font-family:Inter,sans-serif}
 .twhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin:0 46px 20px 0}
 .twhd .eb{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
+.twwhy{margin:10px 0 0;max-width:62ch;font:400 14.5px/1.6 Inter,sans-serif;color:var(--tm)}
 .twdlg h2{font:800 clamp(24px,3vw,32px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;margin:0;color:var(--tt)}
 .twx{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--tl);background:var(--tp);color:var(--tt);font-size:22px;line-height:1;cursor:pointer;transition:background .2s}.twx:hover{background:var(--tl)}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--tp);border:1px solid var(--tl)}
@@ -1139,7 +1140,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 </script>
 <div class="twbox" id="twbox" role="dialog" aria-modal="true" aria-labelledby="twH"><div class="twdlg">
   <button type="button" class="twx" id="twX" aria-label="Close">×</button>
-  <header class="twhd"><div><span class="eb">Interactive demo · Laser powder-bed fusion</span><h2 id="twH">Melt-pool digital twin</h2></div>
+  <header class="twhd"><div><span class="eb">Interactive demo · Laser powder-bed fusion</span><h2 id="twH">Melt-pool digital twin</h2><p class="twwhy">Dialing in laser settings for a sound melt pool usually takes dozens of test prints. This twin predicts the melt pool from the settings, and works backward from a target pool to the settings that produce it, so engineers start with a few well-chosen prints instead of trial and error.</p></div>
     <div class="modes seg" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict<em>5 → 2</em></button><button type="button" data-m="i" aria-pressed="false">Inverse design<em>2 → 5</em></button></div></header>
   <div class="twin">
     <div class="ctl">
