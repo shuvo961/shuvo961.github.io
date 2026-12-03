@@ -231,6 +231,8 @@ def main():
             name, pub = (o.get('name'), o.get('publisher')) if o.get('name') else journal_name(r['issn'])
             journals.append({'name': name or f'ISSN {r["issn"]}', 'publisher': pub or r['org'] or '',
                              'issn': r['issn'], 'count': r['count'], 'year': r['year'] or o.get('year')})
+        orcid_issn = {j['issn'] for j in journals}
+        journals += [j for j in metrics['reviews'].get('journals', []) if j.get('manual') and j.get('issn') not in orcid_issn]
         if journals:
             metrics['reviews'].update({'total': sum(j['count'] for j in journals), 'journals': journals,
                                        'updated': TODAY})

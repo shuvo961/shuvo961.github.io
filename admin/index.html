@@ -36,7 +36,7 @@ p.m,.m{color:var(--mute)}
 .eyebrow{font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hot2);margin:0 0 10px}
 .hello{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:6px 0 22px;animation:rise .5s both}
 .hello .m{margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 26px}
 .kpi{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(12px);animation:rise .5s both;transition:transform .2s,border-color .2s}
 .kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}
 .kpi:hover{transform:translateY(-3px);border-color:rgba(255,90,31,.4)}
@@ -128,6 +128,7 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
 .k1 .ki{background:linear-gradient(135deg,#ff5a1f,#ff8a3d);box-shadow:0 8px 20px rgba(255,90,31,.35)}
 .k2 .ki{background:linear-gradient(135deg,#7c5cff,#a58bff);box-shadow:0 8px 20px rgba(124,92,255,.35)}
 .k3 .ki{background:linear-gradient(135deg,#1fb5a5,#4be0c4);box-shadow:0 8px 20px rgba(31,181,165,.35)}
+.k5 .ki{background:linear-gradient(135deg,#ff4f8b,#ff8fb3);box-shadow:0 8px 20px rgba(255,79,139,.3)}.k5::before{background:linear-gradient(90deg,#ff4f8b,#ff8fb3)}
 .k4 .ki{background:linear-gradient(135deg,#f5b400,#ffd56b);box-shadow:0 8px 20px rgba(245,180,0,.3)}
 .k2::before{background:linear-gradient(90deg,#7c5cff,#a58bff)}.k3::before{background:linear-gradient(90deg,#1fb5a5,#4be0c4)}.k4::before{background:linear-gradient(90deg,#f5b400,#ffd56b)}
 .kpi b{margin-top:4px}
@@ -224,6 +225,7 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
     <div class="kpi k2"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span>Papers</span><b id="kP">–</b><small id="kPs">listed on the site</small></div>
     <div class="kpi k3"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Citations</span><b id="kC">–</b><small id="kCs">Google Scholar</small></div>
     <div class="kpi k4"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><span>Last update</span><b id="kU">–</b><small id="kUs">nightly job</small></div>
+    <div class="kpi k5"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></div><span>Peer reviews</span><b id="kR">–</b><small id="kRs">verified on ORCID</small></div>
   </div>
   <div class="duo">
     <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Citations per year<small class="m" style="margin-left:auto;font:500 12px Inter,sans-serif" id="chU"></small></h3><div class="chart" id="chart"></div></div>
@@ -294,6 +296,14 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
       <label for="sY">Citations per year (year: count, one per line)</label><textarea id="sY" style="min-height:140px"></textarea>
       <p class="m" id="sUpd"></p>
       <div class="btns"><button class="btn hot" id="sSave">Save numbers</button></div>
+    </div>
+    <div class="box">
+      <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></span>Peer reviews</h3>
+      <p class="m">Reviews listed on your ORCID are counted by themselves each night. Add journals that aren't on ORCID here, or fix a name. Items you add are marked <b>manual</b> and are never overwritten. The site shows the total and the list in the Peer review box.</p>
+      <div id="rList" class="clist2"></div>
+      <label for="rNote">Extra note (optional, shown under the list)</label><input id="rNote" placeholder="e.g. Also a technical paper reviewer for ASME IMECE.">
+      <p class="m" id="rUpd"></p>
+      <div class="btns"><button class="btn" id="rAdd">+ Add journal</button><button class="btn hot" id="rSave">Save reviews</button></div>
     </div>
   </div>
 
@@ -485,6 +495,7 @@ $('pDel').onclick = async () => {
 /* ---------- stats ---------- */
 async function loadStats() {
   [state.met, state.metSha] = await readJSON('data/metrics.json');
+  drawRevs();
   const s = state.met.scholar; $('kC').textContent = s.citations; const mx = Math.max(1, ...s.per_year.map(x => x[1])); $('chart').innerHTML = s.per_year.map(([y, c], i) => `<div><b>${c}</b><i style="height:${Math.max(4, c / mx * 120)}px;animation-delay:${i * .08}s"></i><small>${y}</small></div>`).join(''); $('chU').textContent = 'updated ' + s.updated; $('kCs').textContent = 'h-index ' + s.h + ' · Google Scholar'; $('sC').value = s.citations; $('sH').value = s.h; $('sI').value = s.i10;
   $('sY').value = s.per_year.map(([y, c]) => `${y}: ${c}`).join('\n'); $('sUpd').textContent = 'Last updated: ' + s.updated;
 }
@@ -575,6 +586,32 @@ $('cSave').onclick = async () => {
     toast(SEC[cur].name + ' saved.' + live); drawSecs();
   } catch (e) { toast(e.message, 1); }
   $('cSave').disabled = false;
+};
+
+/* ---------- peer reviews ---------- */
+function drawRevs() {
+  const r = state.met.reviews || {journals: []}; state.revs = r.journals.map(j => ({...j}));
+  $('kR').textContent = r.total ?? 0; $('kRs').textContent = r.journals.length + ' journals · ORCID';
+  $('rNote').value = r.note || ''; $('rUpd').textContent = 'Last updated: ' + (r.updated || 'never');
+  showRevs();
+}
+function showRevs() {
+  $('rList').innerHTML = state.revs.map((j, i) => `<div class="ci"><div class="ci-h"><span class="n">${j.count || 0}</span><b>${esc(j.name || 'New journal')}</b>${j.manual ? '<span class="tag">manual</span>' : '<span class="tag" style="color:var(--ok);border-color:rgba(60,207,145,.35);background:rgba(60,207,145,.1)">ORCID</span>'}<button class="x" title="Remove" data-x="${i}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div><div class="row"><div><label>Journal</label><input data-i="${i}" data-k="name" value="${esc(j.name)}"></div><div><label>Publisher</label><input data-i="${i}" data-k="publisher" value="${esc(j.publisher)}"></div><div><label>Number of reviews</label><input type="number" min="0" data-i="${i}" data-k="count" value="${esc(j.count)}"></div><div><label>Latest year</label><input type="number" min="2000" max="2100" data-i="${i}" data-k="year" value="${esc(j.year)}"></div></div></div>`).join('') || '<p class="m">No reviews yet.</p>';
+  $('rList').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { grabRevs(); if (!confirm('Remove this journal?')) return; state.revs.splice(+b.dataset.x, 1); showRevs(); });
+}
+function grabRevs() {
+  $('rList').querySelectorAll('[data-i]').forEach(el => { const j = state.revs[+el.dataset.i], k = el.dataset.k; const v = el.value.trim(); const nv = (k === 'count' || k === 'year') ? (+v || 0) : v; if (j[k] !== nv) { j[k] = nv; if (!j.issn) j.manual = true; } });
+}
+$('rAdd').onclick = () => { grabRevs(); state.revs.push({name: '', publisher: '', count: 1, year: new Date().getFullYear(), manual: true}); showRevs(); };
+$('rSave').onclick = async () => {
+  grabRevs(); const js = state.revs.filter(j => j.name && j.count > 0);
+  $('rSave').disabled = true;
+  try {
+    await loadStats();
+    state.met.reviews = {...state.met.reviews, journals: js, total: js.reduce((a, j) => a + j.count, 0), note: $('rNote').value.trim(), updated: new Date().toISOString().slice(0, 10)};
+    await writeJSON('data/metrics.json', state.met, 'Update peer reviews', state.metSha); toast('Saved.' + live); loadStats();
+  } catch (e) { toast(e.message, 1); }
+  $('rSave').disabled = false;
 };
 
 clearNews(); start();
