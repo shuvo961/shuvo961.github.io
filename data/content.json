@@ -382,5 +382,32 @@
    "label": "Six Sigma",
    "note": "Preventive-maintenance analytics project"
   }
- ]
+ ],
+ "availability": [
+  {
+   "show": true,
+   "text": "Available from May 2027 · open to relocation or remote"
+  }
+ ],
+ "talks": [
+  {
+   "title": "Machine Learning Assisted Process Parameter Analysis of Wire-Arc Additively Manufactured 316 Stainless Steel Using Small Dataset",
+   "role": "First author · accepted paper",
+   "event": "ASME IMECE 2026 · Vancouver, Canada",
+   "link": ""
+  },
+  {
+   "title": "Atomistic Investigation of Acoustic Softening and Dislocation Behavior in the Fe–Ni–Cr Ternary System for Solid-State Manufacturing in Space",
+   "role": "Co-author · accepted paper",
+   "event": "ASME IMECE 2026 · Vancouver, Canada",
+   "link": ""
+  },
+  {
+   "title": "Additive Friction Stir Deposition of Lunar Regolith Integrated Aluminum Alloy for Space Manufacturing and Repair",
+   "role": "Co-author · accepted paper",
+   "event": "ASME IMECE 2026 · Vancouver, Canada",
+   "link": ""
+  }
+ ],
+ "testimonials": []
 }

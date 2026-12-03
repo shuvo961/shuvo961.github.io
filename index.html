@@ -445,6 +445,45 @@ a.card{display:block;color:inherit;text-decoration:none;transition:transform .25
 .wk-tags{display:flex;flex-wrap:wrap;gap:8px}.wk-tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 @media(max-width:860px){.wk{grid-template-columns:1fr}.wk-facts{grid-template-columns:1fr}}
 nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-items:center}nav a.brand b{margin-right:0}nav a.brand:hover .logo{transform:rotate(-6deg) scale(1.06)}.logo{transition:transform .25s}
+
+/* ---------- new features ---------- */
+.avail{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;padding:6px 14px 6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb,#3ccf91 14%,transparent);border:1px solid color-mix(in srgb,#3ccf91 40%,transparent)}
+.avail i{width:9px;height:9px;border-radius:50%;background:#3ccf91;box-shadow:0 0 0 0 #3ccf9188;animation:avp 2s infinite}
+@keyframes avp{70%{box-shadow:0 0 0 9px #3ccf9100}100%{box-shadow:0 0 0 0 #3ccf9100}}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 70px color-mix(in srgb,#000 18%,transparent)}
+.twin .ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin:18px 0 8px}.twin .ctl label b{color:var(--hot);font-variant-numeric:tabular-nums}
+.twin input[type=range]{width:100%;accent-color:var(--hot);height:28px}
+.twin .modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.twin .modes button{font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.twin .modes button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tv{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1b2b30,#0b1416);min-height:300px}
+.tv canvas{display:block;width:100%;height:300px}
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tstats div{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--steel) 9%,transparent);text-align:center}
+.tstats b{display:block;font:800 22px Manrope,sans-serif;font-variant-numeric:tabular-nums}.tstats span{font-size:12px;color:var(--mute)}
+.regime{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.regime.ok{background:#3ccf9122;color:#2fae79}.regime.lof{background:#ffb34726;color:#d98a00}.regime.kh{background:#ff5a5f22;color:#ff5a5f}
+.twin .fine{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.5}
+@media(max-width:820px){.twin{grid-template-columns:1fr;padding:20px}}
+.pubx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.pubx button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;min-height:38px}
+.pubx button:hover{border-color:var(--hot);color:var(--hot)}
+.pga{float:right;width:132px;height:88px;object-fit:cover;border-radius:12px;margin:0 0 8px 16px;border:1px solid var(--line)}
+@media(max-width:600px){.pga{float:none;display:block;width:100%;height:150px;margin:0 0 10px}}
+.ga{margin:22px 0 0}.ga img{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff}.ga figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.netw{margin-top:40px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+.netw canvas{display:block;width:100%;height:420px;touch-action:none;cursor:grab;color:var(--ink)}
+.netw .lg2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}.netw .lg2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+.rec{margin:0;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--bg2);position:relative}
+.rec::before{content:"\201C";position:absolute;top:-6px;left:18px;font:800 70px/1 Georgia,serif;color:var(--hot);opacity:.35}
+.rec blockquote{margin:14px 0 16px;font-size:16px;line-height:1.6}.rec figcaption b{display:block}.rec figcaption span{color:var(--mute);font-size:14px}.rec figcaption a{display:inline-block;margin-top:6px;color:var(--hot);font-size:14px;font-weight:600;text-decoration:none}
+.qrbox{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:color-mix(in srgb,#000 60%,transparent);backdrop-filter:blur(6px)}
+.qrbox.open{display:grid}
+.qrbox>div{background:#fff;color:#111;border-radius:22px;padding:26px;text-align:center;max-width:320px;box-shadow:0 30px 80px #0008}
+.qrbox img{width:230px;height:230px}.qrbox p{margin:10px 0 16px;font-size:14px;color:#444}
+.ft-cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:600;color:inherit;cursor:pointer}
 </style>
 <!-- Google Analytics (G-E55VW374ZQ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E55VW374ZQ"></script>
@@ -453,7 +492,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 <body>
 <nav aria-label="Main">
   <a class="brand" href="/" aria-label="Sabbir Alom Shuvo, home"><b><img class="logo" src="/images/site/0bde59edfe.jpg" alt="">Shuvo<i>.</i></b></a>
-  <a href="#about">About</a><a href="#research">Research</a><a href="#education">Experience</a><a href="#projects">Projects</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#news">News</a><a href="mailto:shovon961@gmail.com">Contact</a><button class="thm" id="thm" type="button" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="navsoc" aria-label="Profiles and contact"><a class="soc" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" style="--b:#4285F4" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg></a><a class="soc" href="https://orcid.org/0000-0002-7124-2459" style="--b:#A6CE39" aria-label="ORCID" data-tip="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">iD</text></svg></a><a class="soc" href="https://www.linkedin.com/in/s-shuvo/" style="--b:#0A66C2" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a><a class="soc" href="https://github.com/shuvo961" style="--b:#8b949e" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="mailto:shovon961@gmail.com" style="--b:#ff5a1f" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6.5 9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
+  <a href="#about">About</a><a href="#research">Research</a><a href="#education">Experience</a><a href="#projects">Projects</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#news">News</a><a href="/resume/">Résumé</a><a href="mailto:shovon961@gmail.com">Contact</a><button class="thm" id="thm" type="button" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="navsoc" aria-label="Profiles and contact"><a class="soc" href="https://scholar.google.com/citations?user=EXq6ingAAAAJ&hl=en" style="--b:#4285F4" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg></a><a class="soc" href="https://orcid.org/0000-0002-7124-2459" style="--b:#A6CE39" aria-label="ORCID" data-tip="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">iD</text></svg></a><a class="soc" href="https://www.linkedin.com/in/s-shuvo/" style="--b:#0A66C2" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a><a class="soc" href="https://github.com/shuvo961" style="--b:#8b949e" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="soc" href="mailto:shovon961@gmail.com" style="--b:#ff5a1f" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6.5 9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
 </nav>
 
 <div id="home">
@@ -462,6 +501,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
   <div class="wrap band hgrid">
     <div class="htext">
     <div class="tag">Computer Science · Statistics · Computational Engineering</div>
+    <!--c:avail--><p class="avail"><i></i>Available from May 2027 · open to relocation or remote</p><!--/c:avail-->
     <h1>Sabbir Alom <span>Shuvo</span></h1>
     <p class="value">I build machine-learning and statistical models that turn engineering and manufacturing data into reliable predictions and better process decisions.</p>
     <div class="aff">
@@ -534,6 +574,22 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
   <div class="areas" id="areas"></div>
 </div></section>
 
+<section class="band" id="twin"><div class="wrap">
+  <div class="sec-h reveal"><h2>Try a digital twin</h2><p>Move the sliders to see how laser power and scan speed shape the melt pool in laser powder-bed fusion, or pick a target size and let the model find the settings.</p></div>
+  <div class="twin reveal">
+    <div class="ctl">
+      <div class="modes" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict melt pool</button><button type="button" data-m="i" aria-pressed="false">Find settings</button></div>
+      <div id="tF"><label for="tP">Laser power <b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="80" max="400" step="5" value="200">
+      <label for="tV">Scan speed <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="200" max="2000" step="20" value="900"></div>
+      <div id="tI" hidden><label for="tW">Target melt-pool width <b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="70" max="260" step="2" value="140">
+      <label for="tP2">Keep laser power at <b><span id="tP2v"></span> W</b></label><input type="range" id="tP2" min="80" max="400" step="5" value="250"></div>
+      <div id="tReg" class="regime ok"></div>
+      <p class="fine">A simplified, physics-based illustration for 316L stainless steel (energy-density scaling, not the full model). My published digital twin learns these relationships from simulations, experiments and melt-pool images. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p>
+    </div>
+    <div><div class="tv"><canvas id="tC" aria-label="Melt-pool cross-section"></canvas></div>
+      <div class="tstats"><div><b id="tw">–</b><span>Width (µm)</span></div><div><b id="td">–</b><span>Depth (µm)</span></div><div><b id="te">–</b><span>Energy (J/mm)</span></div></div></div>
+  </div>
+</div></section>
 <section class="band" id="analysis"><div class="wrap">
   <div class="sec-h reveal"><h2>Analysis</h2><p>Advanced computational analysis of complex engineering systems through statistical learning, scientific machine learning, probabilistic modeling, and high-dimensional data interpretation.</p></div>
   <div class="ana" id="ana"></div>
@@ -611,6 +667,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
   <div class="sec-h reveal"><h2>Roles I fit</h2><p>Hiring for one of these? Here is the evidence, and a button that lights up the matching skills below.</p></div>
   <div class="roles"><article class="role reveal" data-r="ml"><h3>Machine learning engineer / Data scientist</h3><p>Deep learning, computer vision and generative models taken from data to validated results.</p><ul><li>M.S. Computer Science; Python, PyTorch, TensorFlow, scikit-learn, SQL</li><li>Smoke detection precision 0.378 → 0.527; digital twin R² ≈ 0.948</li><li>LLM coding-agent experiment (5,835 runs)</li></ul><button type="button" class="copy rbtn" data-r="ml">Highlight matching skills ↓</button></article><article class="role reveal" data-r="pc"><h3>Process control analyst</h3><p>Statistical control of real processes: find the variation, the root cause and the fix.</p><ul><li>Six Sigma Black Belt and Green Belt, DMAIC</li><li>SPC, process capability, ANOVA, DOE, regression, root cause analysis</li><li>Black Belt project: failure recurrence, MTBF and preventive maintenance from JD Edwards data</li></ul><button type="button" class="copy rbtn" data-r="pc">Highlight matching skills ↓</button></article><article class="role reveal" data-r="pe"><h3>Process / manufacturing engineer</h3><p>Process characterization and optimization for advanced manufacturing.</p><ul><li>LPBF, WAAM and AFSD research in the AM³ Laboratory</li><li>Parameter–response analysis, variability, defects and yield</li><li>Designed a 60-case DOE; inverse parameter estimation for target geometry</li></ul><button type="button" class="copy rbtn" data-r="pe">Highlight matching skills ↓</button></article><article class="role reveal" data-r="ce"><h3>Computational engineer / Research scientist</h3><p>Physics-inspired models that fuse simulation, experiment and images.</p><ul><li>Ph.D. in Computational Analysis and Modeling (May 2027)</li><li>Generative digital twins, inverse problems, uncertainty quantification</li><li><!--b:papcites-->9 papers and preprints, 51 citations<!--/b:papcites--></li></ul><button type="button" class="copy rbtn" data-r="ce">Highlight matching skills ↓</button></article></div>
 </div></section>
+<!--c:recs--><!--/c:recs-->
 <section class="band" id="skills"><div class="wrap">
   <div class="sec-h reveal"><h2>Skills &amp; certifications</h2><p>65 skills across software, machine learning, computer vision, statistics and manufacturing. Type a skill to check for it.</p></div>
   <h3 style="font-size:18px;margin:0 0 12px">Core tools</h3>
@@ -628,8 +685,11 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
   <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
   <div class="filters" id="types" role="group" aria-label="Filter by type"></div>
   <input class="search" id="q" type="search" placeholder="Search titles, authors and venues" aria-label="Search publications">
+  <div class="pubx"><button type="button" id="bibAll">⤓ Export BibTeX</button><button type="button" id="apaAll">Copy all citations (APA)</button></div>
   <div class="pubs" id="pubs" aria-live="polite"></div>
   <div class="note">Sources: Google Scholar, ORCID and OpenAlex, updated automatically. Citation counts are from Google Scholar.</div>
+
+  <div class="netw reveal"><div class="prv-h"><h3>Co-author network</h3><span>Drag the nodes · click a person to see our papers</span></div><canvas id="net" aria-label="Co-author network graph"></canvas><div class="lg2"><span><i style="background:#ff5a1f"></i>Me</span><span><i style="background:#2f9aa8"></i>Co-author (bigger = more papers together)</span></div></div>
 
   <div class="prv reveal" id="review">
     <!--b:reviews--><div class="prv-h"><h3>Peer review · 5 verified reviews</h3><span>Source: ORCID · updated Dec 3, 2026</span></div>
@@ -642,7 +702,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
   </div>
 
   <div class="pres reveal" id="talks">
-    <div class="prv-h" style="margin-bottom:12px"><h3 style="font-size:24px;font-weight:800">Conference presentations</h3><span>ASME IMECE 2026 · Vancouver, Canada</span></div>
+    <div class="prv-h" style="margin-bottom:12px"><h3 style="font-size:24px;font-weight:800">Talks &amp; presentations</h3><span>ASME IMECE 2026 · Vancouver, Canada</span></div>
     <ol>
       <li>Machine Learning Assisted Process Parameter Analysis of Wire-Arc Additively Manufactured 316 Stainless Steel Using Small Dataset<small>First author · accepted paper</small></li>
       <li>Atomistic Investigation of Acoustic Softening and Dislocation Behavior in the Fe–Ni–Cr Ternary System for Solid-State Manufacturing in Space<small>Co-author · accepted paper</small></li>
@@ -726,7 +786,7 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
       <span class="who-k">Contact</span>
       <h2>Hiring or collaborating? Let's talk.</h2>
       <p>Open to full-time roles in machine learning, data science, process control and process engineering. I usually reply within a day.</p>
-      <a class="btn hot" href="mailto:shovon961@gmail.com">Email me</a>
+      <div class="btns"><a class="btn hot" href="mailto:shovon961@gmail.com">Email me</a><a class="btn" href="/contact.vcf" download="Sabbir-Alom-Shuvo.vcf">Save contact</a><button class="btn" type="button" id="qrBtn">QR code</button><a class="btn" href="/resume/">Résumé</a></div>
     </div>
     <ul class="ft-list">
       <li><span>Email</span><a href="mailto:shovon961@gmail.com">shovon961@gmail.com</a></li>
@@ -852,13 +912,13 @@ const ME = 'Sabbir Alom Shuvo';
 const auHtml = a => a ? a.split(', ').map(n => n === ME ? `<span class="me">${esc(n)}</span>` : esc(n)).join(', ') : '';
 const topics = ['All topics', ...new Set(['Computing & AI', ...pubs.map(p => p.topic)])];
 const types = ['All types', ...new Set(pubs.map(p => p.k))];
-let topic = 'All topics', type = 'All types', q = '';
+let topic = 'All topics', type = 'All types', q = '', shownPubs = pubs;
 const fEl = document.getElementById('filters'), tEl = document.getElementById('types'), pEl = document.getElementById('pubs');
 const btns = (arr, cur, key) => arr.map(k => { const n = k.startsWith('All') ? pubs.length : pubs.filter(p => p[key] === k).length; return `<button type="button" data-v="${esc(k)}" aria-pressed="${k===cur}">${esc(k)} · ${n}</button>`; }).join('');
 fEl.innerHTML = btns(topics, topic, 'topic'); tEl.innerHTML = btns(types, type, 'k');
 function renderPubs(){
-  const list = pubs.filter(p => (topic.startsWith('All') || p.topic===topic) && (type.startsWith('All') || p.k===type) && (p.t+' '+p.v+' '+p.au).toLowerCase().includes(q));
-  const card = p => `<article class="pub" data-id="${esc(p.id)}"><div class="yr">${esc(p.y)}</div><div><h3><a href="#paper-${esc(p.id)}">${esc(p.t)}</a></h3><div class="meta">${auHtml(p.au)}${p.au?' · ':''}${esc(p.v)}</div><div class="chips"><span class="chip${p.k==='Accepted'||p.k==='Preprint'||p.k==='Under review'?' acc':''}">${esc(p.k)}</span><span class="chip">${esc(p.topic)}</span>${p.oa?'<span class="chip">Open access</span>':''}${p.c?`<span class="cb">Cited by ${p.c}</span>`:''}${p.doi?` <a href="https://doi.org/${esc(p.doi)}" onclick="event.stopPropagation()">DOI ↗</a>`:''}</div></div></article>`;
+  const list = shownPubs = pubs.filter(p => (topic.startsWith('All') || p.topic===topic) && (type.startsWith('All') || p.k===type) && (p.t+' '+p.v+' '+p.au).toLowerCase().includes(q));
+  const card = p => `<article class="pub" data-id="${esc(p.id)}"><div class="yr">${esc(p.y)}</div><div>${p.img?`<img class="pga" src="/${esc(p.img)}" alt="" loading="lazy">`:''}<h3><a href="#paper-${esc(p.id)}">${esc(p.t)}</a></h3><div class="meta">${auHtml(p.au)}${p.au?' · ':''}${esc(p.v)}</div><div class="chips"><span class="chip${p.k==='Accepted'||p.k==='Preprint'||p.k==='Under review'?' acc':''}">${esc(p.k)}</span><span class="chip">${esc(p.topic)}</span>${p.oa?'<span class="chip">Open access</span>':''}${p.c?`<span class="cb">Cited by ${p.c}</span>`:''}${p.doi?` <a href="https://doi.org/${esc(p.doi)}" onclick="event.stopPropagation()">DOI ↗</a>`:''}</div></div></article>`;
   const main = list.filter(p => !p.other), oth = list.filter(p => p.other);
   pEl.innerHTML = list.length ? main.map(card).join('') + (oth.length ? `<h3 class="pubsub">Other co-authored papers</h3>` + oth.map(card).join('') : '') : '<div class="empty">No publications match these filters.</div>';
   if (!reduce) pEl.querySelectorAll('.pub').forEach((el,i) => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; setTimeout(() => { el.style.opacity = 1; el.style.transform = 'none'; }, 30 + i*40); });
@@ -874,6 +934,7 @@ const ppEl = document.getElementById('paper'), ppIn = document.getElementById('p
 const apaName = n => { const w = n.replace(/\./g,'').split(' '); const last = w.pop(); return last + ', ' + w.map(x => x[0] + '.').join(' '); };
 const apa = p => { const a = p.au ? p.au.split(', ').map(apaName) : ['Shuvo, S. A.']; const as = a.length > 1 ? a.slice(0,-1).join(', ') + ', & ' + a[a.length-1] : a[0]; return `${as} (${p.y}). ${p.t}. ${p.v}.${p.doi?' https://doi.org/'+p.doi:''}`; };
 const bib = p => `@article{${p.id.replace(/-/g,'')}${p.y},\n  title   = {${p.t}},\n  author  = {${(p.au||ME).split(', ').join(' and ')}},\n  journal = {${p.v}},\n  year    = {${p.y}}${p.doi?`,\n  doi     = {${p.doi}}`:''}\n}`;
+window.SITE = {pubs, bib, apa, ME, shown: () => shownPubs};
 let lastFocus = null;
 function openPaper(id){
   const p = pubs.find(x => x.id === id); if (!p) return closePaper();
@@ -884,6 +945,7 @@ function openPaper(id){
     <h1 id="ppT">${esc(p.t)}</h1>
     ${p.au?`<div class="au">${auHtml(p.au)}</div>`:''}
     <div class="vn">${esc(p.v)} · ${esc(p.y)}${p.c?` · Cited by ${+p.c}`:''}${p.oa?' · Open access':''}</div>
+    ${p.img?`<figure class="ga"><img src="/${esc(p.img)}" alt="Graphical abstract"><figcaption>Graphical abstract</figcaption></figure>`:''}
     <div class="btns" style="margin-top:20px">${p.doi?`<a class="btn hot" href="https://doi.org/${esc(p.doi)}">Read the paper ↗</a>`:''}</div>
     <h2>Abstract</h2>
     <p class="abs">${p.ab?esc(p.ab):'The abstract will appear here once the paper is published and indexed.'}</p>
@@ -1073,5 +1135,111 @@ new IntersectionObserver(es => vis = es[0].isIntersecting).observe(g);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (vis && !hover && !document.hidden && !document.getElementById('lb').classList.contains('open')) go(cur()+1); }, 5000);
 }
 </script>
+<div class="qrbox" id="qrbox" role="dialog" aria-modal="true" aria-label="Contact QR code"><div><img src="/images/site/contact-qr.svg" alt="QR code that saves my contact details" width="230" height="230"><p>Scan with your phone camera to save my contact.</p><button class="btn hot" type="button" id="qrX">Close</button></div></div>
+<script>
+/* ---------- contact QR ---------- */
+(() => { const box = document.getElementById('qrbox'), b = document.getElementById('qrBtn'); if (!b) return;
+  b.onclick = () => box.classList.add('open'); const close = () => box.classList.remove('open');
+  document.getElementById('qrX').onclick = close; box.onclick = e => { if (e.target === box) close(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); })();
+
+/* ---------- export citations ---------- */
+(() => {
+  const dl = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'text/plain'})); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const flash = (el, t) => { const o = el.textContent; el.textContent = t; setTimeout(() => el.textContent = o, 1800); };
+  document.getElementById('bibAll').onclick = e => { const l = SITE.shown().filter(p => p.au); dl('sabbir-alom-shuvo-publications.bib', l.map(SITE.bib).join('\n\n') + '\n'); flash(e.target, '✓ ' + l.length + ' entries downloaded'); };
+  document.getElementById('apaAll').onclick = async e => { const l = SITE.shown().filter(p => p.au); try { await navigator.clipboard.writeText(l.map(SITE.apa).join('\n\n')); flash(e.target, '✓ Copied ' + l.length + ' citations'); } catch { flash(e.target, 'Copy not allowed here'); } };
+})();
+
+/* ---------- digital twin demo ---------- */
+(() => {
+  const $ = id => document.getElementById(id), cv = $('tC'); if (!cv) return;
+  const ctx = cv.getContext('2d'); let mode = 'f', anim = 0, shown = {w: 0, d: 0};
+  const model = (P, v) => { const E = P / v, w = 9.5 * Math.sqrt(E * 1000), d = w * (0.3 + 1.1 * Math.max(0, E - 0.2)); return {E, w, d}; };
+  const regime = m => m.d / m.w > 0.55 ? ['kh', '⚠ Keyhole risk: too much energy, pores likely'] : m.d < 40 ? ['lof', '⚠ Lack-of-fusion risk: not enough melting'] : ['ok', '✓ Stable conduction mode'];
+  function target() {
+    let P, v, note = '';
+    if (mode === 'f') { P = +$('tP').value; v = +$('tV').value; }
+    else { P = +$('tP2').value; const E = Math.pow(+$('tW').value / 9.5, 2) / 1000; v = P / E;
+      if (v < 200 || v > 2000) note = ' · outside the usual speed range'; v = Math.min(2000, Math.max(200, v)); }
+    $('tPv').textContent = $('tP').value; $('tVv').textContent = $('tV').value; $('tWv').textContent = $('tW').value; $('tP2v').textContent = $('tP2').value;
+    const m = model(P, v), r = regime(m);
+    $('tReg').className = 'regime ' + r[0]; $('tReg').textContent = mode === 'i' ? `Suggested scan speed: ${Math.round(v)} mm/s${note}` : r[1];
+    if (mode === 'i' && !note) $('tReg').textContent += ' · ' + r[1].replace(/^. /, '');
+    $('tw').textContent = Math.round(m.w); $('td').textContent = Math.round(m.d); $('te').textContent = m.E.toFixed(2);
+    return m;
+  }
+  function draw() {
+    const m = target(), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = 300;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shown.w += (m.w - shown.w) * 0.18; shown.d += (m.d - shown.d) * 0.18;
+    const k = Math.min(1.25, (W - 40) / 340), top = 90, cx = W / 2;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#2a3a3f'; ctx.fillRect(0, top, W, H - top);
+    ctx.fillStyle = '#566a70'; for (let x = 4; x < W; x += 9) for (let y = top - 26; y < top; y += 8) { ctx.beginPath(); ctx.arc(x + ((y / 8) % 2) * 4, y + 4, 3.4, 0, 7); ctx.fill(); }
+    const rw = shown.w * k / 2, rd = shown.d * k;
+    const g = ctx.createRadialGradient(cx, top, 2, cx, top, Math.max(rw, rd));
+    g.addColorStop(0, '#fffbe6'); g.addColorStop(.25, '#ffd76a'); g.addColorStop(.6, '#ff7a2f'); g.addColorStop(1, '#c2281a');
+    ctx.save(); ctx.shadowColor = '#ff7a2f'; ctx.shadowBlur = 30; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(cx, top, rw, rd, 0, 0, Math.PI); ctx.fill(); ctx.restore();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, top, rw, Math.min(rd, 22), 0, Math.PI, 2 * Math.PI); ctx.globalAlpha = .55; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#ff5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, top - 26); ctx.stroke();
+    ctx.globalAlpha = .25; ctx.lineWidth = 12; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#cfe0e2'; ctx.font = '600 12px Inter, sans-serif';
+    ctx.fillText('laser', cx + 8, 16); ctx.fillText('powder layer', 10, top - 32); ctx.fillText('solid metal', 10, H - 12);
+    const sb = 100 * k; ctx.fillRect(W - sb - 16, H - 22, sb, 3); ctx.fillText('100 µm', W - sb - 16, H - 28);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#cfe0e2aa'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - rw, top + rd + 14); ctx.lineTo(cx + rw, top + rd + 14); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillText(Math.round(shown.w) + ' µm', cx - 20, top + rd + 30);
+    if (Math.abs(m.w - shown.w) > .3 || Math.abs(m.d - shown.d) > .3) anim = requestAnimationFrame(draw); else anim = 0;
+  }
+  const go = () => { if (!anim) anim = requestAnimationFrame(draw); };
+  ['tP', 'tV', 'tW', 'tP2'].forEach(id => $(id).addEventListener('input', go));
+  document.querySelectorAll('.twin .modes button').forEach(b => b.onclick = () => { mode = b.dataset.m;
+    document.querySelectorAll('.twin .modes button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('tF').hidden = mode !== 'f'; $('tI').hidden = mode !== 'i'; go(); });
+  addEventListener('resize', go); go();
+})();
+
+/* ---------- co-author network ---------- */
+(() => {
+  const cv = document.getElementById('net'); if (!cv) return;
+  const ctx = cv.getContext('2d'), key = n => { const w = n.replace(/\./g, '').trim().split(/\s+/); return (w[w.length - 1] + ' ' + w[0][0]).toLowerCase(); };
+  const meK = key(SITE.ME), people = new Map(), links = new Map();
+  SITE.pubs.forEach(p => { if (!p.au) return; const ks = [...new Set(p.au.split(', ').map(n => { const k = key(n); const o = people.get(k) || {k, name: n, n: 0}; if (n.length > o.name.length) o.name = n; o.n++; people.set(k, o); return k; }))];
+    ks.forEach((a, i) => ks.slice(i + 1).forEach(b => { const id = a < b ? a + '|' + b : b + '|' + a; links.set(id, (links.get(id) || 0) + 1); })); });
+  const nodes = [...people.values()], idx = new Map(nodes.map((n, i) => [n.k, i]));
+  nodes.forEach((n, i) => { n.me = n.k === meK; const a = i / nodes.length * 6.283; n.x = n.me ? 0 : Math.cos(a) * 150; n.y = n.me ? 0 : Math.sin(a) * 110; n.vx = n.vy = 0; n.r = n.me ? 16 : 5 + Math.min(9, n.n * 2); });
+  [...nodes].filter(n => !n.me).sort((a, b) => b.n - a.n).slice(0, 5).forEach(n => n.top = true);
+  const E = [...links.entries()].map(([id, w]) => { const [a, b] = id.split('|'); return {a: nodes[idx.get(a)], b: nodes[idx.get(b)], w, me: a === meK || b === meK}; });
+  let W = 0, H = 420, S = 1, drag = null, hover = null, moved = false, heat = 1;
+  const size = () => { W = cv.clientWidth; H = W < 640 ? 480 : 420; S = W < 640 ? .7 : Math.min(1, W / 900); cv.style.height = H + 'px'; }; size();
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function step() {
+    for (const a of nodes) for (const b of nodes) { if (a === b) continue; const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 30, f = 2600 * S * S / d2; a.vx += dx * f / Math.sqrt(d2); a.vy += dy * f / Math.sqrt(d2); }
+    for (const e of E) { const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.hypot(dx, dy) || 1, L = (e.me ? 150 + e.a.r + e.b.r : 120) * S, f = (d - L) * 0.01 * (e.me ? 1 : 0.15); e.a.vx += dx / d * f; e.a.vy += dy / d * f; e.b.vx -= dx / d * f; e.b.vy -= dy / d * f; }
+    for (const n of nodes) { if (n === drag) continue; if (n.me) { n.vx += -n.x * .05; n.vy += -n.y * .05; } n.vx -= n.x * (W < 640 ? .004 : .0025); n.vy -= n.y * (W < 640 ? .0015 : .006); n.vx *= .82; n.vy *= .82; n.x += n.vx * heat; n.y += n.vy * heat;
+      n.x = Math.max(-W / 2 + n.r + 4, Math.min(W / 2 - n.r - 4, n.x)); n.y = Math.max(-H / 2 + n.r + 4, Math.min(H / 2 - n.r - 18, n.y)); }
+  }
+  function draw() {
+    const dpr = devicePixelRatio || 1; size(); if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, W * dpr / 2, H * dpr / 2); ctx.clearRect(-W / 2, -H / 2, W, H);
+    const ink = getComputedStyle(cv).color, mute = getComputedStyle(cv.nextElementSibling).color;
+    for (const e of E) { const on = hover && (e.a === hover || e.b === hover); ctx.strokeStyle = on ? '#ff5a1f' : mute; ctx.globalAlpha = on ? .9 : e.me ? .35 : .15; ctx.lineWidth = Math.min(4, e.w); ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fillStyle = n.me ? '#ff5a1f' : n === hover ? '#ffb347' : '#2f9aa8'; ctx.fill();
+      if (n.me || n === hover || (!hover && (W < 640 ? n.top : n.n > 1))) { ctx.fillStyle = ink; ctx.strokeStyle = getComputedStyle(cv.parentElement).backgroundColor; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.font = (n.me ? '700 13px' : '600 11.5px') + ' Inter, sans-serif'; ctx.textAlign = 'center'; const lb = n.me ? 'Sabbir Alom Shuvo' : n.name + (n === hover ? ` · ${n.n} paper${n.n > 1 ? 's' : ''}` : ''); const hw = ctx.measureText(lb).width / 2 + 3, lx = Math.max(-W / 2 + hw, Math.min(W / 2 - hw, n.x)); ctx.strokeText(lb, lx, n.y + n.r + 13); ctx.fillText(lb, lx, n.y + n.r + 13); } }
+  }
+  let ticks = 0; const loop = () => { if (ticks < 400 || drag) { step(); ticks++; heat = Math.max(.2, heat * .995); } draw(); requestAnimationFrame(loop); };
+  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - H / 2]; };
+  const find = ([x, y]) => nodes.find(n => Math.hypot(n.x - x, n.y - y) < n.r + 4);
+  cv.addEventListener('pointerdown', e => { drag = find(at(e)); moved = false; if (drag) { cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; } });
+  cv.addEventListener('pointermove', e => { const p = at(e); if (drag) { drag.x = p[0]; drag.y = p[1]; moved = true; ticks = 300; } else { hover = find(p) || null; cv.style.cursor = hover ? 'pointer' : 'grab'; } });
+  cv.addEventListener('pointerup', () => { if (drag && !moved && !drag.me) { const q = document.getElementById('q'); q.value = drag.name.split(' ').pop(); q.dispatchEvent(new Event('input')); document.getElementById('pubs').scrollIntoView({behavior: 'smooth', block: 'start'}); } drag = null; cv.style.cursor = 'grab'; });
+  cv.addEventListener('pointerleave', () => { hover = null; });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); loop(); } }).observe(cv);
+})();
+</script>
 </body>
+
 </html>
