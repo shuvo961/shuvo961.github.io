@@ -450,33 +450,48 @@ nav a.brand{margin-right:auto;color:var(--ink);padding:0;display:flex;align-item
 .hero .openw p.open{margin:0;color:var(--ink)}.openw p.open b{color:var(--hot);font-weight:800}.openw p.open b.lead{color:var(--ink)}
 .otags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.otags span{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,transparent);border:1px solid color-mix(in srgb,var(--hot) 35%,transparent)}
 @keyframes avp{70%{box-shadow:0 0 0 9px #3ccf9100}100%{box-shadow:0 0 0 0 #3ccf9100}}
-.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;padding:28px;border-radius:24px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 70px color-mix(in srgb,#000 18%,transparent)}
-.twin .ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin:18px 0 8px}.twin .ctl label b{color:var(--hot);font-variant-numeric:tabular-nums}
-.twin input[type=range]{width:100%;accent-color:var(--hot);height:28px}
-.twin .modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.twin .modes button{font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
-.twin .modes button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
-.tv{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1b2b30,#0b1416);min-height:300px}
+.twbox{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px;background:#050a0bcc;backdrop-filter:blur(8px);overflow:auto}.twbox.open{display:grid;animation:fade .25s}
+.twdlg{--tb:#0c1517;--tp:#122024;--tl:#203338;--tt:#e9f1f2;--tm:#8fa4a8;position:relative;width:min(1100px,100%);max-height:calc(100vh - 32px);overflow:auto;background:radial-gradient(900px 400px at 85% -10%,#ff5a1f22,transparent 60%),var(--tb);color:var(--tt);border:1px solid var(--tl);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 40px 120px #000c;font-family:Inter,sans-serif}
+.twhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin:0 46px 20px 0}
+.twhd .eb{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
+.twdlg h2{font:800 clamp(24px,3vw,32px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;margin:0;color:var(--tt)}
+.twx{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--tl);background:var(--tp);color:var(--tt);font-size:22px;line-height:1;cursor:pointer;transition:background .2s}.twx:hover{background:var(--tl)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--tp);border:1px solid var(--tl)}
+.seg button{font:600 13px Inter,sans-serif;white-space:nowrap;padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--tm);cursor:pointer;transition:all .2s}
+.seg button em{font-style:normal;font-weight:500;opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 6px 20px -6px var(--hot)}
+.twin{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+.twin .ctl,.twin .viz{background:var(--tp);border:1px solid var(--tl);border-radius:20px;padding:20px 22px}
+.twlbl{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tm);margin:0 0 6px}
+.twin .ctl label{display:flex;justify-content:space-between;align-items:baseline;font:500 14px Inter,sans-serif;color:var(--tt);margin:16px 0 6px}
+.twin .ctl label i{font-style:italic;color:var(--tm);margin-left:4px;font-family:Georgia,serif}.twin .ctl label sub{font-size:.7em}
+.twin .ctl label b{font:700 14px Inter,sans-serif;color:var(--hot2);font-variant-numeric:tabular-nums}
+.twin input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:none;cursor:pointer}
+.twin input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--hot),var(--hot2)) 0/var(--p,50%) 100% no-repeat,var(--tl)}
+.twin input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--tl)}.twin input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--hot)}
+.twin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--hot);box-shadow:0 0 0 4px #ff5a1f33}
+.twin input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--hot)}
+.tv{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#16262a,#081012);min-height:300px}
 .tv canvas{display:block;width:100%;height:300px}
-.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.tstats div{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--steel) 9%,transparent);text-align:center}
-.tstats b{display:block;font:800 22px Manrope,sans-serif;font-variant-numeric:tabular-nums}.tstats span{font-size:12px;color:var(--mute)}
-.regime{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
-.regime.ok{background:#3ccf9122;color:#2fae79}.regime.lof{background:#ffb34726;color:#d98a00}.regime.kh{background:#ff5a5f22;color:#ff5a5f}
-.twin .fine{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.5}
-@media(max-width:820px){.twin{grid-template-columns:1fr;padding:20px}}
-.twbox{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px;background:color-mix(in srgb,#000 62%,transparent);backdrop-filter:blur(6px);overflow:auto}.twbox.open{display:grid;animation:fade .25s}
-.twdlg{position:relative;width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 40px 120px #000a}
-.twdlg h2{font:800 clamp(24px,3vw,32px)/1.15 Manrope,sans-serif;margin:0 40px 8px 0}.twsub{color:var(--mute);margin:0 0 18px;line-height:1.6;max-width:70ch}
-.twdlg .twin{box-shadow:none}.twx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tstats div{padding:12px 10px;border-radius:12px;background:var(--tb);border:1px solid var(--tl);text-align:center}
+.tstats b{display:block;font:800 24px/1.1 Manrope,sans-serif;color:var(--tt);font-variant-numeric:tabular-nums}.tstats span{font:500 11.5px Inter,sans-serif;color:var(--tm);letter-spacing:.02em}
+.regime{display:inline-flex;gap:8px;align-items:center;margin-top:12px;padding:6px 12px;border-radius:999px;font:600 12.5px Inter,sans-serif}
+.regime.ok{background:#3ccf9122;color:#5fe0a6}.regime.lof{background:#ffb34722;color:#ffc46b}.regime.kh{background:#ff5a5f24;color:#ff8a8d}
+.trng{display:grid;gap:10px;margin-top:14px}.trng .hd{font:500 12.5px Inter,sans-serif;color:var(--tm);margin:0 0 2px}.trng .hd b{color:var(--tt);font-weight:700}
+.trng .r{display:grid;grid-template-columns:76px 1fr 86px;gap:12px;align-items:center;font:500 13px Inter,sans-serif;color:var(--tt)}
+.trng .bar{position:relative;height:6px;border-radius:99px;background:var(--tl)}.trng .bar i{position:absolute;top:0;height:6px;border-radius:99px;background:linear-gradient(90deg,#ff5a1f88,#ffb34788)}.trng .bar em{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--hot);transform:translateX(-7px)}
+.trng .r b{text-align:right;font:700 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.trng .r b small{display:block;font:500 11px Inter,sans-serif;color:var(--tm)}
+.twbtn2{margin-top:16px;font:600 13px Inter,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--tl);background:var(--tb);color:var(--tt);cursor:pointer}.twbtn2:hover{border-color:var(--hot);color:var(--hot2)}
+.twflow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+.twflow li{counter-increment:f;position:relative;padding:14px 16px 14px 48px;border-radius:16px;background:var(--tp);border:1px solid var(--tl);font:400 13px/1.45 Inter,sans-serif;color:var(--tm)}
+.twflow li::before{content:counter(f);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#ff5a1f26;color:var(--hot2);font:700 12px Inter,sans-serif}
+.twflow li b{display:block;color:var(--tt);font-weight:600;margin-bottom:2px}
+.twfine{margin:14px 2px 0;font:400 12px/1.5 Inter,sans-serif;color:var(--tm)}.twfine a{color:var(--hot2)}
+@media(max-width:860px){.twin{grid-template-columns:1fr}.twflow{grid-template-columns:1fr 1fr}.twhd{margin-right:40px}}
+@media(max-width:520px){.seg button{padding:8px 11px;font-size:12.5px}.seg button em{margin-left:4px}.twhd .eb{letter-spacing:.1em}.twflow{grid-template-columns:1fr}.twin .ctl,.twin .viz{padding:16px}.trng .r{grid-template-columns:64px 1fr 78px}}
 .pj .twbtn{margin-left:8px}
 .role .fits{font-size:12.5px;line-height:1.5;color:var(--mute);margin:4px 0 12px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--hot) 7%,transparent)}.role .fits b{display:block;color:var(--hot);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
-.twcase{margin-top:18px;padding:20px 22px;border-radius:20px;background:color-mix(in srgb,var(--hot) 7%,var(--bg2));border:1px solid color-mix(in srgb,var(--hot) 22%,transparent)}
-.twcase h3{margin:0 0 10px;font:800 18px Manrope,sans-serif}.twcase ol{margin:0;padding-left:20px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:28px}.twcase li{font-size:14px;line-height:1.55;color:var(--mute)}.twcase li b{color:var(--ink)}
-.trng{display:grid;gap:9px;margin-top:16px}.trng .r{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13px}.trng .r>span:first-child{font-weight:600}
-.trng .bar{position:relative;height:10px;border-radius:99px;background:color-mix(in srgb,var(--steel) 16%,transparent)}.trng .bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--hot) 45%,transparent)}.trng .bar em{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;background:var(--hot);transform:translateX(-2px)}
-.trng .r b{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}.trng .hd{font-size:12.5px;color:var(--mute)}
-.twin .ctl label sub{font-size:.75em}
 
 .pubx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .pubx button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;min-height:38px}
@@ -1124,35 +1139,35 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 </script>
 <div class="twbox" id="twbox" role="dialog" aria-modal="true" aria-labelledby="twH"><div class="twdlg">
   <button type="button" class="twx" id="twX" aria-label="Close">×</button>
-  <h2 id="twH">Try the digital twin</h2><p class="twsub">Laser powder-bed fusion. <b>Predict</b> goes forward: five process settings → melt-pool width and depth. <b>Find settings</b> goes in reverse: a target width and depth → the ranges of all five settings that can produce it. The framework can be trained for any alloy; this demo runs on the Ti-6Al-4V data from my paper.</p>
+  <header class="twhd"><div><span class="eb">Interactive demo · Laser powder-bed fusion</span><h2 id="twH">Melt-pool digital twin</h2></div>
+    <div class="modes seg" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict<em>5 → 2</em></button><button type="button" data-m="i" aria-pressed="false">Inverse design<em>2 → 5</em></button></div></header>
   <div class="twin">
     <div class="ctl">
-      <div class="modes" role="group" aria-label="Mode"><button type="button" data-m="f" aria-pressed="true">Predict melt pool (5 → 2)</button><button type="button" data-m="i" aria-pressed="false">Find settings (2 → 5)</button></div>
-      <div id="tF">
-      <label for="tP"><span>Laser power, P</span> <b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="50" max="400" step="5" value="155">
-      <label for="tV"><span>Scan speed, v</span> <b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="300" max="1800" step="20" value="860">
-      <label for="tL"><span>Layer thickness, l<sub>t</sub></span> <b><span id="tLv"></span> µm</b></label><input type="range" id="tL" min="15" max="80" step="1" value="37">
-      <label for="tS"><span>Laser spot size, d</span> <b><span id="tSv"></span> µm</b></label><input type="range" id="tS" min="88" max="112" step="1" value="100">
-      <label for="tF2"><span>Powder porosity, ϕ</span> <b><span id="tF2v"></span> %</b></label><input type="range" id="tF2" min="38" max="58" step="0.5" value="47.5">
+      <div id="tF"><p class="twlbl">Process parameters</p>
+      <label for="tP"><span>Laser power<i>P</i></span><b><span id="tPv"></span> W</b></label><input type="range" id="tP" min="50" max="400" step="5" value="155">
+      <label for="tV"><span>Scan speed<i>v</i></span><b><span id="tVv"></span> mm/s</b></label><input type="range" id="tV" min="300" max="1800" step="20" value="860">
+      <label for="tL"><span>Layer thickness<i>l<sub>t</sub></i></span><b><span id="tLv"></span> µm</b></label><input type="range" id="tL" min="15" max="80" step="1" value="37">
+      <label for="tS"><span>Spot size<i>d</i></span><b><span id="tSv"></span> µm</b></label><input type="range" id="tS" min="88" max="112" step="1" value="100">
+      <label for="tF2"><span>Powder porosity<i>ϕ</i></span><b><span id="tF2v"></span> %</b></label><input type="range" id="tF2" min="38" max="58" step="0.5" value="47.5">
       </div>
-      <div id="tI" hidden>
-      <label for="tW"><span>Target melt-pool width, W</span> <b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="50" max="300" step="2" value="150">
-      <label for="tD"><span>Target melt-pool depth, D</span> <b><span id="tDv"></span> µm</b></label><input type="range" id="tD" min="10" max="600" step="2" value="90">
+      <div id="tI" hidden><p class="twlbl">Target melt pool</p>
+      <label for="tW"><span>Width<i>W</i></span><b><span id="tWv"></span> µm</b></label><input type="range" id="tW" min="50" max="300" step="2" value="150">
+      <label for="tD"><span>Depth<i>D</i></span><b><span id="tDv"></span> µm</b></label><input type="range" id="tD" min="10" max="600" step="2" value="90">
       <div class="trng" id="tRng"></div>
-      <button type="button" class="btn" id="tUse" style="margin-top:12px">Check this set in Predict mode →</button>
+      <button type="button" class="twbtn2" id="tUse">Check this set in Predict →</button>
       </div>
-      <div id="tReg" class="regime ok"></div>
     </div>
-    <div><div class="tv"><canvas id="tC" aria-label="Melt-pool cross-section"></canvas></div>
-      <div class="tstats"><div><b id="tw">–</b><span>Width W (µm)</span></div><div><b id="td">–</b><span>Depth D (µm)</span></div><div><b id="tr">–</b><span>Depth / width</span></div></div>
-      <p class="fine">A lightweight, physics-inspired stand-in fitted to the 810-sample Ti-6Al-4V dataset in my paper (average pool ≈ 120 µm wide, 71 µm deep). Many settings give the same pool, so the reverse mode shows feasible ranges, as the published model does. <a href="#paper-lpbf-digital-twin" style="color:var(--hot)">Read the paper →</a></p></div>
+    <div class="viz"><div class="tv"><canvas id="tC" aria-label="Melt-pool cross-section"></canvas></div>
+      <div class="tstats"><div><b id="tw">–</b><span>Width W · µm</span></div><div><b id="td">–</b><span>Depth D · µm</span></div><div><b id="tr">–</b><span>Depth / width</span></div></div>
+      <div id="tReg" class="regime ok"></div></div>
   </div>
-  <div class="twcase"><h3>How it helps an engineer</h3><ol>
-    <li><b>The goal.</b> A team qualifying a new printed part needs melt pools about 150 µm wide and 90 µm deep, so neighbouring tracks overlap and each 30 µm layer fuses without keyhole pores.</li>
-    <li><b>Reverse.</b> They enter that width and depth. The twin returns feasible ranges for power, speed, layer thickness, spot size and powder porosity, plus one suggested set.</li>
-    <li><b>Forward check.</b> They test what-ifs, such as a more porous powder batch or a wider spot as the optics drift, and see whether the pool stays in a safe regime.</li>
-    <li><b>The payoff.</b> They print a few confirmation coupons near the suggested set instead of a large trial-and-error matrix, saving machine time, powder and lab analysis. For a new alloy, the same framework is retrained on that alloy's melt-pool data.</li>
-  </ol></div>
+  <ol class="twflow" aria-label="How engineers use it">
+    <li><b>Set a target</b>Width and depth that fuse each layer without pores.</li>
+    <li><b>Inverse design</b>Feasible ranges for all five settings, plus a suggested set.</li>
+    <li><b>What-if check</b>Test powder or optics drift in Predict.</li>
+    <li><b>Print less</b>A few confirmation coupons instead of a trial matrix.</li>
+  </ol>
+  <p class="twfine">Simplified surrogate of my published CVAE digital twin, fitted to Ti-6Al-4V data; the framework can be retrained for any alloy. <a href="#paper-lpbf-digital-twin">Read the paper →</a></p>
 </div></div>
 <div class="qrbox" id="qrbox" role="dialog" aria-modal="true" aria-label="Contact QR code"><div><img src="/images/site/contact-qr.svg" alt="QR code that saves my contact details" width="230" height="230"><p>Scan with your phone camera to save my contact.</p><button class="btn hot" type="button" id="qrX">Close</button></div></div>
 <script>
@@ -1183,16 +1198,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   let best = null;
   function reverse(W, D) {
     let tol = .06, hits = []; for (; tol <= .2 && hits.length < 25; tol += .04) hits = samples().filter(s => Math.abs(s.m.w - W) / W < tol && Math.abs(s.m.d - D) / D < tol);
-    if (!hits.length) { best = null; $('tRng').innerHTML = '<p class="hd">No combination in the usual Ti-6Al-4V window gives this pool. Try a depth closer to the width.</p>'; return; }
+    if (!hits.length) { best = null; $('tRng').innerHTML = '<p class="hd">No feasible settings for this pool. Try a depth closer to the width.</p>'; return; }
     const MU = [153, 865, 37, 100, 47.7], sc = h => Math.hypot(h.m.w / W - 1, h.m.d / D - 1) + .2 * Math.hypot(...h.x.map((x, i) => (x - MU[i]) / (PR[i][4] - PR[i][3])));
-    best = hits.reduce((a, b) => sc(a) < sc(b) ? a : b);
     const q = (arr, f) => arr[Math.min(arr.length - 1, Math.floor(f * arr.length))];
-    $('tRng').innerHTML = `<p class="hd">${hits.length} feasible combinations within ±${Math.round(tol * 100 - 4)}%. Bars show the 10–90% range, the mark is a suggested set close to typical settings.</p>` + PR.map(([, n, u, lo, hi], i) => {
+    const RG = PR.map((_, i) => { const v = hits.map(h => h.x[i]).sort((a, b) => a - b); return [q(v, .1), q(v, .9)]; });
+    const inR = hits.filter(h => h.x.every((x, i) => x >= RG[i][0] && x <= RG[i][1]));
+    best = (inR.length ? inR : hits).reduce((a, b) => sc(a) < sc(b) ? a : b);
+    $('tRng').innerHTML = `<p class="hd"><b>${hits.length} feasible settings</b> · bar = likely range, dot = suggested</p>` + PR.map(([, n, u, lo, hi], i) => {
       const v = hits.map(h => h.x[i]).sort((a, b) => a - b), a = q(v, .1), b = q(v, .9), pc = x => (x - lo) / (hi - lo) * 100, f = x => (hi > 500 ? Math.round(x / 10) * 10 : hi > 100 ? Math.round(x) : x.toFixed(hi > 60 ? 0 : 1));
-      return `<div class="r"><span>${n}</span><div class="bar"><i style="left:${pc(a)}%;width:${Math.max(2, pc(b) - pc(a))}%"></i><em style="left:${pc(best.x[i])}%"></em></div><b>${f(a)}–${f(b)} ${u} · <span style="color:var(--hot)">${f(best.x[i])}</span></b></div>`; }).join('');
+      return `<div class="r"><span>${n}</span><div class="bar"><i style="left:${pc(a)}%;width:${Math.max(2, pc(b) - pc(a))}%"></i><em style="left:${pc(best.x[i])}%"></em></div><b>${f(best.x[i])} ${u}<small>${f(a)}–${f(b)}</small></b></div>`; }).join('');
   }
+  const fill = () => document.querySelectorAll('.twin input[type=range]').forEach(r => r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'));
   function target() {
-    PR.forEach(([id]) => $(id + 'v').textContent = $(id).value); $('tWv').textContent = $('tW').value; $('tDv').textContent = $('tD').value;
+    fill(); PR.forEach(([id]) => $(id + 'v').textContent = $(id).value); $('tWv').textContent = $('tW').value; $('tDv').textContent = $('tD').value;
     let m;
     if (mode === 'f') m = model(...PR.map(([id]) => +$(id).value));
     else { const W = +$('tW').value, D = +$('tD').value; m = {w: W, d: D, R: D / W, lt: best ? best.x[2] : 37}; }
@@ -1229,8 +1247,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   const go = () => { if (!anim) anim = requestAnimationFrame(draw); };
   let rt = 0; const inv = () => { clearTimeout(rt); rt = setTimeout(() => { reverse(+$('tW').value, +$('tD').value); go(); }, 60); };
   PR.forEach(([id]) => $(id).addEventListener('input', go)); ['tW', 'tD'].forEach(id => $(id).addEventListener('input', () => { go(); inv(); }));
-  const setMode = m => { mode = m; document.querySelectorAll('.twin .modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('tF').hidden = m !== 'f'; $('tI').hidden = m !== 'i'; if (m === 'i') inv(); go(); };
-  document.querySelectorAll('.twin .modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  const setMode = m => { mode = m; document.querySelectorAll('.twdlg .modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('tF').hidden = m !== 'f'; $('tI').hidden = m !== 'i'; if (m === 'i') inv(); go(); };
+  document.querySelectorAll('.twdlg .modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
   $('tUse').onclick = () => { if (!best) return; PR.forEach(([id], i) => $(id).value = best.x[i]); setMode('f'); };
   addEventListener('resize', go);
   const box = $('twbox'), close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
