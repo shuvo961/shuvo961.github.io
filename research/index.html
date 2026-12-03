@@ -369,11 +369,16 @@ p.open{margin:-8px 0 26px;font-size:15px;color:var(--mute);line-height:1.6}p.ope
   a{color:#000!important}
   .pj,.pub,.role,.res div,.snap,.prv li,.tools div{break-inside:avoid}
 }
-.vwho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:14px}
-.vwho span{color:var(--mute);margin-right:4px}
-.vwho button{font:600 14px Inter,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
-.vwho button:hover{border-color:var(--hot)}
-.vwho button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vwho{position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding:8px 8px 8px 16px;border-radius:999px;font-size:14px;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(120deg,var(--hot),var(--hot2),var(--hot)) border-box;border:1.5px solid transparent;box-shadow:0 10px 34px -12px #ff5a1f88;animation:vwp 2.6s ease-in-out infinite}
+.vwho.picked{animation:none}
+@media(max-width:600px){.vwho{border-radius:22px;padding:12px 12px 12px 14px}.vwho span{width:100%}}
+@keyframes vwp{0%,100%{box-shadow:0 10px 34px -12px #ff5a1f88,0 0 0 0 #ff5a1f44}50%{box-shadow:0 10px 34px -12px #ff5a1f88,0 0 0 8px #ff5a1f00}}
+.vwho span{display:inline-flex;align-items:center;gap:8px;color:var(--hot);font-weight:800;margin-right:4px;letter-spacing:.01em}
+.vwho span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 #ff5a1f88;animation:vwd 1.8s infinite}
+@keyframes vwd{0%{box-shadow:0 0 0 0 #ff5a1f88}70%{box-shadow:0 0 0 8px #ff5a1f00}100%{box-shadow:0 0 0 0 #ff5a1f00}}
+.vwho button{font:700 14px Inter,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hot) 45%,transparent);background:color-mix(in srgb,var(--hot) 8%,var(--bg2));color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.vwho button:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--hot) 18%,var(--bg2))}
+.vwho button[aria-pressed=true]{background:linear-gradient(135deg,var(--hot),#ff7a3d);color:#fff;border-color:transparent;box-shadow:0 8px 22px -8px var(--hot)}
 .whonote{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 10px 30px #0004}
 .whonote[hidden]{display:none}.whonote button{background:none;border:0;color:var(--hot);font:700 14px Inter;cursor:pointer}
 @media print{.vwho,.whonote{display:none!important}}
@@ -1111,7 +1116,7 @@ function apply(w, scroll){
   try { localStorage.setItem('who', w); } catch(e) {}
   if (scroll && w !== 'all') { const second = document.getElementById(ORD[w][1]); second && second.scrollIntoView({behavior:'smooth'}); }
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) apply(b.dataset.who, true); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) { apply(b.dataset.who, true); document.querySelectorAll('.vwho').forEach(v => v.classList.add('picked')); } });
 document.getElementById('whoreset').onclick = () => apply('all');
 const q = new URLSearchParams(location.search).get('for');
 let start = q; if (!start) { try { start = localStorage.getItem('who'); } catch(e) {} }
