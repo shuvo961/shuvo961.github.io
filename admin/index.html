@@ -374,7 +374,7 @@ async function start() {
   try { await gh(''); } catch (e) { $('boot').hidden = true; $('fail').hidden = false; $('failMsg').textContent = String(e && e.message || e); return; }
   $('boot').hidden = true; $('login').hidden = true; $('app').hidden = false;
   const hr = new Date().getHours(); $('hiT').textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  $('logout').href = 'https://accounts.google.com/Logout?continue=' + encodeURIComponent('https://sashuvo.com/admin/');
+  $('logout').href = 'https://accounts.google.com/Logout?continue=' + encodeURIComponent(APPS_URL);
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { document.querySelector(`.tabs button[data-t="${b.dataset.go}"]`).click(); if (b.dataset.go === 'papers') editPaper(null); if (b.dataset.go === 'news') $('nTitle').focus(); if (b.dataset.go === 'upd') $('uRun').scrollIntoView({behavior: 'smooth', block: 'center'}); });
   loadNews(); loadPubs(); loadStats(); loadRuns(); loadContent();
 }
