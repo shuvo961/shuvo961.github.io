@@ -205,6 +205,7 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
       <button data-t="news" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 01-2-2z"/><path d="M17 8h3v10a2 2 0 01-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg><span>News</span><em id="tN"></em></button>
       <button data-t="papers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Papers</span><em id="tP"></em></button>
       <button data-t="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Citations</span></button>
+      <button data-t="service"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg><span>Peer reviews</span><em id="tR"></em></button>
       <button data-t="content"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Site content</span></button>
       <button data-t="upd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Updates</span></button>
     </div>
@@ -225,7 +226,7 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
     <div class="kpi k2"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span>Papers</span><b id="kP">–</b><small id="kPs">listed on the site</small></div>
     <div class="kpi k3"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Citations</span><b id="kC">–</b><small id="kCs">Google Scholar</small></div>
     <div class="kpi k4"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><span>Last update</span><b id="kU">–</b><small id="kUs">nightly job</small></div>
-    <div class="kpi k5"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></div><span>Peer reviews</span><b id="kR">–</b><small id="kRs">verified on ORCID</small></div>
+    <div class="kpi k5" data-go="service" style="cursor:pointer" title="Open Peer reviews"><div class="ki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></div><span>Peer reviews</span><b id="kR">–</b><small id="kRs">verified on ORCID</small></div>
   </div>
   <div class="duo">
     <div class="box"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Citations per year<small class="m" style="margin-left:auto;font:500 12px Inter,sans-serif" id="chU"></small></h3><div class="chart" id="chart"></div></div>
@@ -300,13 +301,17 @@ td.ok::before,td.bad::before{content:"";display:inline-block;width:8px;height:8p
       <p class="m" id="sUpd"></p>
       <div class="btns"><button class="btn hot" id="sSave">Save numbers</button></div>
     </div>
+  </div>
+  <div data-p="service" hidden>
     <div class="box">
       <h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></span>Peer reviews</h3>
       <p class="m">Reviews listed on your ORCID are counted by themselves each night. Add journals that aren't on ORCID here, or fix a name. Items you add are marked <b>manual</b> and are never overwritten. The site shows the total and the list in the Peer review box.</p>
+      <div class="btns" style="margin:0 0 6px"><button class="btn hot" id="rOrcid">⟳ Import from ORCID now</button><button class="btn" id="rAdd">+ Add review manually</button></div>
+      <p class="m" id="rImp" hidden></p>
       <div id="rList" class="clist2"></div>
       <label for="rNote">Extra note (optional, shown under the list)</label><input id="rNote" placeholder="e.g. Also a technical paper reviewer for ASME IMECE.">
       <p class="m" id="rUpd"></p>
-      <div class="btns"><button class="btn" id="rAdd">+ Add journal</button><button class="btn hot" id="rSave">Save reviews</button></div>
+      <div class="btns"><button class="btn hot" id="rSave">Save reviews</button></div>
     </div>
   </div>
 
@@ -608,7 +613,7 @@ $('cSave').onclick = async () => {
 /* ---------- peer reviews ---------- */
 function drawRevs() {
   const r = state.met.reviews || {journals: []}; state.revs = r.journals.map(j => ({...j}));
-  $('kR').textContent = r.total ?? 0; $('kRs').textContent = r.journals.length + ' journals · ORCID';
+  $('kR').textContent = r.total ?? 0; $('tR').textContent = r.total ?? 0; $('kRs').textContent = r.journals.length + ' journals · ORCID';
   $('rNote').value = r.note || ''; $('rUpd').textContent = 'Last updated: ' + (r.updated || 'never');
   showRevs();
 }
@@ -629,6 +634,25 @@ $('rSave').onclick = async () => {
     await writeJSON('data/metrics.json', state.met, 'Update peer reviews', state.metSha); toast('Saved.' + live); loadStats();
   } catch (e) { toast(e.message, 1); }
   $('rSave').disabled = false;
+};
+
+$('rOrcid').onclick = async () => {
+  const b = $('rOrcid'), msg = t => { $('rImp').hidden = false; $('rImp').textContent = t; };
+  b.disabled = true; msg('Asking ORCID for your latest reviews…');
+  try {
+    const t0 = Date.now(); await gh('/actions/workflows/update.yml/dispatches', {method: 'POST', body: JSON.stringify({ref: 'main'})});
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 8000));
+      const run = ((await gh('/actions/workflows/update.yml/runs?per_page=1')).workflow_runs || [])[0];
+      if (run && new Date(run.created_at).getTime() > t0 - 60000) {
+        if (run.status !== 'completed') { msg('Importing from ORCID… (' + run.status.replace('_', ' ') + ')'); continue; }
+        if (run.conclusion !== 'success') throw new Error('The import did not finish. Open Updates to see why.');
+        await loadStats(); msg('Imported. Reviews from ORCID are up to date; your manual entries were kept.'); toast('Peer reviews imported from ORCID.'); break;
+      }
+      if (i === 29) msg('Still running. Check back in a minute.');
+    }
+  } catch (e) { msg(''); $('rImp').hidden = true; toast(e.message, 1); }
+  b.disabled = false;
 };
 
 clearNews(); start();
