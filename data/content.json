@@ -71,6 +71,7 @@
    "when": "Mar 2023 – expected May 2027",
    "current": true,
    "points": [
+    "Dissertation: AI-Driven Digital Intelligence for Visual Detection and Manufacturing Process Modeling in Complex Engineering Systems.",
     "Research on generative digital twins and scientific machine learning for additive manufacturing."
    ]
   },
@@ -353,9 +354,9 @@
  ],
  "results": [
   {
-   "big": "R² ≈ 0.948",
+   "big": "R² = 0.955",
    "label": "Digital twin accuracy",
-   "note": "Melt-pool prediction, three train–test splits"
+   "note": "Melt-pool geometry; 0.87 on unseen test data"
   },
   {
    "big": "+39%",
