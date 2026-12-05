@@ -185,7 +185,7 @@
   "au": "Mehrab Hosain, Sabbir Alom Shuvo, Matthew Idakwo Ogbe, Md Shah Jalal Mazumder, Yead Rahman, Md. Azizul Hakim, Anukul Pandey",
   "v": "IEEE Asia Pacific Conference on Wireless and Mobile (APWiMob)",
   "doi": "10.1109/APWiMob67231.2025.11269122",
-  "c": 4,
+  "c": 5,
   "oa": true,
   "ab": "The modern web stack, which is dominated by browser-based applications and API-first backends, now operates under an adversarial equilibrium where automated, AI-assisted attacks evolve continuously. Content Delivery Networks (CDNs) and edge computing place programmable defenses closest to users and bots, making them natural enforcement points for machine-learning (ML) driven inspection, throttling, and isolation.",
   "absrc": "Abstract excerpt via OpenAlex.",
