@@ -126,10 +126,10 @@
   "au": "Sabbir Alom Shuvo, M Tabassum, N Tafannum, S Chadni",
   "v": "Review of Applied Science and Technology 4(2), 339–369",
   "doi": "10.63125/drb8py41",
-  "c": 25,
+  "c": 29,
   "oa": false,
-  "ab": "",
-  "absrc": ""
+  "ab": "The convergence of machine learning (ML) and business intelligence (BI) has transformed the landscape of management information systems (MIS), enabling a shift from static reporting and descriptive analytics to predictive and prescriptive decision support. This study examines the critical factors influencing the adoption and effectiveness of ML-driven BI systems within MIS frameworks, focusing on organizations in Bangladesh. Grounded in the Technology Acceptance Model (TAM), the Technology-Organization-Environment (TOE) framework, strategic alignment theory, and sociotechnical systems theory, the research adopts a quantitative approach using data collected from 312 professionals across various industries. Structural equation modeling (SEM) was employed to analyze hypothesized relationships among eight key variables. The findings reveal that all hypothesized relationships were statistically significant (p < .001). Perceived usefulness was the strongest predictor of adoption (β = 0.63), confirming that users are more likely to adopt ML tools when they believe those tools enhance decision-making and work performance. Strategic alignment between ML initiatives and…",
+  "absrc": "Abstract via OpenAlex."
  },
  {
   "id": "mobile-birth-registration",
