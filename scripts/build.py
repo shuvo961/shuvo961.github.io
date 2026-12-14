@@ -55,7 +55,7 @@ def main():
     s = sub_block(s, 'papcites', f'{npapers} papers and preprints, {cites} citations')
     s = sub_block(s, 'npapers', str(npapers))
     lis = '\n'.join(
-        f'      <li><span class="n">{jn["count"]}</span><div><b>{html.escape(jn["name"])}</b>'
+        f'      <li><span class="n">{jn["count"]}<small>review{"s" if jn["count"] != 1 else ""}</small></span><div><b>{html.escape(jn["name"])}</b>'
         f'<small>{html.escape(jn.get("publisher", ""))}</small></div><span class="yr">{jn["year"]}</span></li>'
         for jn in sorted(rev['journals'], key=lambda x: (-x['year'], -x['count'])))
     s = sub_block(s, 'reviews',
