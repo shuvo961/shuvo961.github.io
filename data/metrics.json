@@ -1,16 +1,12 @@
 {
  "scholar": {
-  "citations": 52,
+  "citations": 55,
   "h": 3,
   "i10": 2,
   "per_year": [
    [
     2022,
     1
-   ],
-   [
-    2023,
-    0
    ],
    [
     2024,
@@ -22,10 +18,10 @@
    ],
    [
     2026,
-    31
+    34
    ]
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-14"
  },
  "reviews": {
   "total": 5,
@@ -52,7 +48,7 @@
     "year": 2025
    }
   ],
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "Also a technical paper reviewer for ASME IMECE."
  }
 }
