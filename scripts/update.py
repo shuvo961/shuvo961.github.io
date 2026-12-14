@@ -97,6 +97,9 @@ def serpapi():
     except Exception as e:
         log(f'SerpApi: could not read the answer ({e}), keeping last values')
         return None
+    py = dict(out['per_year'])  # SerpApi leaves out years with no citations
+    if py:
+        out['per_year'] = [[y, py.get(y, 0)] for y in range(min(py), max(py) + 1)]
     per_paper = {norm(a.get('title')): int((a.get('cited_by') or {}).get('value') or 0)
                  for a in d.get('articles', []) if a.get('title')}
     log(f'Scholar via SerpApi: {out["citations"]} citations, h {out["h"]}, {len(per_paper)} papers')
