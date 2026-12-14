@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sabbir Alom Shuvo","url":"https://sashuvo.com/","image":"https://sashuvo.com/og.png","jobTitle":"Graduate Research Assistant & Ph.D. Candidate","description":"Ph.D. candidate in Computational Analysis and Modeling at Louisiana Tech University specializing in machine learning, statistical data analysis, digital twins and additive manufacturing.","workLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Ruston","addressRegion":"LA","addressCountry":"US"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Louisiana Tech University","url":"https://www.latech.edu/"},"worksFor":{"@type":"ResearchOrganization","name":"Institute for Micromanufacturing (IfM)","url":"https://www.latech.edu/engineering-science/research-and-innovation/institute-of-micromanufacturing.php","department":{"@type":"Organization","name":"Additive Manufacturing, Mechanics, and Materials (AM³) Laboratory"},"parentOrganization":{"@type":"CollegeOrUniversity","name":"Louisiana Tech University"}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Louisiana Tech University"},{"@type":"CollegeOrUniversity","name":"Daffodil International University"}],"knowsAbout":["Machine learning","Scientific machine learning","Laser powder bed fusion","Micromanufacturing","Statistics","Digital twins","Additive manufacturing","Computer vision","Six Sigma","Process control"],"sameAs":["https://scholar.google.com/citations?user=EXq6ingAAAAJ","https://orcid.org/0000-0002-7124-2459","https://www.linkedin.com/in/s-shuvo/","https://github.com/shuvo961"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Syne:wght@500;600;700;800&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, precise research engineer; motion with purpose
    IDEA: the page is a laser powder-bed fusion build in progress
@@ -518,6 +518,47 @@ button.btn{font:inherit;font-weight:600;color:inherit;cursor:pointer}
 .roles-more{margin:18px 0 0;color:var(--mute);font-size:15px}.roles-more b{color:var(--ink)}
 .sec-h h2 .nl{display:block;margin-top:8px;font:500 clamp(15px,1.6vw,18px)/1.3 Inter,sans-serif;color:var(--hot);letter-spacing:.01em}
 nav a{font-family:Syne,Manrope,sans-serif;font-weight:600;letter-spacing:.01em}
+
+/* ===== Theme D2 · dark glass (preview) ===== */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark!important;--bg:#060b0d;--bg2:rgba(255,255,255,.045);--ink:#e6eef0;--mute:#93a6aa;--line:rgba(255,255,255,.09);--steel:#7fd8e0;--hot:#ff5a1f;--hot2:#ffb347}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#060b0d}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
+ radial-gradient(38% 32% at 82% 12%,#ff5a1f45,transparent 70%),
+ radial-gradient(34% 30% at 8% 46%,#1fa4b540,transparent 70%),
+ radial-gradient(40% 34% at 70% 88%,#ff8a3d30,transparent 70%),
+ radial-gradient(30% 26% at 30% 100%,#3a5bd92e,transparent 70%);filter:blur(10px)}
+h1,h2,h3,h4{font-family:Sora,'Plus Jakarta Sans',sans-serif!important;letter-spacing:-.02em}
+.hero{background:transparent!important}
+nav{background:rgba(6,11,13,.55)!important;backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:rgba(255,255,255,.07)}
+/* glass only on the main panels */
+.snap,.role,.pj,.labcard,.area,.cchart,.netw,.ft-cta,.wk article,.campus,.rec,.cs-in,.twdlg{
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;
+ border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;
+ backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px -30px #000!important}
+.role:hover,.pj:hover,.area:hover{border-color:rgba(255,122,61,.55)!important}
+/* fewer boxes: these become open rows / plain blocks */
+.stat,.prv,.res div,.tools div,.tl .it,.ed,.cite,.cred,.wk-facts div,.glance li,.who,.pres,.tstats div{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none}
+.stats{gap:0!important}.stat{border-left:1px solid rgba(255,255,255,.1)!important;padding:6px 24px!important}.stat:first-child{border-left:0!important;padding-left:0!important}
+.prv{padding:0!important}.prv li{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;padding:14px 4px!important}
+.pub{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;padding:20px 4px!important}
+.pub:hover{background:rgba(255,255,255,.03)!important}
+.tl .it,.ed{border-left:2px solid rgba(255,122,61,.5)!important;padding:10px 0 10px 18px!important}
+.res div{border-top:1px solid rgba(255,255,255,.1)!important;padding:16px 4px 0!important}
+.stat strong,.res strong,.res b{font-family:Sora,sans-serif!important;font-weight:600!important}
+.stat strong{color:#fff}
+.chip{border-radius:999px!important;background:rgba(255,255,255,.06)!important;color:#c9d6d9!important;border:1px solid rgba(255,255,255,.08)}
+.chip.acc{background:rgba(255,90,31,.14)!important;color:#ffb08a!important;border-color:rgba(255,90,31,.3)}
+.role .fits{background:rgba(255,255,255,.04)!important;border-radius:12px!important}
+.btn,.filters button,.toggle,.copy,.navbtns button,.tabs button{backdrop-filter:blur(10px)}
+.btn:not(.hot),.filters button,.toggle,.copy,.tabs button,.search{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important}
+.filters button[aria-pressed=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true]{background:#fff!important;color:#0a1214!important}
+.portrait{border-radius:26px!important;border:1px solid rgba(255,255,255,.12)}
+.res strong,.res b{font-size:clamp(20px,2vw,26px)!important;overflow-wrap:anywhere}
+footer{border-top-color:rgba(255,255,255,.08)}
+
+#thm{display:none!important}
 </style>
 <!-- Google Analytics (G-E55VW374ZQ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E55VW374ZQ"></script>
