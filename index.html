@@ -586,7 +586,7 @@ button.btn{font:inherit;font-weight:600;color:inherit;cursor:pointer}
   </div>
   <div class="cchart reveal">
     <div class="cc-h"><h3>Citations per year</h3><span>Source: Google Scholar · updated <!--b:schdate-->Dec 14, 2026<!--/b:schdate--></span></div>
-    <div class="bars" id="bars" role="img" aria-label="Citations per year: 2022 1, 2024 1, 2025 17, 2026 34"></div>
+    <div class="bars" id="bars" role="img" aria-label="Citations per year: 2022 1, 2023 0, 2024 1, 2025 17, 2026 34"></div>
     <div class="note">Citation data from Google Scholar, updated automatically.</div>
   </div>
 </div></section>
@@ -906,7 +906,7 @@ document.querySelectorAll('.area').forEach(el => {
 });
 
 /* ---------- citations chart ---------- */
-const cy = [[2022, 1], [2024, 1], [2025, 17], [2026, 34]], cmax = 34;
+const cy = [[2022, 1], [2023, 0], [2024, 1], [2025, 17], [2026, 34]], cmax = 34;
 const barsEl = document.getElementById('bars');
 barsEl.innerHTML = cy.map(([y,c]) => `<div class="bar"><b>${c}</b><i class="${c?'':'z'}" data-h="${Math.max(4,c/cmax*100)}"></i><small>${y}</small></div>`).join('');
 const growBars = () => barsEl.querySelectorAll('i').forEach(i => { i.style.height = i.dataset.h + '%'; });
