@@ -6,7 +6,7 @@ requests), the last good values are kept and the others still update.
 Hand-written fields (abstracts, topics, short titles, "other" flags,
 manual papers) are never overwritten.
 """
-import datetime, json, pathlib, re, sys, time, unicodedata, urllib.request, urllib.error, html
+import datetime, json, os, pathlib, re, sys, time, unicodedata, urllib.request, urllib.error, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
@@ -57,8 +57,8 @@ def scholar():
     page = get(f'https://scholar.google.com/citations?user={SCHOLAR}&hl=en&cstart=0&pagesize=100',
                accept='text/html')
     if not page or 'gsc_rsb_std' not in page:
-        log('Scholar: blocked or unavailable, keeping last values')
-        return None
+        log('Scholar: blocked, trying SerpApi')
+        return serpapi()
     std = [int(x) if x.isdigit() else 0 for x in re.findall(r'class="gsc_rsb_std">(\d*)<', page)]
     if len(std) < 6:
         return None
@@ -77,6 +77,29 @@ def scholar():
     out = {'citations': std[0], 'h': std[2], 'i10': std[4],
            'per_year': [[y, counts[y]] for y in years], 'updated': TODAY}
     log(f'Scholar: {out["citations"]} citations, h {out["h"]}, {len(per_paper)} papers')
+    return out, per_paper
+
+
+def serpapi():
+    """Scholar numbers through SerpApi (free plan), used when Scholar blocks us."""
+    key = os.environ.get('SERPAPI_KEY')
+    if not key:
+        log('Scholar: no SERPAPI_KEY, keeping last values')
+        return None
+    raw = get('https://serpapi.com/search.json?engine=google_scholar_author&hl=en&num=100'
+              f'&author_id={SCHOLAR}&api_key={key}')
+    try:
+        d = json.loads(raw)
+        tab = {k: v['all'] for row in d['cited_by']['table'] for k, v in row.items()}
+        out = {'citations': int(tab['citations']), 'h': int(tab['h_index']), 'i10': int(tab['i10_index']),
+               'per_year': [[int(g['year']), int(g.get('citations') or 0)] for g in d['cited_by'].get('graph', [])],
+               'updated': TODAY}
+    except Exception as e:
+        log(f'SerpApi: could not read the answer ({e}), keeping last values')
+        return None
+    per_paper = {norm(a.get('title')): int((a.get('cited_by') or {}).get('value') or 0)
+                 for a in d.get('articles', []) if a.get('title')}
+    log(f'Scholar via SerpApi: {out["citations"]} citations, h {out["h"]}, {len(per_paper)} papers')
     return out, per_paper
 
 
@@ -173,6 +196,7 @@ def main():
     # Scholar totals + per-paper citations
     sch = scholar()
     if sch:
+        sch[0]['per_year'] = sch[0]['per_year'] or metrics['scholar'].get('per_year', [])
         metrics['scholar'], per_paper = sch
         for p in pubs:
             c = per_paper.get(norm(p.get('t')))

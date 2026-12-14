@@ -24,6 +24,8 @@ jobs:
       - name: Refresh papers, citations and peer reviews
         if: github.event_name != 'push'
         run: python3 scripts/update.py
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
       - name: Build the page
         run: python3 scripts/build.py
       - name: Save changes
