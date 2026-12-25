@@ -1,7 +1,7 @@
 {
  "scholar": {
-  "citations": 55,
-  "h": 3,
+  "citations": 56,
+  "h": 4,
   "i10": 2,
   "per_year": [
    [
@@ -25,7 +25,7 @@
     35
    ]
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "reviews": {
   "total": 5,
@@ -52,7 +52,7 @@
     "year": 2025
    }
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Also a technical paper reviewer for ASME IMECE."
  }
 }
