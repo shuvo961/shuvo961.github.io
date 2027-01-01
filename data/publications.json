@@ -37,7 +37,7 @@
   "au": "Iftesam Nabi, Jarif Ul Alam, Sunzid Hassan, Sabbir Alom Shuvo, Md Faiaz Al Islam, Yead Rahman, Mehrab Hosain",
   "v": "arXiv",
   "doi": "10.48550/arxiv.2611.21614",
-  "c": 1,
+  "c": 2,
   "oa": true,
   "ab": "Organizations deploying autonomous coding agents impose token budgets, yet the causal effects of a budget, and of telling the agent about it, are unmeasured. We conduct a placebo-controlled factorial experiment under a frozen, timestamped protocol, crossing budget enforcement with budget disclosure on two executable program-repair benchmarks (5,835 runs, two open models, three cap levels). Enforcing a calibrated cap reduced task resolution by 20.0 percentage points while reducing tokens per resolved task roughly twelvefold.",
   "absrc": "Abstract excerpt via OpenAlex."
